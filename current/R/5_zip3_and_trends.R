@@ -169,7 +169,7 @@ plot_trend <- function(tr, main_title) {
     xpos <- seq_along(tr$year_bin)
     plot(NA, xlim = range(xpos), ylim = ylim,
          xlab = "Year of first SS-5 application",
-         ylab = "Ethnicity-hiding rate (%)",
+         ylab = "English changers rate (%)",
          main = main_title, xaxt = "n")
     axis(1, at = xpos, labels = make_interval_label(tr$year_bin), cex.axis = 0.8)
     polygon(c(xpos, rev(xpos)),
@@ -235,3 +235,93 @@ legend("topright", inset = c(-0.22, 0),
 
 dev.off()
 cat("Wrote djn_by_decade.pdf\n")
+
+## ============================================================
+## (E) Stacked bar time trend — multinomial adjusted
+## ============================================================
+cat("\n=== STACKED BAR TIME TREND (MULTINOMIAL) ===\n")
+
+library(nnet)
+
+## 4-category outcome
+dt[, outcome := factor(change_type,
+     levels = c("no_change", "ethnicity_retaining", "pre_hidden", "ethnicity_hiding"))]
+
+## year_bin as factor
+dt[, year_bin_fac := factor(year_bin)]
+
+## --- Panel 1: unadjusted (just raw proportions by period) ---
+raw_props <- dt[, .N, by = .(year_bin, outcome)]
+raw_totals <- dt[, .(total = .N), by = year_bin]
+raw_props <- merge(raw_props, raw_totals, by = "year_bin")
+raw_props[, pct := 100 * N / total]
+
+## --- Panel 2: multinomial adjusted ---
+cat("Fitting multinomial model (may take a moment)...\n")
+mn <- multinom(outcome ~ year_bin_fac + origin_fac + age_first_application + djn_share,
+               data = dt, trace = FALSE, maxit = 300)
+cat("Multinomial model fitted.\n")
+
+## Predicted probabilities for each person, varying only year_bin
+## For each period, set everyone's year_bin to that period, predict, average
+periods <- sort(unique(dt$year_bin))
+adj_list <- list()
+
+for (yr in periods) {
+    newdata <- copy(dt)
+    newdata[, year_bin_fac := factor(yr, levels = levels(dt$year_bin_fac))]
+    pred <- predict(mn, newdata = newdata, type = "probs")
+    avg_probs <- 100 * colMeans(pred)
+    adj_list[[as.character(yr)]] <- data.table(
+        year_bin = yr,
+        outcome = names(avg_probs),
+        pct = as.numeric(avg_probs)
+    )
+}
+adj_props <- rbindlist(adj_list)
+
+## N per period for labels
+n_per_period <- dt[, .(N = .N), by = year_bin][order(year_bin)]
+
+## --- Plotting helper ---
+plot_stacked_bar <- function(props_dt, n_dt, main_title) {
+    cats <- c("no_change", "ethnicity_retaining", "pre_hidden", "ethnicity_hiding")
+    cat_labels <- c("Ethnic keepers", "Ethnic changers",
+                    "English (pre)changers", "English changers")
+    cat_cols <- c("#2D6A2E", "#5CB85C", "#F0AD4E", "#D9534F")
+
+    periods <- sort(unique(props_dt$year_bin))
+    n_periods <- length(periods)
+
+    ## build matrix: rows = categories, cols = periods
+    mat <- matrix(0, nrow = length(cats), ncol = n_periods)
+    for (j in seq_along(periods)) {
+        for (i in seq_along(cats)) {
+            val <- props_dt[year_bin == periods[j] & outcome == cats[i], pct]
+            if (length(val) == 1) mat[i, j] <- val
+        }
+    }
+    colnames(mat) <- sprintf("%d-%02d", periods + 1, (periods + 5) %% 100)
+
+    bp <- barplot(mat, col = cat_cols, border = NA,
+                  main = main_title,
+                  ylab = "Percent of immigrants",
+                  ylim = c(0, 105), las = 1)
+    mtext("Year of first SS-5 application", side = 1, line = 3)
+
+    ## N labels above bars
+    n_vals <- n_dt[match(periods, n_dt$year_bin), N]
+    text(bp, 102, labels = sprintf("N=%dk", round(n_vals / 1000)),
+         cex = 0.65)
+
+    ## legend
+    legend("bottomleft", legend = rev(cat_labels), fill = rev(cat_cols),
+           border = NA, cex = 0.7, bty = "n")
+}
+
+pdf("figures/many_countries_time_trend_bar.pdf", width = 12, height = 5.5)
+par(mfrow = c(1, 2), mar = c(5, 4, 3, 1))
+plot_stacked_bar(raw_props, n_per_period, "Unadjusted")
+plot_stacked_bar(adj_props, n_per_period, "Adjusted (multinomial)")
+dev.off()
+cat("Wrote many_countries_time_trend_bar.pdf\n")

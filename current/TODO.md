@@ -1,5 +1,50 @@
 # Name Changes Project — TODO
 
+## Session 2026-04-08 (continued): Table 1, manuscript compilation, Figure 1
+
+### What we did
+- Built Table 1 (`text/table1.tex`) with 8 illustrative surnames from
+  the 1936–1970 many_countries pipeline: Papadopoulos (Greece),
+  Caruso (Italy), Rosenberg (Poland), Kowalski (Poland), Schmidt
+  (Germany), Youssef (Egypt), Wang (China), Tanaka (Japan).
+- 3-column format: No change / Ethnicity-retaining change /
+  De-ethnicizing change. Origin in its own column, vertical line
+  separating father's surname from son's outcomes. Percentages sum
+  to 100% per row.
+- Made main.tex compilable with PNAS template (`pnas-new.cls` v1.45
+  from GitHub). Downloaded cls + supporting files. Fixed a
+  `sigstatement` float incompatibility in `pnasresearcharticle.sty`.
+- Added Figure 1 (`figures/many_countries_bar.pdf`) — stacked bar
+  chart of name change types by origin country.
+- Filled in celebrity birth names in the intro paragraph (Monroe,
+  Douglas, Cosell, Benatar, Brzezinski).
+- Fixed ~40 typos throughout manuscript.
+- Updated Stecklov affiliation to UBC.
+
+### Completed from previous next-steps
+- [x] Decide which names for Table 1 (chose 8 names, dropped Iran)
+- [x] Decide on table format (3-column: no change / retaining / hiding)
+- [x] Format as LaTeX table
+- [x] Year cutoffs match: table uses many_countries 1936–1970 data
+
+### Next steps
+- [ ] Update manuscript text (lines ~218–238) to reference new Table 1
+      names/counts (Youssef, Wang, Tanaka) and remove "[extend examples]"
+      placeholder. User said they will do this themselves.
+- [ ] Write text discussing Egypt, China, Japan results from Table 1
+      and Figure 1 (replace "[insert Asian and Middle Eastern]" on ~271).
+- [ ] China contrast case: high mismatch rate but almost all changes
+      to other Chinese surnames — worth highlighting in text.
+- [ ] Iran: discuss only at aggregate level (too few per surname for table).
+- [ ] Add bibliography (name_change.bib exists but not yet wired up).
+- [ ] Consider adding mortality analysis (script 4) or ZIP3 analysis
+      (script 5) results to the paper.
+- [ ] Remove editorial notes/brackets from manuscript ([cite], [make it
+      easier to understand], etc.).
+- [ ] Remove "LLM hallucination?" note and verify the ScienceDaily quote.
+- [ ] Get 2025 PNAS template from Overleaf for final formatting (current
+      cls is v1.45 from 2019 — works but may differ from submission format).
+
 ## Session 2026-04-08: Illustrative examples table for many_countries
 
 ### What we did
@@ -30,21 +75,3 @@
   surnames. Near-zero ethnicity hiding. WANG→PRINCE (1 case) and
   WANG→KOENIG (1 case — German for "king", possible translation of 王).
 - European origins match the original Table 1 patterns.
-
-### Next steps
-- [ ] Decide which names to include in the paper's Table 1. Suggested
-      candidates: CARUSO (Italy), SCHMIDT (Germany), KOWALSKI (Poland),
-      PAPADOPOULOS (Greece), NAGY (Hungary), IBRAHIM (Egypt),
-      TANAKA (Japan), WONG (China). Iran too thin for individual names.
-- [ ] Decide on table format: keep the 3-column layout from the original
-      (No Change / Neutral Change / De-ethnicizing Change) or use the
-      4-category classification from many_countries (no_change /
-      ethnicity_retaining / ethnicity_hiding / pre_hidden)?
-- [ ] Format as LaTeX table for the paper draft.
-- [ ] Consider whether to pool Iran surnames or drop Iran from the
-      illustrative table and discuss it only in aggregate results.
-- [ ] Reconcile year cutoffs if the illustrative table should match the
-      main analysis sample exactly (many_countries uses 1936–1970).
-- [ ] The China results are interesting — high mismatch rate (34%) but
-      almost all changes are to other Chinese surnames. Worth highlighting
-      in the text as a contrast case.

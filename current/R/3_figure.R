@@ -57,8 +57,8 @@ mtext(hiding_lab, side = 4, at = bp, las = 1,
 
 ## legend
 legend(x = 0, y = max(bp) + 2.5, xpd = TRUE,
-       legend = c("Unchanged (ethnic)", "Ethnicity-retaining",
-                  "Pre-hidden", "Ethnicity-hiding", "Raw mismatch rate"),
+       legend = c("Ethnic keepers", "Ethnic changers",
+                  "English (pre)changers", "English changers", "Raw mismatch rate"),
        fill = c(col_unchanged, col_retaining, col_prehidden, col_hiding, NA),
        border = NA, pch = c(NA, NA, NA, NA, 124),
        col = c(NA, NA, NA, NA, "black"),
