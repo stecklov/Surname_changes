@@ -1,0 +1,38 @@
+Table 1:  Examples of immigrant surname retention and change
+
+
+		No Change	     Neutral Change  		De-ethnicizing Change
+		(Father's name)		
+
+Papadopoulus:	Papadopoulus (13)	Pappas (6)		Patterson (1)
+(Greece)		     		Papas  (1)		Pope (1)
+					Parris (1)
+		13/23 = 57%		8/23 = 35%		2/23 = 9%
+
+Caruso:		Caruso (70)					Carr (1)
+(Italy)		
+		70/71 = 99%		0%			1/71 = 1%
+
+Rosenberg:	Rosenberg (36)		Rozenberg (1)		Ross (1)
+(Poland)  		  		Rosen (1)    		Roen (1)
+					Oster (1)
+					Berg (1)
+		36/42 = 86%		4/42 = 10%		2/42 = 5%
+
+Kowalski: 	Kowalski (48)		Kowal (1)		Kay (1)
+(Poland)
+		48/50 = 96%		1/50 = 2%		1/50 = 2%
+
+Schmidt:	Schmidt (139)		Rubarth (1)		Smith (5)
+(Germany)				Grundgeiger (1)		Stevens (1)
+					Bintz (1)   		Thongyoo (1)*
+					Elsner (1)
+		139/150 = 93%		4/150 = 3%		7/150 = 5%
+		
+
+Note: Example surnames selected based on being frequent and having an easily recognizable ethnic origin. Numbers in parentheses are counts of reported immigrant son's
+surname by reported father's surname.  The surname changes from
+"Schmidt" to "Grundgeiger" and "Elsner" both represented adoption of
+mother's surname. Thongyoo listed last name as "Schmidt" in 1959 but
+was listed as "Thongyoo" in death record.
+
