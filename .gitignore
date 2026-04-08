@@ -1,0 +1,28 @@
+# Archive — legacy analysis directories, too large for git
+archive/
+
+# Generated data (rebuild with R/2_process_many_names.R)
+current/data/many_countries_classified.csv
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Emacs
+\#*\#
+*~
+.\#*
+
+# macOS
+.DS_Store
+
+# R
+.Rhistory
+.RData
+.Rproj.user
