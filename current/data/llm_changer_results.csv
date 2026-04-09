@@ -1,0 +1,1170 @@
+origin,father_lname,lname,change_type,batch,llm_label,llm_reason,pipeline_label
+Germany,SCHOHL,WATSON,ethnicity_hiding,1,hiding,WATSON is a typical English surname.,hiding
+Netherlands,ERNST,STOCK,ethnicity_hiding,1,hiding,STOCK is generic English with no Dutch markers.,hiding
+Egypt,COHEN,SIMON,ethnicity_retaining,1,hiding,"SIMON is generic English; COHEN signals Jewish origin, not Egypt specifically.",retaining
+China,VILLAREAL,VILLARREAL,ethnicity_hiding,1,hiding,"VILLARREAL is Spanish, not recognized as Chinese origin.",hiding
+Greece,PSAROPOULOS,FISHER,ethnicity_hiding,1,hiding,FISHER is clearly English; PSAROPOULOS is distinctly Greek.,hiding
+Austria,SPIEGEL,COLLINS,ethnicity_hiding,1,hiding,COLLINS is Irish/English with no Austrian markers.,hiding
+Germany,STOCKNER,SCHNITZENBAU,ethnicity_retaining,1,retaining,SCHNITZENBAU is clearly German (compound noun structure).,retaining
+Greece,MOSHONOS,MOSHONAS,ethnicity_retaining,1,retaining,MOSHONAS remains recognizably Greek.,retaining
+Hungary,SMITHFIELD,SMITHF,ethnicity_hiding,1,ambiguous,SMITHFIELD already looks English; SMITHF is an unusual truncation.,hiding
+China,HANG,LEW,ethnicity_retaining,1,hiding,"LEW looks English to most Americans, despite being a Chinese surname.",retaining
+Germany,FISCHLER,TOMPKINS,ethnicity_hiding,1,hiding,TOMPKINS is English; FISCHLER is distinctly German.,hiding
+Poland,MADRZAK,EDWARDS,ethnicity_hiding,1,hiding,EDWARDS is English; MADRZAK is clearly Polish.,hiding
+China,PEAU,SENG,ethnicity_retaining,1,hiding,SENG does not obviously signal Chinese origin to Americans.,retaining
+Russia,LAPIDUS,PETERS,ethnicity_retaining,1,hiding,PETERS is English; LAPIDUS is Russian/Jewish.,retaining
+Hungary,VADNAI,ADAYR,ethnicity_hiding,1,ambiguous,ADAYR is ambiguous in origin and doesn't clearly match either Hungary or English.,hiding
+Japan,PONG,PANG,ethnicity_hiding,1,ambiguous,Both PONG and PANG look vaguely East Asian but not distinctly Japanese.,hiding
+Austria,SIBROWER,GROSS,ethnicity_retaining,1,retaining,GROSS is recognizably German/Austrian.,retaining
+Netherlands,VANDERVALK,VANDERWALK,ethnicity_retaining,1,retaining,VANDERWALK retains the distinctive Dutch 'Van der-' prefix.,retaining
+Germany,WILLUTZKI,WILLERTZ,ethnicity_hiding,1,ambiguous,WILLERTZ looks Germanic but is not clearly identifiable as German.,hiding
+Austria,LOBASKI,LOBAS,ethnicity_retaining,1,ambiguous,LOBAS could be Slavic or various other origins.,retaining
+Hungary,KARATSONY,KARATSON,ethnicity_hiding,1,retaining,KARATSON still sounds Hungarian.,hiding
+China,FONG,TSANG,ethnicity_retaining,1,retaining,TSANG is clearly recognized as a Chinese surname.,retaining
+Austria,KOENIG,KING,ethnicity_hiding,1,hiding,KING is English (even though literally the translation of KOENIG).,hiding
+Japan,GAZELY,CAZELY,ethnicity_hiding,1,ambiguous,Neither GAZELY nor CAZELY distinctly suggests Japanese origin.,hiding
+Egypt,AUCHER,TURNER,ethnicity_hiding,1,hiding,TURNER is English; AUCHER does not obviously signal Egyptian origin.,hiding
+Greece,HATGES,HATZES,ethnicity_retaining,1,retaining,HATZES retains Greek phonetic characteristics.,retaining
+Egypt,FAMMY,ELSAID,ethnicity_retaining,1,retaining,ELSAID's 'El-' prefix signals Arabic/Middle Eastern origin.,retaining
+Hungary,SZALAMON,SAUNDERS,ethnicity_hiding,1,hiding,SAUNDERS is English; SZALAMON is clearly Hungarian.,hiding
+Egypt,KHEMIRI,KEMERY,ethnicity_hiding,1,hiding,KEMERY does not obviously signal Egyptian origin despite phonetic similarity.,hiding
+Egypt,COLLESTANEH,COLLESTAN,ethnicity_hiding,1,ambiguous,Neither COLLESTANEH nor COLLESTAN clearly signals Middle Eastern origin to Americans.,hiding
+Germany,SEELIG,THEYLEG,ethnicity_hiding,1,ambiguous,THEYLEG is unusual and does not clearly match German or English expectations.,hiding
+Iran,AVAKIAN,STERLING,ethnicity_hiding,1,hiding,STERLING is English; AVAKIAN is clearly Armenian/Persian.,hiding
+Poland,AURBACH,AUERBACH,ethnicity_retaining,1,retaining,AUERBACH is recognizably German/Austrian (likely a spelling standardization).,retaining
+Netherlands,VANDERPIJL,VANDERPYL,ethnicity_retaining,1,retaining,VANDERPYL retains the distinctive Dutch 'Van der-' structure.,retaining
+Russia,HOVANNESIAN,JOHNSON,ethnicity_hiding,1,hiding,JOHNSON is English; HOVANNESIAN is clearly Armenian/Russian.,hiding
+Japan,SAWABA,SAWADA,ethnicity_retaining,1,retaining,SAWADA is recognizable as a Japanese surname.,retaining
+Egypt,SALIBA,CROSS,ethnicity_hiding,1,hiding,CROSS is English; SALIBA is clearly Arabic.,hiding
+Egypt,MANKARIOUS,MANKARIOS,ethnicity_retaining,1,ambiguous,Neither MANKARIOUS nor MANKARIOS clearly signals Egyptian origin to Americans.,retaining
+Netherlands,RAVIER,FAVIER,ethnicity_hiding,1,ambiguous,Neither RAVIER nor FAVIER clearly suggests Dutch origin.,hiding
+Germany,MILEWSKI,MILES,ethnicity_hiding,1,hiding,MILES is English; MILEWSKI is Polish-looking (-ski ending).,hiding
+Greece,GIANNAKAKIS,YANAKAKIS,ethnicity_retaining,1,retaining,YANAKAKIS remains recognizably Greek.,retaining
+Germany,MAX,FLEMMIG,ethnicity_retaining,1,ambiguous,Neither MAX nor FLEMMIG clearly signals German origin.,retaining
+Hungary,LAJOS,ABRAHAM,ethnicity_retaining,1,hiding,ABRAHAM is generic/biblical; LAJOS is distinctly Hungarian.,retaining
+Russia,PREDARCO,PRATTER,ethnicity_hiding,1,hiding,PRATTER is English; PREDARCO is unusual.,hiding
+Austria,MANDELBAUM,MANNING,ethnicity_hiding,1,hiding,MANNING is English; MANDELBAUM is clearly German/Austrian.,hiding
+Germany,THIELE,BERKES,ethnicity_hiding,1,ambiguous,BERKES does not clearly signal German origin.,hiding
+Russia,COOPER,UFFE,ethnicity_hiding,1,ambiguous,COOPER is English and UFFE is ambiguous; unclear context.,hiding
+Russia,KONIUSZEWSKY,KOSZ,ethnicity_retaining,1,hiding,KOSZ is very shortened and does not obviously signal Russian origin.,retaining
+Italy,COLELLA,COLELL,ethnicity_hiding,1,retaining,COLELL remains recognizably Italian.,hiding
+Russia,PAVEINOR,PAVLIN,ethnicity_retaining,1,ambiguous,PAVLIN is hard to place definitively for a typical American.,retaining
+Russia,JSPUTIEW,ISPUTIEW,ethnicity_retaining,2,retaining,Minimal letter change retains Slavic phonetic character.,retaining
+Egypt,CIPRVT,CIPRUT,ethnicity_hiding,2,hiding,Neither form obviously signals Egyptian origin to typical American.,hiding
+Poland,FRYDRYCH,FREDRICK,ethnicity_hiding,2,hiding,Complete Anglicization to common English name pattern.,hiding
+Netherlands,VANDENBOOM,FORREST,ethnicity_hiding,2,hiding,"Entirely transformed to English, removes all Dutch signal.",hiding
+Netherlands,BERGHEGE,STAN,ethnicity_hiding,2,hiding,Shortened to American-style monosyllabic surname.,hiding
+Germany,GOLDMAN,GUNN,ethnicity_hiding,2,hiding,Replaced with clearly English surname.,hiding
+China,FOOK,YEE,ethnicity_retaining,2,retaining,Both recognized as Chinese surnames.,retaining
+Greece,STEPHANIDIS,STEVENS,ethnicity_hiding,2,hiding,Loss of Greek -idis suffix makes it sound English.,hiding
+Poland,KROPELNYCKYJ,KROP,ethnicity_retaining,2,hiding,"Severely shortened, eliminates Polish indicators.",retaining
+Austria,KAUFFER,KAUFER,ethnicity_retaining,2,retaining,Minor adjustment retains German character.,retaining
+Germany,COHN,MARCUS,ethnicity_retaining,2,hiding,Changed to biblical name without ethnic markers.,retaining
+Egypt,OUNDJIAN,ARTHUR,ethnicity_hiding,2,hiding,Completely replaced with English name.,hiding
+Iran,KALAVDJIAN,KALAYDJIAN,ethnicity_retaining,2,retaining,Spelling variant preserves Persian/Armenian character.,retaining
+China,JACK,LAM,ethnicity_retaining,2,retaining,Both recognized as Chinese surnames.,retaining
+Italy,GUGLIELMETTI,GUGLIELMETI,ethnicity_retaining,2,retaining,Minor Italian spelling variant.,retaining
+Russia,CACAJEW,CACAYEV,ethnicity_hiding,2,retaining,Retains Slavic -yev ending.,hiding
+Iran,MIKAIL,MICHAELS,ethnicity_hiding,2,hiding,Changed to biblical English name.,hiding
+Netherlands,PRINS,PRINCE,ethnicity_hiding,2,hiding,"Changed to English, doesn't signal Dutch origin.",hiding
+Austria,KREILISHEIM,KENT,ethnicity_hiding,2,hiding,Entirely replaced with English monosyllabic.,hiding
+Poland,TANKIEWICZ,JANKIEWICZ,ethnicity_retaining,2,ambiguous,Retains Polish -wicz suffix but initial element substantially changed.,retaining
+Poland,GUDZYI,GUDZY,ethnicity_retaining,2,retaining,Minor Polish spelling variant.,retaining
+Russia,PAVLOTIKY,PAUL,ethnicity_hiding,2,hiding,Changed to English monosyllabic.,hiding
+Japan,SAKANAKA,AZUMA,ethnicity_retaining,2,retaining,Both are Japanese names.,retaining
+Italy,GIONFRIDDO,GIONFRIDO,ethnicity_retaining,2,retaining,Minor Italian spelling variant.,retaining
+Greece,LAMBROS,LAMBRO,ethnicity_retaining,2,retaining,Retains Greek -o ending.,retaining
+Egypt,MICHAIL,THOMAS,ethnicity_hiding,2,hiding,Changed to biblical English name.,hiding
+Netherlands,DIRK,ROODZANT,ethnicity_hiding,2,ambiguous,Foreign-sounding but doesn't obviously indicate Dutch origin.,hiding
+Russia,KOTOVAS,KOTOV,ethnicity_retaining,2,retaining,Retains Russian/Slavic -ov ending.,retaining
+Egypt,MOHAMMED,HAKKI,ethnicity_retaining,2,retaining,Both are Middle Eastern/Arabic names.,retaining
+Austria,LUBCZYK,LUBICKI,ethnicity_retaining,2,retaining,Retains Polish/Austrian -cki ending.,retaining
+Hungary,SZENTMIKLOSS,EVEN,ethnicity_hiding,2,hiding,Radically transformed to English monosyllabic.,hiding
+Poland,MONSCHER,MONTY,ethnicity_hiding,2,hiding,Shortened from Yiddish-sounding to English nickname.,hiding
+Japan,KANNNO,KANNO,ethnicity_retaining,2,retaining,Minor Japanese spelling variant.,retaining
+Russia,JAAGUSTE,JACKSON,ethnicity_hiding,2,hiding,Changed to English -son pattern.,hiding
+Greece,STAMATOPOULO,STAMAS,ethnicity_retaining,2,retaining,Retains Greek diminutive -as ending.,retaining
+Greece,PANTAHAS,PANTAHOS,ethnicity_retaining,2,retaining,"Both Greek forms, minimal change.",retaining
+Iran,BITCHOUBAN,BICHUPAN,ethnicity_hiding,2,retaining,Spelling variant preserves Middle Eastern character.,hiding
+Greece,EFTHIMEOS,EFTHYMIOU,ethnicity_retaining,2,retaining,"Both Greek forms, minimal change.",retaining
+Hungary,JOZSEF,SIMON,ethnicity_retaining,2,hiding,Changed to English biblical name.,retaining
+Austria,EDELBOCKER,EDELBACHER,ethnicity_retaining,2,retaining,Minor German/Austrian adjustment.,retaining
+Germany,FALCE,FALGE,ethnicity_hiding,2,retaining,Minor German spelling variant.,hiding
+Austria,HRONCICK,HRONCICH,ethnicity_retaining,2,retaining,"Both German/Austrian forms, minimal change.",retaining
+Hungary,KARDOS,CARMICHAEL,ethnicity_hiding,2,hiding,Entirely transformed to Scottish-sounding name.,hiding
+Iran,ASSI,GEORGE,ethnicity_retaining,2,hiding,Changed to English biblical name.,retaining
+Egypt,MANDALAOUI,MANDALAWI,ethnicity_retaining,2,retaining,Spelling variant preserves Arabic character.,retaining
+China,LAN,FUNG,ethnicity_retaining,2,retaining,Both recognized as Chinese surnames.,retaining
+Greece,PANTELIS,JOANOU,ethnicity_retaining,2,ambiguous,Partially anglicized first element but retains some Greek character.,retaining
+Austria,SYLT,SYLTO,ethnicity_hiding,2,retaining,Minor Germanic adjustment.,hiding
+Austria,JANDRISEVITZ,JANIS,ethnicity_hiding,2,hiding,Completely replaced with English name.,hiding
+Russia,KLEINMAN,KAY,ethnicity_hiding,2,hiding,Radically changed from German/Yiddish to English monosyllabic.,hiding
+China,WING,TOM,ethnicity_retaining,3,hiding,TOM is a common English name with no Chinese association.,retaining
+Russia,GOLDMAN,DON,ethnicity_hiding,3,hiding,DON is English and doesn't suggest Russian origin.,hiding
+Netherlands,STEEVENS,STEEVENSTHI,ethnicity_retaining,3,ambiguous,STEEVENSTHI is unusual and difficult to classify as any particular ethnicity.,retaining
+Italy,GUILIANO,JULIANO,ethnicity_retaining,3,retaining,JULIANO retains Italian phonetics and -o ending.,retaining
+Japan,HIRAYAMA,NISHI,ethnicity_retaining,3,retaining,NISHI is clearly Japanese.,retaining
+Italy,DEGLUIOMINI,DONOVAN,ethnicity_hiding,3,hiding,"DONOVAN is Irish-sounding, completely obscuring Italian origin.",hiding
+Hungary,GUTTMAN,GELLERT,ethnicity_retaining,3,hiding,GELLERT doesn't clearly signal Hungarian origin to most Americans.,retaining
+Egypt,GRUNBEERG,GRUNBERG,ethnicity_hiding,3,hiding,"GRUNBERG sounds German/Jewish, not Egyptian.",hiding
+Poland,WIECHIEKI,WIECHNICKI,ethnicity_retaining,3,retaining,WIECHNICKI retains the Polish -ski ending.,retaining
+Russia,KOLBA,KOLB,ethnicity_retaining,3,hiding,"KOLB is short and Anglicized, obscuring Russian origin.",retaining
+Austria,TENNENBAUM,TENNANT,ethnicity_hiding,3,hiding,"TENNANT is English, losing the distinctly German 'baum' element.",hiding
+China,CHANG,CHAMB,ethnicity_hiding,3,hiding,CHAMB has no recognizable Chinese association.,hiding
+Iran,MIRZAHI,ARMIAN,ethnicity_retaining,3,hiding,ARMIAN doesn't clearly signal Iranian origin to typical Americans.,retaining
+Germany,HOLOCH,HOLCH,ethnicity_hiding,3,retaining,Both HOLOCH and HOLCH sound Germanic.,hiding
+Austria,MANDL,STROHAL,ethnicity_retaining,3,hiding,STROHAL doesn't clearly signal Austrian origin.,retaining
+Poland,WLODER,WATERS,ethnicity_hiding,3,hiding,"WATERS is completely English, obscuring Polish origin.",hiding
+Japan,WASKOWITZ,GORDON,ethnicity_hiding,3,hiding,"GORDON is Scottish/English, hiding Eastern European origin.",hiding
+China,MAI,FUNG,ethnicity_retaining,3,retaining,FUNG is a recognizable Chinese surname.,retaining
+Netherlands,HOOBER,HOOVER,ethnicity_retaining,3,hiding,"HOOVER is English, losing Dutch character.",retaining
+Italy,DIONIEDE,DIOMEDE,ethnicity_retaining,3,retaining,DIOMEDE remains recognizably Italian.,retaining
+Germany,STEINBURG,STONEBURY,ethnicity_hiding,3,ambiguous,STONEBURY translates the German but is less clearly Germanic than the original.,hiding
+Italy,ORAZIO,DEFRANCESCO,ethnicity_retaining,3,retaining,DEFRANCESCO is recognizably Italian.,retaining
+Germany,WYSOTZKI,GRIMES,ethnicity_hiding,3,hiding,"GRIMES is English, hiding Eastern European origin.",hiding
+Iran,ATHARINEJAD,ATHARI,ethnicity_retaining,3,retaining,ATHARI retains Iranian/Persian phonetics.,retaining
+Austria,RIESENFELD,RIESE,ethnicity_hiding,3,hiding,RIESE is short and less clearly Germanic than RIESENFELD.,hiding
+Germany,JAKOBLEWSKI,JAKO,ethnicity_retaining,3,hiding,JAKO is too short to signal German origin.,retaining
+Germany,KEISER,KAISER,ethnicity_retaining,3,retaining,KAISER is recognizably German.,retaining
+China,JOE,THOM,ethnicity_retaining,3,hiding,THOM is English; both are English name forms.,retaining
+Russia,WEROP,WARE,ethnicity_hiding,3,hiding,"WARE is English, losing Russian character.",hiding
+Iran,HAGNAZARZADE,HEKMATRAVAN,ethnicity_retaining,3,retaining,HEKMATRAVAN retains Iranian characteristics.,retaining
+Greece,ZIMNINSKY,ZIMMINSKY,ethnicity_hiding,3,hiding,"ZIMMINSKY sounds German, not Greek.",hiding
+China,POK,BEN,ethnicity_hiding,3,hiding,"BEN is English, not associated with China.",hiding
+Japan,NGAGSAKI,NAGASAKI,ethnicity_retaining,3,retaining,NAGASAKI is recognizably Japanese (the famous city).,retaining
+Iran,ODISHOO,ANDREWS,ethnicity_hiding,3,hiding,"ANDREWS is Scottish/English, completely obscuring Iranian origin.",hiding
+Hungary,STEINER,STAYNER,ethnicity_hiding,3,hiding,"STAYNER is English, losing the German 'Steiner'.",hiding
+Germany,RIESENFELD,REED,ethnicity_hiding,3,hiding,"REED is English, losing the German 'Riesenfeld'.",hiding
+Italy,EUCARIS,MANGIERIEUC,ethnicity_retaining,3,retaining,MANGIERIEUC retains Italian elements and phonetics.,retaining
+Italy,DIDUCA,DIDUCCA,ethnicity_retaining,3,retaining,DIDUCCA remains recognizably Italian.,retaining
+Egypt,ASCER,ASCHER,ethnicity_hiding,3,hiding,ASCHER doesn't clearly signal Egyptian origin.,hiding
+Greece,ASKINAZY,ASHKENAZI,ethnicity_retaining,3,retaining,ASHKENAZI signals Jewish/non-American ethnic origin.,retaining
+Austria,BACHER,BAKER,ethnicity_hiding,3,hiding,"BAKER is English, losing the German 'Bacher'.",hiding
+Egypt,AHMED,MOHRAN,ethnicity_retaining,3,hiding,MOHRAN doesn't clearly signal Egyptian origin.,retaining
+Austria,SCHNURDREHER,SHOR,ethnicity_hiding,3,hiding,"SHOR is short and English, losing the distinctly German 'Schnurdreher'.",hiding
+Italy,GIOVANNI,GRECO,ethnicity_retaining,3,retaining,GRECO is recognizably Italian (means 'Greek' in Italian context).,retaining
+Italy,GORIU,GORIN,ethnicity_hiding,3,ambiguous,"GORIN could be Italian or Eastern European, unclear ethnicity.",hiding
+Russia,GOZINAS,GORINAS,ethnicity_retaining,3,retaining,GORINAS retains Russian character.,retaining
+Hungary,TANNER,KANNER,ethnicity_retaining,3,ambiguous,KANNER might signal Germanic origin but Hungarian origin is unclear.,retaining
+China,GONE,LONG,ethnicity_hiding,3,retaining,LONG is a recognizable Chinese surname.,hiding
+Japan,SETA,KIM,ethnicity_hiding,3,hiding,"KIM is Korean, different from and not associated with Japanese origin.",hiding
+Russia,MISCHELSKI,MISHELL,ethnicity_hiding,3,hiding,"MISHELL is English, losing the Russian character.",hiding
+Netherlands,TADEIJ,TADEY,ethnicity_hiding,4,hiding,TADEY has no Dutch associations and appears English.,hiding
+Netherlands,ACKERMANN,ACKERMAN,ethnicity_retaining,4,ambiguous,ACKERMAN is less obviously Germanic than ACKERMANN but still plausibly German/Dutch.,retaining
+Greece,SERKISIAN,SERKISYAN,ethnicity_retaining,4,retaining,SERKISYAN's -yan ending is a recognized Greek/Armenian ethnic marker.,retaining
+Italy,DIFIORE,HOWARD,ethnicity_hiding,4,hiding,HOWARD is completely English and unrelated to the Italian original.,hiding
+China,SPLINGAERD,SPLINGARED,ethnicity_hiding,4,hiding,SPLINGARED does not evoke Chinese origin and appears European.,hiding
+Iran,ALVANDI,LAGRAND,ethnicity_hiding,4,hiding,LAGRAND is French/English-sounding and does not signal Iranian origin.,hiding
+Japan,ASAO,MISHIRO,ethnicity_retaining,4,ambiguous,MISHIRO could be Japanese but is less obviously so than ASAO.,retaining
+Egypt,,NASH,ethnicity_hiding,4,hiding,NASH is plainly English with no connection to Egyptian origin.,hiding
+Italy,CARDAMONE,CARDAMON,ethnicity_hiding,4,ambiguous,CARDAMON loses the distinctive -one ending but retains some Italian flavor.,hiding
+Egypt,ISKOS,HAMWEY,ethnicity_hiding,4,hiding,HAMWEY is English and does not suggest Greek origin.,hiding
+Greece,GOUTZIAMANIS,JAMESON,ethnicity_hiding,4,hiding,JAMESON is Scottish/English and completely obscures Greek origins.,hiding
+Russia,BICKOVSKIS,BIRZE,ethnicity_retaining,4,hiding,BIRZE does not signal Russian/Slavic origin.,retaining
+Poland,PIASEK,PIASGOOTMAN,ethnicity_retaining,4,hiding,PIASGOOTMAN (adding a Yiddish element) no longer signals Polish origin.,retaining
+Germany,FRIESS,PARKER,ethnicity_hiding,4,hiding,PARKER is quintessentially English with no German associations.,hiding
+Hungary,MOSKOWITZ,MOSS,ethnicity_hiding,4,hiding,MOSS removes the -witz ending and becomes generic English.,hiding
+Egypt,MISRAHI,MILBER,ethnicity_hiding,4,hiding,MILBER does not evoke Arabic or Egyptian origin.,hiding
+Greece,KALFAIAN,KALFIAN,ethnicity_retaining,4,ambiguous,"KALFIAN retains -ian but loses the fuller -aian form, making it less distinctly Greek.",retaining
+Russia,LIDINS,URBANS,ethnicity_retaining,4,hiding,URBANS does not suggest Russian/Eastern European origin.,retaining
+China,CHUAN,CHANG,ethnicity_retaining,4,retaining,CHANG is widely recognized by Americans as a Chinese surname.,retaining
+Netherlands,COUZIJN,COUZYN,ethnicity_retaining,4,ambiguous,COUZYN is a minor spelling change from a name that doesn't obviously signal Dutch origin.,retaining
+Netherlands,BLACH,BLACK,ethnicity_hiding,4,hiding,BLACK is English and removes any non-English associations.,hiding
+Egypt,CORONEL,CORNELL,ethnicity_hiding,4,hiding,CORNELL is English and does not signal Spanish/Egyptian origin.,hiding
+Egypt,DAMIAN,MESSIHA,ethnicity_retaining,4,retaining,MESSIHA is recognizably Arabic/Egyptian in origin.,retaining
+Greece,DIONISIOS,PALLADINO,ethnicity_retaining,4,hiding,PALLADINO is Italian-sounding and completely obscures Greek origin.,retaining
+Hungary,CSUPOR,CZUPOR,ethnicity_retaining,4,ambiguous,Neither CSUPOR nor CZUPOR obviously signals Hungarian origin to a typical American.,retaining
+Germany,KUHNT,KUHN,ethnicity_retaining,4,ambiguous,KUHN still retains a Germanic sound but is less obviously German than KUHNT.,retaining
+Russia,KONONENKO,KENEN,ethnicity_hiding,4,hiding,KENEN loses the distinctive -enko ending and becomes English-sounding.,hiding
+Hungary,JOHN,WEINBERGER,ethnicity_retaining,4,hiding,"WEINBERGER is Jewish, not Hungarian, and does not signal Hungarian origin.",retaining
+Poland,MOCHOROWSKI,MORRISON,ethnicity_hiding,4,hiding,MORRISON is Scottish/English and completely obscures Polish origins.,hiding
+Italy,VISGILIA,VISCIGLIA,ethnicity_retaining,4,retaining,VISCIGLIA's -iglia ending is distinctly Italian and would be recognized as such.,retaining
+Netherlands,HARRIJVAN,HARRYVAN,ethnicity_hiding,4,ambiguous,HARRYVAN is a minor spelling change that does not clearly signal Dutch origin.,hiding
+Russia,DANILAUS,LIVLAND,ethnicity_hiding,4,hiding,LIVLAND does not suggest Russian origin.,hiding
+Poland,PRAU,PRAW,ethnicity_hiding,4,ambiguous,PRAW is not obviously Polish to a typical American.,hiding
+Russia,BENDIKS,BENDICK,ethnicity_hiding,4,hiding,BENDICK becomes English-sounding and loses Slavic associations.,hiding
+Japan,NAKANO,KIE,ethnicity_hiding,4,hiding,KIE is English and does not signal Japanese origin.,hiding
+Poland,KUCHARZSIYN,KUCHARYSZYN,ethnicity_retaining,4,retaining,KUCHARYSZYN retains distinctly Polish spelling and appearance.,retaining
+Italy,DIGIOVANNANT,JONTONY,ethnicity_hiding,4,hiding,JONTONY is English and completely obscures Italian origins.,hiding
+Italy,NICOLA,RADOGNA,ethnicity_retaining,4,retaining,RADOGNA's -gna ending is distinctly Italian.,retaining
+Japan,OKAMURA,TANABE,ethnicity_retaining,4,retaining,Both OKAMURA and TANABE are recognizably Japanese.,retaining
+Poland,KWARTOWICZ,KAY,ethnicity_hiding,4,hiding,KAY is English and removes all Polish signifiers.,hiding
+Greece,ARGIRIOS,ARGITAKOS,ethnicity_retaining,4,retaining,ARGITAKOS's -akos ending is a recognized Greek ethnic marker.,retaining
+Italy,SBACCHIS,SBACCH,ethnicity_retaining,4,ambiguous,SBACCH remains Italian-sounding but is less obviously so than SBACCHIS.,retaining
+Netherlands,GROENVELD,GREENFIELD,ethnicity_hiding,4,hiding,GREENFIELD is English despite being a literal translation of the Dutch.,hiding
+Japan,ISOSHIMA,OTA,ethnicity_retaining,4,ambiguous,OTA could be Japanese but is less obviously so than ISOSHIMA.,retaining
+Iran,FATOORACHI,JACOBSON,ethnicity_hiding,4,hiding,"JACOBSON is Jewish, not Iranian, and does not signal Iranian origin.",hiding
+Italy,AGONTINE,AGOSTINELLI,ethnicity_retaining,4,retaining,AGOSTINELLI's -elli ending is distinctly Italian.,retaining
+Germany,ROSENZWEIG,GERARD,ethnicity_hiding,4,hiding,GERARD is French/English and does not signal German-Jewish origin.,hiding
+Italy,MIKULICIC,KORWIN,ethnicity_hiding,4,hiding,Neither MIKULICIC nor KORWIN suggests Italian origin; both sound Slavic.,hiding
+China,HOANG,DOE,ethnicity_retaining,4,hiding,DOE is English and does not signal Vietnamese/Chinese origin.,retaining
+Egypt,SHENOUDA,SCHNUDA,ethnicity_retaining,4,ambiguous,SCHNUDA is anglicized but retains some Arabic/Egyptian phonetic qualities.,retaining
+Poland,CHENCHINSKY,CHESTER,ethnicity_hiding,5,hiding,Chester is a generic English place name with no ethnic markers.,hiding
+Hungary,GEANSLER,GANSLER,ethnicity_hiding,5,hiding,Gansler loses the distinctive Hungarian -ER ending sound.,hiding
+Italy,CONTINI,CONDY,ethnicity_hiding,5,hiding,Condy is an Anglicized surname unrecognizable as Italian.,hiding
+Hungary,TOMACSEK,TARJAN,ethnicity_retaining,5,hiding,Tarjan sounds Eastern European but not distinctly Hungarian.,retaining
+Hungary,FUNK,FUREDI,ethnicity_retaining,5,retaining,Furedi maintains Hungarian characteristics with the -EDI ending.,retaining
+Iran,BROWN,BROWNE,ethnicity_hiding,5,hiding,Neither Brown nor Browne signals Iranian origin; both are English.,hiding
+Italy,LORENZO,VANELLA,ethnicity_retaining,5,retaining,Vanella still carries Italian/Southern European phonetic characteristics.,retaining
+Japan,CHUNG,KWOK,ethnicity_hiding,5,retaining,Kwok is immediately recognizable as a Chinese surname.,hiding
+Italy,VERTERONNI,NATI,ethnicity_retaining,5,hiding,Nati is too short and simple to read as Italian.,retaining
+Iran,SINAIESFAHAN,SINAI,ethnicity_retaining,5,hiding,Sinai doesn't distinctly signal Iranian origin to most Americans.,retaining
+Iran,FREDOUN,FREEDOM,ethnicity_hiding,5,hiding,Freedom is purely English with no ethnic markers.,hiding
+Hungary,KRUSNICZKY,IRSAI,ethnicity_retaining,5,retaining,Irsai retains a distinctly Hungarian sound.,retaining
+Egypt,LEVI,ZAKARIA,ethnicity_retaining,5,retaining,Zakaria is recognizable as Arabic/Egyptian.,retaining
+Greece,TSOPANIS,TSOPANI,ethnicity_retaining,5,retaining,Tsopani still sounds Greek despite the dropped final -s.,retaining
+Iran,TOUPTCHILAR,DANESTEH,ethnicity_retaining,5,retaining,Danesteh clearly sounds Persian/Iranian.,retaining
+Poland,SZPER,SHPER,ethnicity_hiding,5,ambiguous,"Shper is a minimal change from Szper, both sound Polish.",hiding
+Netherlands,COMSTAMT,LOTSY,ethnicity_hiding,5,hiding,Lotsy doesn't signal Dutch origin to an English speaker.,hiding
+Greece,LANNING,BUGL,ethnicity_hiding,5,hiding,Bugl doesn't convey Greek origin.,hiding
+Russia,KAMINSKY,MEDWID,ethnicity_hiding,5,hiding,Medwid doesn't clearly signal Russian/Eastern European origin.,hiding
+Germany,PAVLJUK,PAVLIK,ethnicity_hiding,5,hiding,Pavlik sounds Slavic but not distinctly German.,hiding
+Japan,OURA,NISHIMURA,ethnicity_retaining,5,retaining,Nishimura is unmistakably a Japanese surname.,retaining
+Netherlands,VERMIN,FERMAN,ethnicity_retaining,5,hiding,Ferman doesn't signal Dutch origin.,retaining
+Greece,ANDRIANAKOS,ANDREW,ethnicity_hiding,5,hiding,Andrew is a common English first name used as a surname.,hiding
+Italy,TODISCO,TEDD,ethnicity_hiding,5,hiding,Tedd is Americanized beyond recognition as Italian.,hiding
+China,WAH,CHAN,ethnicity_retaining,5,retaining,Chan is immediately recognizable as a Chinese surname.,retaining
+Germany,HENNINGER,VONMUSCHWIT,ethnicity_retaining,5,retaining,Vonmuschwit's VON prefix is distinctly German.,retaining
+Germany,BONER,BONNER,ethnicity_hiding,5,retaining,Bonner with -ER ending sounds distinctly German.,hiding
+Poland,MOSES,KIMELMAN,ethnicity_retaining,5,hiding,"Kimelman is Yiddish/Jewish, not specifically Polish in origin.",retaining
+Egypt,JAMAL,JUDSON,ethnicity_hiding,5,hiding,Judson is a generic English surname.,hiding
+Netherlands,WRAZLOWSKY,WALES,ethnicity_hiding,5,hiding,"Wales is English/Welsh, not Dutch.",hiding
+Italy,BONAVENTURE,BONAVENTURA,ethnicity_retaining,5,retaining,Bonaventura maintains Italian characteristics.,retaining
+Netherlands,JODOCUS,BROKLING,ethnicity_hiding,5,hiding,Brokling doesn't signal Dutch origin.,hiding
+Italy,DENATALE,DINATALE,ethnicity_retaining,5,retaining,Dinatale remains recognizable as Italian.,retaining
+Greece,HANUSZEWSKYJ,HANUSHEVSKY,ethnicity_hiding,5,hiding,"Hanushevsky sounds Slavic/Polish, not Greek.",hiding
+Hungary,KASTL,KASIL,ethnicity_retaining,5,hiding,Kasil loses the distinctive Hungarian -KL ending.,retaining
+Germany,WARTENBERGER,WARD,ethnicity_hiding,5,hiding,Ward is a common English surname.,hiding
+Germany,SCHAECHTELE,SCHACHTELL,ethnicity_retaining,5,retaining,Schachtell maintains German phonetic patterns.,retaining
+Greece,STEPHANOPOUL,STEPHAN,ethnicity_hiding,5,hiding,Stephan is English and doesn't signal Greek origin.,hiding
+Italy,BECCARI,BEKAR,ethnicity_hiding,5,hiding,Bekar loses Italian characteristics.,hiding
+Italy,CASTORANO,CASS,ethnicity_retaining,5,hiding,Cass is an English shortening with no ethnic markers.,retaining
+Greece,KATTOS,KATOS,ethnicity_retaining,5,retaining,Katos still sounds Greek despite the dropped final -s.,retaining
+Germany,SAHER,VONSAHER,ethnicity_retaining,5,retaining,Vonsaher's VON prefix unmistakably signals German origin.,retaining
+Italy,MELNICER,MANDEL,ethnicity_hiding,5,hiding,"Mandel is Yiddish/Jewish, not specifically Italian.",hiding
+Poland,KLEINDIANST,KLEINDEINST,ethnicity_retaining,5,ambiguous,Both names sound Germanic; the change is minimal.,retaining
+Austria,ROSENBLUTH,ROSE,ethnicity_hiding,5,hiding,Rose is a common English surname.,hiding
+Russia,ZILBERBRAND,RAND,ethnicity_retaining,5,hiding,Rand is a generic English surname.,retaining
+Poland,KORNREICH,VIRSKI,ethnicity_retaining,5,retaining,Virski's -SKI ending is unmistakably Polish.,retaining
+Austria,MILLER,MULLER,ethnicity_retaining,5,retaining,Muller is clearly recognizable as German/Austrian.,retaining
+Italy,MASIANTONIO,MASCIANTONIO,ethnicity_retaining,5,retaining,Masciantonio remains recognizable as Italian.,retaining
+Germany,PHELPS,WEBER,ethnicity_retaining,5,retaining,Weber is unmistakably a German surname.,retaining
+Hungary,NEUMANN,NEWMAN,ethnicity_hiding,6,ambiguous,NEWMAN is very similar to NEUMANN and most Americans would recognize the German connection.,hiding
+Greece,FRITZ,FINTZ,ethnicity_hiding,6,hiding,Neither FRITZ nor FINTZ sounds Greek at all.,hiding
+Hungary,VAGVOLGYI,WAGNER,ethnicity_retaining,6,hiding,"WAGNER is a common German surname, not associated with Hungary.",retaining
+Poland,CUKIERMANN,ZUKIERMAN,ethnicity_retaining,6,retaining,ZUKIERMAN still sounds Yiddish/Eastern European.,retaining
+Iran,MORADOFF,MORADFAR,ethnicity_retaining,6,retaining,MORADFAR clearly sounds Persian/Iranian.,retaining
+Hungary,ISTVAN,PETER,ethnicity_retaining,6,hiding,PETER is a generic American name with no ethnic signal.,retaining
+China,JIM,HOM,ethnicity_retaining,6,retaining,HOM is recognized as a Chinese surname.,retaining
+Austria,DOBRINICH,SIPRAK,ethnicity_retaining,6,hiding,SIPRAK sounds neither Austrian nor Slavic.,retaining
+Netherlands,WOLF,WHITNEY,ethnicity_hiding,6,hiding,WHITNEY is thoroughly Americanized English.,hiding
+Germany,HITTMANN,HITTMAN,ethnicity_retaining,6,retaining,HITTMAN still sounds Germanic.,retaining
+Hungary,CSALADI,CHALADY,ethnicity_hiding,6,retaining,CHALADY still sounds Hungarian/Eastern European.,hiding
+Hungary,SAVERBRUN,SZEGO,ethnicity_retaining,6,retaining,The SZ digraph clearly marks SZEGO as Hungarian.,retaining
+Iran,ASHTIANI,AUSTIN,ethnicity_hiding,6,hiding,AUSTIN is a thoroughly Americanized English name.,hiding
+Greece,GIAKAS,YAKAS,ethnicity_retaining,6,retaining,YAKAS still has the Greek -KAS ending.,retaining
+China,TOY,LIN,ethnicity_retaining,6,ambiguous,LIN could be Chinese but isn't obviously so to all Americans.,retaining
+Iran,KHODADADKON,MOMENI,ethnicity_retaining,6,retaining,MOMENI clearly sounds Persian/Iranian.,retaining
+China,QUAN,QUON,ethnicity_retaining,6,retaining,QUON still sounds Chinese.,retaining
+Iran,TAVANA,RAYMOND,ethnicity_hiding,6,hiding,RAYMOND is a thoroughly Americanized French/English name.,hiding
+Austria,GESSL,ORTNER,ethnicity_retaining,6,retaining,ORTNER still sounds Austrian/German.,retaining
+Germany,KAVALLA,KAWALLA,ethnicity_retaining,6,ambiguous,KAWALLA could be German but the connection to origin isn't clear.,retaining
+Iran,BAGHDANOF,BAGDAN,ethnicity_retaining,6,retaining,BAGDAN still sounds Persian/Iranian.,retaining
+Hungary,GREGORZKI,GREGOCZKY,ethnicity_retaining,6,retaining,GREGOCZKY still sounds Hungarian with the -CZ- and -KY endings.,retaining
+Russia,HALIBEJ,HALIBET,ethnicity_hiding,6,retaining,HALIBET still sounds Russian.,hiding
+Austria,TEITELBAUM,THOMPSON,ethnicity_hiding,6,hiding,THOMPSON is completely Americanized; the Yiddish origin is completely obscured.,hiding
+China,RUHLMANN,CHEN,ethnicity_retaining,6,ambiguous,CHEN is Chinese but not obviously so to Americans unfamiliar with Chinese surnames.,retaining
+Greece,MEHALIS,MIHALIS,ethnicity_retaining,6,retaining,MIHALIS still has the Greek -IS ending.,retaining
+Germany,JARZOMBEK,GUNTER,ethnicity_retaining,6,hiding,"GUNTER is German, obscuring the Polish origin of JARZOMBEK.",retaining
+Hungary,SARKANY,SHARKANY,ethnicity_retaining,6,retaining,SHARKANY still sounds Hungarian/Slavic.,retaining
+Egypt,HAYOUN,MARTIN,ethnicity_hiding,6,hiding,MARTIN is a thoroughly Americanized name.,hiding
+Hungary,PASZTOR,PASTOR,ethnicity_hiding,6,hiding,PASTOR Americanizes the name despite the phonetic similarity to PASZTOR.,hiding
+Poland,PINECZUK,PINE,ethnicity_hiding,6,hiding,PINE is completely Americanized English.,hiding
+Iran,JAMIL,ARGAN,ethnicity_retaining,6,ambiguous,Both names could be Middle Eastern but neither obviously signals Iran to a typical American.,retaining
+China,YEP,WONG,ethnicity_retaining,6,retaining,WONG is widely recognized as a Chinese surname.,retaining
+China,WAH,CHU,ethnicity_retaining,6,retaining,CHU is recognized as a Chinese surname.,retaining
+Austria,RADAKOVITZ,RAYMOND,ethnicity_hiding,6,hiding,RAYMOND is completely Americanized; the Slavic origin is obscured.,hiding
+China,HOM,THICK,ethnicity_hiding,6,hiding,THICK is purely English.,hiding
+Egypt,ABDELNOUR,NICHOLAS,ethnicity_hiding,6,hiding,NICHOLAS is thoroughly Americanized.,hiding
+Japan,LIMURA,IIMURA,ethnicity_retaining,6,retaining,IIMURA still sounds Japanese.,retaining
+Germany,FEIEA,FEIER,ethnicity_retaining,6,retaining,FEIER still sounds German.,retaining
+Iran,GANNADI,TINATI,ethnicity_retaining,6,ambiguous,Both names could be Persian but aren't obviously so to a typical American.,retaining
+Netherlands,VANHEEGH,SINNEMA,ethnicity_retaining,6,hiding,SINNEMA loses the distinctive VAN- prefix that marks VANHEEGH as Dutch.,retaining
+Germany,BLANKENSTEIN,BORDEN,ethnicity_hiding,6,hiding,BORDEN is completely Americanized; the German origin is obscured.,hiding
+Greece,ANDREADIS,ANDREOTIS,ethnicity_retaining,6,retaining,ANDREOTIS still has the Greek -TIS ending.,retaining
+Germany,DOBRANSKY,DOBRANKSY,ethnicity_retaining,6,retaining,DOBRANKSY still sounds Slavic/German.,retaining
+Netherlands,VANDEWERKE,VANDEWERKEN,ethnicity_retaining,6,retaining,VANDEWERKEN retains the distinctly Dutch VAN- prefix.,retaining
+Japan,KOJIMA,MATSUDA,ethnicity_retaining,6,retaining,MATSUDA is recognized as a Japanese surname.,retaining
+Netherlands,WALRAUENS,WALRAVENS,ethnicity_hiding,6,retaining,WALRAVENS still sounds Dutch.,hiding
+Japan,KIMURA,HENJYOJI,ethnicity_retaining,6,retaining,HENJYOJI still sounds Japanese.,retaining
+Poland,KOMITAV,COMITE,ethnicity_hiding,6,hiding,COMITE is not obviously Polish; it could be Spanish or Italian.,hiding
+Netherlands,VONDAM,VANDAM,ethnicity_retaining,6,retaining,VANDAM retains the distinctly Dutch VAN- prefix.,retaining
+Egypt,INGUILIZI,ENGLISH,ethnicity_hiding,7,hiding,ENGLISH is a standard English-language surname with no foreign signifiers.,hiding
+Austria,HAIMOWITZ,HAYWORTH,ethnicity_hiding,7,hiding,HAYWORTH sounds decidedly English/Anglo-American.,hiding
+Hungary,BARSONY,BARR,ethnicity_hiding,7,hiding,BARR is a common English surname.,hiding
+Austria,MICHLICH,MIKLICH,ethnicity_retaining,7,ambiguous,MIKLICH still carries a Central European phonetic quality.,retaining
+Poland,ROTHBAWIN,CORAL,ethnicity_hiding,7,hiding,CORAL is a standard English surname with no ethnic markers.,hiding
+Iran,BAKSHANDEH,DAY,ethnicity_hiding,7,hiding,DAY is thoroughly English; BAKSHANDEH's Persian origin is completely obscured.,hiding
+Poland,SZCZYGIEL,SEGAL,ethnicity_retaining,7,hiding,SEGAL sounds Eastern European/Jewish but not distinctly Polish.,retaining
+Hungary,SZAGAN,SAGAN,ethnicity_retaining,7,hiding,SAGAN reads as English despite its Eastern European origins.,retaining
+Netherlands,WILLEM,ROOTH,ethnicity_hiding,7,hiding,ROOTH doesn't evoke Dutch or any specific ethnic origin.,hiding
+Austria,NATH,NASH,ethnicity_hiding,7,hiding,NASH is a standard English surname.,hiding
+Poland,LEWKOWSKY,LEWKOW,ethnicity_retaining,7,retaining,LEWKOW still sounds distinctly Eastern European/Jewish.,retaining
+Poland,MARASINKI,MARASINSKI,ethnicity_retaining,7,retaining,Both spellings are nearly identical and unmistakably Polish.,retaining
+Italy,SILVERLL,SILVER,ethnicity_hiding,7,hiding,SILVER doesn't signal Italian origin despite its Anglicization.,hiding
+Greece,PAPANASTASSO,PATON,ethnicity_hiding,7,hiding,PATON completely obscures the Greek PAPA- prefix.,hiding
+Hungary,EDE,TOTH,ethnicity_retaining,7,retaining,TOTH is recognizable as a Hungarian surname.,retaining
+Iran,TOOBI,TOUBY,ethnicity_retaining,7,hiding,TOUBY is Americanized and doesn't signal Persian origin.,retaining
+Greece,PAPPADOPOULO,PAPADOPOULOS,ethnicity_retaining,7,retaining,PAPADOPOULOS is unmistakably Greek (PAPA- prefix and -POULOS ending).,retaining
+Egypt,ELMKSSOD,MACKSOUD,ethnicity_hiding,7,ambiguous,MACKSOUD doesn't clearly signal Egyptian origin.,hiding
+Italy,FRANKS,FRANK,ethnicity_hiding,7,hiding,FRANK is English; the Italian origin is hidden.,hiding
+Japan,CHEUNG,LOO,ethnicity_hiding,7,hiding,LOO doesn't signal Japanese or Chinese origin.,hiding
+Iran,CHUBINEH,WOOD,ethnicity_hiding,7,hiding,WOOD is thoroughly English; Iranian origin is completely obscured.,hiding
+Netherlands,VANDYK,VANDIJK,ethnicity_retaining,7,retaining,VANDIJK retains the VAN- prefix signaling Dutch origin.,retaining
+Italy,DIMARDO,DIMARCO,ethnicity_retaining,7,retaining,DIMARCO retains Italian markers (DI- prefix and -CO ending).,retaining
+Austria,SEHATTEN,SCHATTEN,ethnicity_retaining,7,ambiguous,SCHATTEN still has Germanic/Austrian resonance despite spelling change.,retaining
+China,SHUEN,MEE,ethnicity_retaining,7,hiding,MEE is English; Chinese origin is completely hidden.,retaining
+Austria,MENDROCHOWIT,MANDROW,ethnicity_hiding,7,hiding,MANDROW doesn't signal Austrian origin.,hiding
+Italy,MRCELLINO,MARCELLINO,ethnicity_retaining,7,retaining,MARCELLINO retains Italian character (-INO ending).,retaining
+Netherlands,BYL,BLY,ethnicity_hiding,7,ambiguous,Neither BYL nor BLY clearly signals Dutch origin.,hiding
+China,KIN,JOEYEN,ethnicity_hiding,7,hiding,JOEYEN doesn't signal Chinese origin.,hiding
+Poland,GRINFELD,GRINFIELD,ethnicity_hiding,7,retaining,GRINFIELD still sounds distinctly Jewish/Eastern European.,hiding
+Netherlands,VANOUDHEUSDE,VANOUDHEUSD,ethnicity_retaining,7,retaining,VANOUDHEUSD retains VAN- prefix signaling Dutch heritage.,retaining
+Italy,CAVALLARI,CAVALLARY,ethnicity_hiding,7,retaining,CAVALLARY maintains Italian phonetic character.,hiding
+Poland,RABINOWITZ,ROBBINS,ethnicity_hiding,7,hiding,ROBBINS is English; Polish/Jewish origin is hidden.,hiding
+Italy,MARTINUCCI,MARTIN,ethnicity_hiding,7,hiding,MARTIN is English/French; Italian origin is obscured.,hiding
+Russia,KARTASCHEW,KARTUSHEFF,ethnicity_retaining,7,ambiguous,Transliteration variant KARTUSHEFF could be Russian but lacks clear markers.,retaining
+Italy,CRESCENZO,DICRESCENZO,ethnicity_retaining,7,retaining,DICRESCENZO is Italian (adding DI- actually reinforces Italian identity).,retaining
+Greece,PAMPOUKOU,PAMBOUKIS,ethnicity_retaining,7,retaining,PAMBOUKIS is recognizably Greek.,retaining
+Poland,HORBOWYJ,HERBOWY,ethnicity_retaining,7,retaining,HERBOWY sounds distinctly Polish.,retaining
+Hungary,GYULA,ERDELYI,ethnicity_retaining,7,retaining,"ERDELYI references Erdély/Transylvania, clearly Hungarian.",retaining
+Iran,THOROSE,THOROSIAN,ethnicity_retaining,7,ambiguous,-IAN ending could suggest Armenian/Persian but origin is unclear.,retaining
+Hungary,SANDOR,COOPER,ethnicity_hiding,7,hiding,COOPER is thoroughly English; Hungarian origin is completely hidden.,hiding
+Netherlands,LIMEBERTIE,LIMBERTIE,ethnicity_hiding,7,ambiguous,Neither form clearly evokes Dutch origin.,hiding
+Italy,CIBELLI,GARRIS,ethnicity_hiding,7,hiding,GARRIS is English; Italian origin is obscured.,hiding
+Greece,JANETOS,JANETON,ethnicity_hiding,7,hiding,JANETON is Americanized and doesn't clearly signal Greek origin.,hiding
+Egypt,BETCHAKDJIAN,BCHAKJIAN,ethnicity_retaining,7,ambiguous,-JIAN ending suggests Armenian but spelling change creates ambiguity.,retaining
+Egypt,COLACLIS,COLIN,ethnicity_hiding,7,hiding,COLIN is English/French; Egyptian/Greek origin is hidden.,hiding
+Egypt,MIKEAL,FANOUS,ethnicity_retaining,7,ambiguous,FANOUS doesn't clearly signal Egyptian origin to typical Americans.,retaining
+Germany,PICK,PECK,ethnicity_hiding,7,hiding,PECK is English; German origin is hidden.,hiding
+Italy,PITINGOLO,PITT,ethnicity_hiding,7,hiding,PITT is thoroughly English; Italian origin is obscured.,hiding
+China,TSEWANG,PHAKCHOK,ethnicity_hiding,7,retaining,PHAKCHOK sounds Tibetan/East Asian and suggests non-Western origin.,hiding
+Iran,TAHERI,TAHERIKERMA,ethnicity_retaining,8,hiding,Taherikerma is sufficiently modified that Americans wouldn't recognize it as Iranian.,retaining
+Hungary,FURT,FURST,ethnicity_hiding,8,hiding,Furst doesn't clearly signal Hungarian origin to typical Americans.,hiding
+Austria,WEISSMANN,VALE,ethnicity_hiding,8,hiding,Vale is a common English surname/word.,hiding
+Hungary,SZOBOSZLAY,SOBOSLAY,ethnicity_retaining,8,hiding,Soboslay has no recognizably Hungarian characteristics.,retaining
+Iran,DERCREGORIAN,FRANKLIN,ethnicity_hiding,8,hiding,Franklin is distinctly English.,hiding
+China,GEE,ARK,ethnicity_hiding,8,hiding,Ark doesn't sound Chinese.,hiding
+Greece,TSELEPATIOTI,TILLER,ethnicity_hiding,8,hiding,Tiller is a common English word/surname.,hiding
+Austria,ROTSTEIN,ROGERS,ethnicity_hiding,8,hiding,Rogers is clearly English.,hiding
+Egypt,PECHDIMALDJI,PECK,ethnicity_hiding,8,hiding,Peck is English and doesn't signal Egyptian origin.,hiding
+Hungary,NYITRAI,NITRAY,ethnicity_hiding,8,hiding,Nitray lacks distinctive Hungarian features.,hiding
+Germany,SCHLECHTER,SCHLACHTER,ethnicity_retaining,8,retaining,Schlachter is clearly recognizable as German.,retaining
+Japan,LLEWELYN,MAXWELL,ethnicity_hiding,8,hiding,"Maxwell is English/Scottish, not Japanese-sounding.",hiding
+China,TING,CHANG,ethnicity_retaining,8,retaining,Chang is a recognizable Chinese surname.,retaining
+Hungary,MARCOVICI,MARSTEN,ethnicity_hiding,8,hiding,Marsten looks English.,hiding
+Greece,PERISTERAKIS,PERRY,ethnicity_hiding,8,hiding,Perry is English; the Greek -akis ending is lost.,hiding
+Japan,MATSUMOTO,KAGIYAMA,ethnicity_retaining,8,retaining,Kagiyama has recognizable Japanese elements (-yama suffix).,retaining
+Greece,MASHAMESH,MESHE,ethnicity_hiding,8,hiding,Meshe is not identifiably Greek or Middle Eastern.,hiding
+Germany,PLOMANN,PLOMAN,ethnicity_hiding,8,ambiguous,Ploman could pass as German or English; simplified but not clearly anglicized.,hiding
+Egypt,SAKR,JOHNSON,ethnicity_hiding,8,hiding,Johnson is distinctly English.,hiding
+Austria,SUSSMANN,SUMNER,ethnicity_hiding,8,hiding,Sumner is English; Sussmann's German identity is completely lost.,hiding
+Germany,JACOBSON,JAKOBSOHN,ethnicity_retaining,8,retaining,Jakobsohn's -sohn ending is distinctly German/Jewish.,retaining
+Austria,MYSLIWY,HUNTER,ethnicity_hiding,8,hiding,Hunter is a common English word/surname.,hiding
+Iran,ELIA,LOUIS,ethnicity_hiding,8,hiding,"Louis is French/English, not Iranian.",hiding
+China,SING,DERE,ethnicity_hiding,8,hiding,Dere is not recognizably Chinese.,hiding
+Japan,OHTAKE,OTAKE,ethnicity_retaining,8,retaining,Otake still has recognizable Japanese phonetics and structure.,retaining
+Austria,BERKOVICS,MARTINETZ,ethnicity_retaining,8,hiding,Martinetz doesn't clearly signal Austrian origin.,retaining
+Iran,FARHANGUI,FARHANGI,ethnicity_retaining,8,retaining,Farhangi still sounds Persian.,retaining
+Japan,MATSUZAKI,PACO,ethnicity_hiding,8,hiding,"Paco is Spanish-sounding, not Japanese.",hiding
+Poland,CYBULSKI,SOBEL,ethnicity_retaining,8,hiding,Sobel doesn't distinctly signal Polish origin.,retaining
+Egypt,HANNA,RIZK,ethnicity_retaining,8,hiding,Rizk is not recognizably Egyptian to typical Americans.,retaining
+Germany,HORENBLAS,HORN,ethnicity_retaining,8,ambiguous,Horn could be German or simply an English word/surname.,retaining
+Italy,TRICASO,LANE,ethnicity_hiding,8,hiding,Lane is clearly English; Tricaso's Italian origin is lost.,hiding
+Iran,IMANSIAHROO,AZAR,ethnicity_retaining,8,hiding,Azar is not recognizably Iranian to most Americans.,retaining
+Japan,TANIZAKI,KAWASHIMA,ethnicity_retaining,8,retaining,Kawashima has recognizable Japanese elements (-shima suffix).,retaining
+Germany,ELBOGEN,ELBIN,ethnicity_hiding,8,hiding,Elbin doesn't clearly signal German origin.,hiding
+China,TREOANO,TREGANG,ethnicity_hiding,8,hiding,Tregang is not recognizably Chinese.,hiding
+Austria,COBAICH,COBACH,ethnicity_retaining,8,ambiguous,Cobach could be Austrian-Hungarian but is not distinctly so.,retaining
+Poland,SHAJA,FALK,ethnicity_hiding,8,hiding,Falk doesn't signal Polish origin.,hiding
+Hungary,LOEWELEVAL,HARRIS,ethnicity_hiding,8,hiding,Harris is distinctly English.,hiding
+Italy,GIOVANNI,SPANU,ethnicity_retaining,8,retaining,Spanu is recognizably Italian (Sardinian ending -anu).,retaining
+Japan,SHIIHARA,SHIHARA,ethnicity_retaining,8,retaining,Shihara retains Japanese phonetics and structure (-hara).,retaining
+Egypt,BERKOWITZ,BERKLEY,ethnicity_hiding,8,hiding,Berkley is more English; the Jewish/Egyptian signal is lost.,hiding
+Russia,CHASSER,CHASER,ethnicity_hiding,8,hiding,"Chaser looks English, not distinctly Russian.",hiding
+Iran,DERHOVHANNIS,HOVAN,ethnicity_retaining,8,hiding,Hovan is not recognizably Iranian.,retaining
+China,CHU,CHEW,ethnicity_retaining,8,ambiguous,Chew could be Chinese transliteration or English word/name.,retaining
+Austria,BRUCKNER,BROOK,ethnicity_hiding,8,hiding,Brook is a common English word.,hiding
+Iran,MALEKOTOJARI,MALEK,ethnicity_retaining,8,retaining,Malek is a recognized Persian/Islamic name element.,retaining
+Netherlands,ROOYEN,VANROOYEN,ethnicity_retaining,8,retaining,Vanrooyen retains Dutch Van- prefix.,retaining
+Netherlands,BALFOORT,BALVOORD,ethnicity_hiding,8,retaining,Balvoord retains Dutch phonetic and morphological characteristics.,hiding
+Japan,YOSHINAGA,NISHIMOTO,ethnicity_retaining,8,retaining,"Nishimoto has recognizable Japanese elements (Nishi-, -moto).",retaining
+Greece,GIANNOPOLOS,GIANOPLOS,ethnicity_retaining,9,retaining,The -pulos ending remains distinctly Greek.,retaining
+China,WOO,CHEW,ethnicity_retaining,9,ambiguous,"CHEW could be English or Chinese, unclear to typical Americans.",retaining
+Germany,LOMNITZ,LONDES,ethnicity_hiding,9,hiding,"LONDES passes as English/American, not German.",hiding
+Egypt,BENGHIAT,BENNETT,ethnicity_hiding,9,hiding,"BENNETT sounds English, doesn't signal Egyptian origin.",hiding
+Greece,CHRISOPULOS,CHRISTIE,ethnicity_hiding,9,hiding,"CHRISTIE is English-sounding, doesn't signal Greek origin.",hiding
+Russia,GUERCHELEVIT,GALOR,ethnicity_hiding,9,hiding,"GALOR sounds English/American, not Russian.",hiding
+Austria,STERNE,STERN,ethnicity_retaining,9,retaining,STERN remains distinctly German-sounding.,retaining
+Greece,BAROUH,BARUCH,ethnicity_hiding,9,hiding,BARUCH doesn't signal Greek origin to typical Americans.,hiding
+Austria,SCHLESINGER,SLATER,ethnicity_hiding,9,hiding,"SLATER is English-sounding, doesn't signal Austrian origin.",hiding
+Germany,HEINZ,STURM,ethnicity_retaining,9,retaining,STURM remains distinctly German-sounding.,retaining
+Netherlands,VANDERSTERRE,VANDERSTERR,ethnicity_retaining,9,retaining,VAN DER prefix still signals Dutch origin.,retaining
+Italy,VARRIALE,VARRIAL,ethnicity_hiding,9,retaining,VARRIAL still sounds Italian.,hiding
+Poland,NADERLICK,NADULEK,ethnicity_retaining,9,retaining,NADULEK still sounds Polish/Eastern European.,retaining
+Egypt,BOUTROS,PETERS,ethnicity_hiding,9,hiding,"PETERS is English, doesn't signal Egyptian origin.",hiding
+Iran,SARRHADI,SARHADI,ethnicity_retaining,9,retaining,SARHADI remains distinctly Persian/Iranian-sounding.,retaining
+Japan,TACHIBANO,MCINTYRE,ethnicity_hiding,9,hiding,"MCINTYRE sounds Scottish-American, doesn't signal Japanese.",hiding
+Hungary,WAGNER,VEGVARI,ethnicity_retaining,9,ambiguous,VEGVARI doesn't clearly signal Hungarian to typical Americans.,retaining
+Italy,FAIELLO,FAIELL,ethnicity_hiding,9,retaining,FAIELL still sounds Italian.,hiding
+Austria,SEDLACZEK,TAYLOR,ethnicity_hiding,9,hiding,"TAYLOR is English, doesn't signal Austrian origin.",hiding
+Iran,HAJSHAN,LOU,ethnicity_hiding,9,hiding,"LOU sounds English, doesn't signal Iranian origin.",hiding
+Egypt,EDELSTEIN,EDSON,ethnicity_hiding,9,hiding,"EDSON is English-sounding, doesn't signal Egyptian origin.",hiding
+Germany,BOHM,BOEHN,ethnicity_retaining,9,retaining,BOEHN remains distinctly German-sounding.,retaining
+Hungary,SICHERMAN,SHARON,ethnicity_hiding,9,hiding,SHARON doesn't signal Hungarian origin.,hiding
+Poland,CHMIELNICKI,ADELSON,ethnicity_hiding,9,hiding,ADELSON doesn't signal Polish origin.,hiding
+Hungary,BEZERADY,BERADY,ethnicity_retaining,9,ambiguous,BERADY doesn't clearly signal Hungarian to typical Americans.,retaining
+Egypt,FYSSENTZIDIS,FYSENTZIDES,ethnicity_retaining,9,retaining,FYSENTZIDES still looks Greek with -ides ending.,retaining
+Japan,OHTA,SHUNICHI,ethnicity_retaining,9,retaining,SHUNICHI is clearly recognizable as Japanese.,retaining
+Japan,KIFUNE,KIFUME,ethnicity_hiding,9,retaining,KIFUME still sounds Japanese.,hiding
+Poland,BARMHERLIG,BARRON,ethnicity_hiding,9,hiding,"BARRON is English, doesn't signal Polish origin.",hiding
+Poland,FUX,FUCHS,ethnicity_retaining,9,retaining,FUCHS remains distinctly German/Yiddish-sounding.,retaining
+Russia,ARMEN,ARGUTINSKY,ethnicity_retaining,9,retaining,ARGUTINSKY remains distinctly Russian-sounding.,retaining
+Poland,KOHN,CARNEGIE,ethnicity_hiding,9,hiding,"CARNEGIE sounds Scottish-American, doesn't signal Polish.",hiding
+Iran,VARDANIAN,WARD,ethnicity_hiding,9,hiding,"WARD is English, doesn't signal Iranian origin.",hiding
+Germany,HORDELHOFF,SCHULTEHORD,ethnicity_retaining,9,retaining,SCHULTEHORD remains distinctly German-sounding.,retaining
+Russia,KAMANIS,RAMANIS,ethnicity_retaining,9,ambiguous,"RAMANIS could be Russian or Greek, unclear to typical Americans.",retaining
+Hungary,GIRST,GYIMESI,ethnicity_retaining,9,ambiguous,GYIMESI doesn't clearly signal Hungarian to typical Americans.,retaining
+Austria,MAIBAUM,MAY,ethnicity_hiding,9,hiding,"MAY is English, doesn't signal Austrian origin.",hiding
+Egypt,MANSOUR,RIZK,ethnicity_retaining,9,retaining,RIZK remains distinctly Arabic-sounding.,retaining
+Hungary,KORANYI,KENT,ethnicity_hiding,9,hiding,"KENT is English, doesn't signal Hungarian origin.",hiding
+Netherlands,NULDER,FUHRMANN,ethnicity_retaining,9,hiding,"FUHRMANN sounds German, not Dutch.",retaining
+China,CHAN,SCHAN,ethnicity_hiding,9,retaining,SCHAN still sounds Chinese.,hiding
+Germany,DUBIELCZYK,DUBIELEZYK,ethnicity_retaining,9,ambiguous,DUBIELEZYK is ambiguously Eastern European (German/Polish/Yiddish).,retaining
+Austria,FELDMANN,FELDMAN,ethnicity_retaining,9,retaining,FELDMAN still sounds German/Yiddish.,retaining
+Japan,TOYOJI,SAKAMOTO,ethnicity_retaining,9,retaining,SAKAMOTO is clearly recognizable as Japanese.,retaining
+Germany,BIALOSTRORKY,STONE,ethnicity_hiding,9,hiding,"STONE is English, doesn't signal German origin.",hiding
+Austria,KORNFEIIN,KORNFEIN,ethnicity_retaining,9,retaining,KORNFEIN remains distinctly German/Yiddish-sounding.,retaining
+Greece,NIKOLAKOPOUL,NICHOLS,ethnicity_hiding,9,hiding,"NICHOLS is English, doesn't signal Greek origin.",hiding
+Hungary,DEUTSCH,ROZSA,ethnicity_retaining,9,hiding,ROZSA doesn't signal Hungarian origin to typical Americans.,retaining
+Iran,MOSES,ALEXANDER,ethnicity_hiding,9,hiding,"ALEXANDER is English-sounding, doesn't signal Iranian origin.",hiding
+Japan,KISHI,KIMURA,ethnicity_retaining,9,retaining,KIMURA is clearly recognizable as Japanese.,retaining
+Poland,LAGATKIER,LAGER,ethnicity_retaining,10,hiding,LAGER is too simplified and doesn't signal Polish origin.,retaining
+Japan,NAKAYAMA,SHOMURA,ethnicity_retaining,10,hiding,SHOMURA doesn't obviously sound Japanese to most Americans.,retaining
+Italy,IOANNISCI,IANNISCI,ethnicity_retaining,10,retaining,IANNISCI retains the Italian -CI ending.,retaining
+Italy,BLONDO,BIONDO,ethnicity_retaining,10,retaining,BIONDO still sounds Italian.,retaining
+Greece,EFRAMIDIS,EFREMIDIS,ethnicity_retaining,10,retaining,EFREMIDIS retains the characteristic Greek -idis ending.,retaining
+Greece,MONCH,MOENCH,ethnicity_hiding,10,hiding,Neither MONCH nor MOENCH obviously signals Greek origin.,hiding
+Netherlands,HENDRIKS,HENDRICKS,ethnicity_hiding,10,ambiguous,"HENDRICKS could signal Dutch, German, or Scandinavian equally.",hiding
+Egypt,SCIAMMAS,SHAMMAS,ethnicity_retaining,10,retaining,SHAMMAS signals Middle Eastern/Egyptian Coptic origin.,retaining
+Italy,ADORNO,ADORN,ethnicity_hiding,10,hiding,ADORN is a generic English word that obscures Italian origin.,hiding
+Russia,PASKEVICIUS,PASKUS,ethnicity_retaining,10,hiding,PASKUS loses the Russian -CIUS/-ENKO suffix.,retaining
+Egypt,AYAAD,SHENOUDA,ethnicity_retaining,10,retaining,SHENOUDA is a recognizable Coptic Egyptian name.,retaining
+Russia,SMELLIE,SMILEY,ethnicity_hiding,10,hiding,"SMILEY sounds Scottish, not Russian.",hiding
+Greece,MOHAS,MOKAS,ethnicity_retaining,10,retaining,MOKAS retains the Greek -AS ending.,retaining
+Netherlands,FREDRICK,FRANK,ethnicity_retaining,10,hiding,FRANK doesn't signal Dutch origin.,retaining
+Iran,ANDISHEH,ANDISH,ethnicity_retaining,10,retaining,ANDISH still sounds Persian despite being shortened.,retaining
+Poland,DERWISZ,DERVISH,ethnicity_hiding,10,hiding,"DERVISH is an English word, obscuring the Polish original.",hiding
+Germany,DONATH,DONAT,ethnicity_hiding,10,hiding,DONAT is too simplified to obviously signal German origin.,hiding
+Iran,BABAYANS,BABAIAN,ethnicity_retaining,10,retaining,BABAIAN retains the Persian -AN ending.,retaining
+Hungary,POCZE,PAUL,ethnicity_hiding,10,hiding,PAUL is a generic English name.,hiding
+Egypt,ISKANDAR,SELIM,ethnicity_retaining,10,ambiguous,Both are Arabic but unclear if Americans would distinguish Egypt from other Arab nations.,retaining
+Poland,HAJNUS,HAYNUS,ethnicity_hiding,10,retaining,HAYNUS remains recognizable as Polish with minimal change.,hiding
+Netherlands,MCMILLAN,MCMILLIAN,ethnicity_hiding,10,hiding,Neither MCMILLAN nor MCMILLIAN signals Dutch origin specifically.,hiding
+Iran,ELIADARDACH,DARDACHTI,ethnicity_retaining,10,retaining,DARDACHTI still sounds Persian.,retaining
+Poland,MALESZEWSKI,MALLEN,ethnicity_hiding,10,hiding,MALLEN loses the distinctive Polish -EWSKI suffix.,hiding
+Russia,WILLIAMSON,WILLIANSON,ethnicity_hiding,10,hiding,"WILLIANSON sounds English/Scottish, not Russian.",hiding
+Austria,FALKENFLECK,WEIL,ethnicity_retaining,10,hiding,WEIL is too generic; FALKENFLECK was obviously German.,retaining
+Greece,PAPADOGEORGA,PAPPAS,ethnicity_retaining,10,retaining,PAPPAS is obviously Greek to most Americans.,retaining
+Egypt,CARALI,CARELL,ethnicity_hiding,10,ambiguous,Both CARALI and CARELL could be Italian or Mediterranean.,hiding
+China,QUON,THAM,ethnicity_hiding,10,hiding,THAM doesn't obviously sound Chinese.,hiding
+Japan,TAUAKA,TANAKA,ethnicity_retaining,10,retaining,"TANAKA is a classic, recognizable Japanese name.",retaining
+Netherlands,HEEMSBERGEN,WILLIAMS,ethnicity_hiding,10,hiding,WILLIAMS is English; HEEMSBERGEN was clearly Dutch.,hiding
+Austria,SCHULOCK,OSTERMANN,ethnicity_retaining,10,retaining,OSTERMANN sounds German/Austrian.,retaining
+Russia,POGORELSKY,BURNS,ethnicity_hiding,10,hiding,BURNS is English; POGORELSKY was clearly Russian.,hiding
+Russia,KOSTUCZENKO,MALY,ethnicity_hiding,10,hiding,MALY doesn't obviously signal Russian origin.,hiding
+Germany,SAMURIN,RIBNER,ethnicity_hiding,10,hiding,RIBNER is Jewish but doesn't obviously signal German origin.,hiding
+Netherlands,VANDERPAS,COLE,ethnicity_hiding,10,hiding,COLE is English; VANDERPAS clearly had Dutch VAN DER prefix.,hiding
+Japan,SHIMOTAKAHAR,SHIMOTAKAHA,ethnicity_retaining,10,retaining,SHIMOTAKAHA sounds Japanese.,retaining
+Germany,FORTKORD,GUENTHER,ethnicity_retaining,10,retaining,GUENTHER is an obviously German name.,retaining
+Hungary,ISTVAN,NAGY,ethnicity_retaining,10,retaining,NAGY is a recognizable Hungarian name.,retaining
+Italy,CICCARONE,CARON,ethnicity_hiding,10,hiding,CARON is not obviously Italian; CICCARONE clearly was.,hiding
+Iran,GITTI,YONANGITTI,ethnicity_retaining,10,ambiguous,Unclear whether either name would signal Iranian origin to most Americans.,retaining
+Italy,LOSPINOSO,GATES,ethnicity_hiding,10,hiding,GATES is English; LOSPINOSO was clearly Italian.,hiding
+Iran,NAJAFI,HUGO,ethnicity_hiding,10,hiding,HUGO is European; NAJAFI was clearly Persian.,hiding
+Poland,ZELVANSKY,BENAIR,ethnicity_hiding,10,hiding,BENAIR doesn't signal Polish origin.,hiding
+Italy,PATENIO,PATERNO,ethnicity_retaining,10,retaining,PATERNO sounds Italian.,retaining
+Poland,GRODZINSKI,GRODEN,ethnicity_hiding,10,hiding,GRODEN doesn't retain the Polish -INSKI ending.,hiding
+Poland,TOMASZEWSKI,THOMAS,ethnicity_hiding,10,hiding,THOMAS is English; TOMASZEWSKI was clearly Polish.,hiding
+Egypt,HARARI,HARCOURT,ethnicity_hiding,10,hiding,HARCOURT is English; HARARI was clearly Middle Eastern.,hiding
+Italy,CORALLO,CORALL,ethnicity_hiding,10,retaining,CORALL sounds Italian.,hiding
+Greece,VERTANESSIAN,ELBAL,ethnicity_hiding,10,hiding,ELBAL doesn't signal Greek/Armenian; VERTANESSIAN clearly had the Armenian -ESSIAN ending.,hiding
+Hungary,LUTROV,LANDY,ethnicity_retaining,11,hiding,LUTROV signals Eastern European; LANDY sounds English.,retaining
+Russia,LOSSOVITZ,RED,ethnicity_hiding,11,hiding,LOSSOVITZ is unmistakably Russian (Slavic -itz); RED is plainly English.,hiding
+Hungary,MORGEN,MORGAN,ethnicity_hiding,11,hiding,MORGEN is German; MORGAN sounds Irish-English.,hiding
+Egypt,ALFANDARY,ALEXANDER,ethnicity_hiding,11,hiding,ALFANDARY signals Arabic origin; ALEXANDER is Greco-English.,hiding
+Egypt,BENATTAR,BENNETT,ethnicity_hiding,11,hiding,BENATTAR is Arabic; BENNETT sounds English.,hiding
+China,FONG,HO,ethnicity_retaining,11,retaining,Both FONG and HO are recognizable as Chinese surnames.,retaining
+Japan,KHIKAWA,ICHIKAWA,ethnicity_retaining,11,retaining,ICHIKAWA clearly signals Japanese with -kawa ending.,retaining
+China,SING,LELE,ethnicity_hiding,11,hiding,SING could pass as English; LELE doesn't signal Chinese origin.,hiding
+Hungary,STRAUSZ,STEVENS,ethnicity_hiding,11,hiding,STRAUSZ signals Eastern European; STEVENS is English.,hiding
+Germany,ARONOWITZ,ALDEN,ethnicity_hiding,11,hiding,ARONOWITZ is unmistakably Yiddish; ALDEN sounds English.,hiding
+Austria,SCHAFER,SCHAEFFER,ethnicity_retaining,11,retaining,Both are German surnames; SCHAEFFER is a recognizable variant.,retaining
+Poland,TETELBAUM,BAUM,ethnicity_retaining,11,hiding,"Removing TETEL- from TETELBAUM leaves BAUM, which sounds more broadly Germanic than distinctly Hungarian.",retaining
+Germany,BUTZENGEIGER,GEIGER,ethnicity_retaining,11,retaining,GEIGER is unmistakably a German surname (fiddler).,retaining
+China,CHING,YOUNG,ethnicity_retaining,11,hiding,CHING is Chinese; YOUNG sounds English.,retaining
+Italy,LOVINE,JOVINE,ethnicity_hiding,11,retaining,Both LOVINE and JOVINE sound Italian.,hiding
+China,WAH,SARM,ethnicity_hiding,11,hiding,WAH could signal Chinese; SARM does not.,hiding
+Germany,SCHADCI,SCHADEI,ethnicity_retaining,11,retaining,Minor spelling variation (SCHADCI/SCHADEI); both German.,retaining
+Netherlands,VANRAVENHORS,VANRAVENHOR,ethnicity_retaining,11,retaining,Removing -s; both remain clearly Dutch.,retaining
+Germany,RUMP,STERNITZKY,ethnicity_retaining,11,hiding,"RUMP is German; STERNITZKY signals Eastern European/Yiddish, not German.",retaining
+Germany,FREUND,KRAKAU,ethnicity_retaining,11,hiding,FREUND is German; KRAKAU (Kraków) signals Polish.,retaining
+Iran,SHAHAB,SHAHABI,ethnicity_retaining,11,retaining,Both SHAHAB and SHAHABI are unmistakably Persian.,retaining
+Germany,QUINN,PRINGLE,ethnicity_hiding,11,hiding,QUINN is Irish; PRINGLE is English—neither signals German origin.,hiding
+Russia,KARLSONS,KARLSON,ethnicity_hiding,11,retaining,Dropping final -s; KARLSON remains recognizably Russian.,hiding
+Netherlands,LEEDEKERKEN,EDEN,ethnicity_hiding,11,hiding,LEEDEKERKEN is unmistakably Dutch; EDEN is English.,hiding
+Egypt,ELMASRY,MIKHAIL,ethnicity_retaining,11,hiding,"MIKHAIL sounds Russian/Greek, not specifically Egyptian.",retaining
+Iran,MOTARJEMI,MOORE,ethnicity_hiding,11,hiding,MOTARJEMI is Persian; MOORE sounds English-Irish.,hiding
+Japan,IDA,YONEMOCHI,ethnicity_retaining,11,retaining,Both IDA and YONEMOCHI are recognizably Japanese.,retaining
+China,YOU,MON,ethnicity_retaining,11,hiding,YOU could signal Chinese; MON does not.,retaining
+Germany,BAUMANN,BOWMAN,ethnicity_hiding,11,hiding,BAUMANN is German; BOWMAN sounds English.,hiding
+Austria,GOLDBERG,GORT,ethnicity_hiding,11,hiding,GOLDBERG is unmistakably German-Jewish; GORT is English.,hiding
+Netherlands,WOENSDRECT,WOENSDREGT,ethnicity_retaining,11,retaining,Minor spelling variation (WOENSDRECT/WOENSDREGT); both Dutch.,retaining
+Austria,BENZA,BENDZA,ethnicity_retaining,11,ambiguous,BENZA and BENDZA are so similar it's unclear whether either clearly signals Austrian origin.,retaining
+Russia,ZEREBKO,BERGEN,ethnicity_retaining,11,hiding,ZEREBKO is Russian; BERGEN sounds Scandinavian-English.,retaining
+Greece,NICKOLOPOULO,NICKOLS,ethnicity_hiding,11,hiding,NICKOLOPOULO is unmistakably Greek; NICKOLS is English.,hiding
+Netherlands,KOOTSTRA,KOOTST,ethnicity_retaining,11,ambiguous,Removing -ra from KOOTSTRA leaves KOOTST still Dutch-sounding but less clearly distinctive.,retaining
+Russia,BLACKER,BLACHER,ethnicity_hiding,11,hiding,BLACHER does not clearly signal Russian origin to most Americans.,hiding
+Italy,BOZISKOVICH,BOSICO,ethnicity_retaining,11,hiding,BOZISKOVICH's -kovich ending signals Slavic; BOSICO's origin is ambiguous and does not clearly signal the origin.,retaining
+Germany,ROSENBAUM,REED,ethnicity_hiding,11,hiding,ROSENBAUM is unmistakably German-Jewish; REED is English.,hiding
+Egypt,LATIF,FRANCIS,ethnicity_hiding,11,hiding,LATIF is Arabic; FRANCIS is English.,hiding
+Egypt,STEFANOU,STEPHENS,ethnicity_hiding,11,hiding,STEFANOU is Greek; STEPHENS sounds English.,hiding
+Netherlands,VANDEBURG,VANDENBURG,ethnicity_retaining,11,retaining,Adding -burg; both clearly Dutch-Germanic.,retaining
+Hungary,SZEKELY,SEKELY,ethnicity_retaining,11,retaining,Removing the diacritic from SZEKELY preserves the Hungarian -y ending.,retaining
+Iran,BOURKE,BURKE,ethnicity_hiding,11,hiding,"BOURKE/BURKE sound Irish, not Iranian.",hiding
+Greece,PAPANICOLAOU,BURLOW,ethnicity_hiding,11,hiding,PAPANICOLAOU is unmistakably Greek; BURLOW is English.,hiding
+Egypt,ASCER,ASHER,ethnicity_retaining,11,hiding,ASHER sounds Hebrew-Jewish rather than specifically Egyptian.,retaining
+Russia,JAGUCANSKIS,JANSON,ethnicity_hiding,11,hiding,JAGUCANSKIS is Russian-Baltic; JANSON sounds Scandinavian-English.,hiding
+Iran,HOSYIN,JAMSHIDI,ethnicity_retaining,11,retaining,JAMSHIDI's Persian suffix -jedi clearly signals Iranian origin.,retaining
+Italy,PARRNELLO,PARRINELLO,ethnicity_retaining,11,retaining,Spelling variation; both remain recognizably Italian.,retaining
+Germany,RIEP,REED,ethnicity_hiding,11,hiding,RIEP is German; REED is English.,hiding
+Germany,GRIEBSTEIN,GERHARD,ethnicity_hiding,11,retaining,GERHARD is unmistakably a German-Austrian surname.,hiding
+Greece,HAJINICOLAOU,HAJINIKOLAOU,ethnicity_retaining,12,retaining,Spelling change preserves Greek-sounding name,retaining
+Hungary,ZEICHNER,TALBOT,ethnicity_hiding,12,hiding,German name completely replaced with English form,hiding
+Poland,STRZELCZYK,SHELCHICK,ethnicity_hiding,12,hiding,Polish structure replaced with anglicized spelling,hiding
+Hungary,TUNGLER,HADEN,ethnicity_hiding,12,hiding,German/Hungarian surname replaced with English,hiding
+Egypt,STANDLEY,STANLEY,ethnicity_hiding,12,hiding,Anglicizes to fully English-sounding form,hiding
+Netherlands,KESTEREN,SMITTENAAR,ethnicity_hiding,12,retaining,Both maintain Dutch-sounding structure,hiding
+Egypt,BEHAYEM,REHAYEM,ethnicity_retaining,12,retaining,Spelling change preserves Arabic-Egyptian form,retaining
+Netherlands,GODFRIED,MULDER,ethnicity_retaining,12,retaining,Mulder is Dutch word for 'miller',retaining
+Austria,JUNGERMANNS,YOUNGERMAN,ethnicity_retaining,12,ambiguous,Partially anglicized but Germanic -man ending remains,retaining
+Iran,DAVOODZADEH,DAVID,ethnicity_retaining,12,hiding,Persian name replaced with Hebrew/English form,retaining
+Poland,DYRKAWEC,DERKOWITZ,ethnicity_retaining,12,retaining,-witz ending preserves Eastern European markers,retaining
+Poland,SZOR,SHOR,ethnicity_hiding,12,hiding,Polish sz- combination removed,hiding
+Egypt,YOUSSEF,MARAY,ethnicity_hiding,12,hiding,Arabic name replaced with form lacking ethnic markers,hiding
+Italy,BOSCHETTI,KELLY,ethnicity_hiding,12,hiding,Italian surname replaced with Irish English,hiding
+Iran,AMINI,AMINOFF,ethnicity_retaining,12,hiding,Persian name rewritten with Russian -off ending,retaining
+Austria,CHLAMTATSCH,CLAMONS,ethnicity_hiding,12,hiding,German surname replaced with English form,hiding
+Poland,CHRAMOY,HERMON,ethnicity_retaining,12,hiding,Polish surname replaced with form lacking ethnic signals,retaining
+China,MARQ,MARQUAND,ethnicity_hiding,12,hiding,Neither obviously signals China; Marquand sounds English,hiding
+Netherlands,DENHARTOG,HARTOG,ethnicity_hiding,12,retaining,Both maintain Dutch-sounding phonetics,hiding
+Iran,NAHID,FOSTER,ethnicity_hiding,12,hiding,Persian name replaced with English form,hiding
+Poland,MARKOWICZ,MARK,ethnicity_hiding,12,hiding,Polish -wicz ending removed for English form,hiding
+Netherlands,REINARTZ,REINERTZ,ethnicity_retaining,12,retaining,Both maintain Germanic appearance,retaining
+Italy,BERTOLOTTI,BARTLEY,ethnicity_hiding,12,hiding,Italian surname replaced with English form,hiding
+Hungary,TREMER,TREMMER,ethnicity_hiding,12,retaining,Both sound Germanic or Eastern European,hiding
+China,THET,MYINT,ethnicity_hiding,12,hiding,Neither obviously signals China; Myint sounds Southeast Asian,hiding
+Italy,SAKOUSCHEGG,SAKS,ethnicity_hiding,12,hiding,Complex surname simplified to English form,hiding
+Poland,MENDERZYCKE,MENDER,ethnicity_retaining,12,hiding,Polish structure replaced with English,retaining
+Poland,GRYGIELKO,GRYGIERKO,ethnicity_retaining,12,retaining,Spelling variation preserves Polish phonetics,retaining
+Netherlands,BALLENOUX,BALLENDUX,ethnicity_hiding,12,retaining,Both maintain Dutch or Low Country sound,hiding
+Italy,PIETRO,LORENZONI,ethnicity_retaining,12,retaining,Both clearly Italian in structure,retaining
+Austria,REDERT,REDER,ethnicity_retaining,12,retaining,Minimal change preserves Germanic sound,retaining
+Egypt,WAFA,HASSAN,ethnicity_retaining,12,retaining,Both are Arabic-Islamic surnames,retaining
+Italy,BROCCOLERI,BRUCCULERI,ethnicity_retaining,12,retaining,Spelling change preserves Italian form,retaining
+Iran,MICHAEL,MICHAE,ethnicity_hiding,12,ambiguous,Minimal change to already English-sounding name,hiding
+China,MON,HUMM,ethnicity_hiding,12,hiding,Neither clearly signals China; Humm sounds English,hiding
+Austria,KOHN,KEATS,ethnicity_hiding,12,hiding,German/Jewish surname replaced with English,hiding
+Japan,YANAGI,YANGI,ethnicity_retaining,12,retaining,Spelling variant preserves Japanese appearance,retaining
+Japan,AMEMIYA,GONDAI,ethnicity_retaining,12,hiding,Removes distinctly Japanese -miya morphology,retaining
+Germany,KIWASZ,KIWAS,ethnicity_hiding,12,hiding,Slavic -sz ending removed for simpler form,hiding
+China,OCK,ENG,ethnicity_retaining,12,hiding,Neither obviously signals China; Eng sounds English,retaining
+Iran,GEYDEN,LEYDEN,ethnicity_hiding,12,hiding,Persian name changed to Dutch-sounding form,hiding
+China,CHUONG,FAH,ethnicity_retaining,12,hiding,Neither obviously signals China; Fah sounds English,retaining
+Greece,VASILIPOLOUS,VASILOPOULOS,ethnicity_retaining,12,retaining,Greek ending maintained despite spelling variation,retaining
+Austria,SZANTO,BARTON,ethnicity_hiding,12,hiding,Hungarian surname replaced with English form,hiding
+Russia,JUSTSCHUK,JUSHCHUK,ethnicity_retaining,12,retaining,Minimal change preserves Russian-Slavic sound,retaining
+Netherlands,STROPP,STROOP,ethnicity_retaining,12,retaining,Spelling variant maintains Dutch appearance,retaining
+Russia,SHALFEIEFF,SHELTON,ethnicity_hiding,12,hiding,Russian surname completely replaced with English,hiding
+Russia,STUMBRIS,STUMBRS,ethnicity_retaining,12,retaining,Minimal change preserves Russian-Slavic sound,retaining
+Hungary,PATAKFALVI,PATEK,ethnicity_retaining,12,retaining,Shortened form retains Eastern European character,retaining
+Austria,TAUBENKUEBEL,TAFT,ethnicity_hiding,12,hiding,German surname completely replaced with English,hiding
+Austria,SCHEYVONSZEN,SHEY,ethnicity_hiding,13,hiding,Shey is too simplified and generic to signal Austrian origin.,hiding
+Italy,CUCCIO,PUCCIO,ethnicity_retaining,13,retaining,Puccio is recognizably Italian to most Americans.,retaining
+Egypt,HASSEN,ASKER,ethnicity_retaining,13,hiding,"Asker sounds English, not Egyptian.",retaining
+Russia,MCHITARJAN,MKITARIAN,ethnicity_retaining,13,retaining,Mkitarian still sounds Caucasian/Armenian.,retaining
+Italy,CRESTONI,CRESTON,ethnicity_hiding,13,hiding,Creston sounds English and doesn't clearly signal Italy.,hiding
+Hungary,LEPAR,LEKAI,ethnicity_retaining,13,ambiguous,Lekai has an Eastern European feel but isn't definitively Hungarian.,retaining
+Italy,ABBONDANBOLO,ABBONDANDOLD,ethnicity_hiding,13,retaining,Abbondandold retains the distinctive Italian 'Abbondan' beginning.,hiding
+Germany,KARLIEHS,KERLIEHS,ethnicity_retaining,13,retaining,Kerliehs still sounds clearly Germanic.,retaining
+Japan,YAMAGUCHI,STEMPLE,ethnicity_hiding,13,hiding,Stemple is entirely English and conceals Japanese origin.,hiding
+Austria,SCHECHTER,SHECTER,ethnicity_hiding,13,retaining,Shecter still sounds Germanic/Jewish.,hiding
+Poland,HUCALUK,HUTSALIUK,ethnicity_retaining,13,ambiguous,Hutsaliuk sounds Slavic but not obviously Polish to all Americans.,retaining
+Italy,EMMANUAL,EMMANUEL,ethnicity_hiding,13,ambiguous,Emmanuel could originate from multiple European countries.,hiding
+Italy,ANASTOSIO,ANASTASIO,ethnicity_retaining,13,retaining,Anastasio is recognizably Italian.,retaining
+Italy,NICOLA,PANUCCIO,ethnicity_retaining,13,retaining,Panuccio is recognizably Italian.,retaining
+China,NGOON,MACK,ethnicity_hiding,13,hiding,Mack is entirely English.,hiding
+Austria,MARINRULICH,MARINZULICH,ethnicity_retaining,13,ambiguous,Marinzulich still sounds Germanic but is not obviously Austrian.,retaining
+Austria,HIRSLHLER,HIRSCHLER,ethnicity_retaining,13,retaining,Hirschler is recognizably Germanic/Austrian.,retaining
+China,YET,LIME,ethnicity_hiding,13,hiding,Lime is entirely English.,hiding
+Germany,SCHWERIN,SHERWIN,ethnicity_hiding,13,hiding,Sherwin is Anglicized and less obviously German than the original.,hiding
+Iran,ARAGHI,HESHMATI,ethnicity_retaining,13,retaining,Heshmati sounds Persian to most Americans.,retaining
+Iran,LIMANJOOBI,DAY,ethnicity_hiding,13,hiding,Day is entirely English.,hiding
+Netherlands,ACOHEN,ACON,ethnicity_hiding,13,ambiguous,Acon could be Dutch or Hebrew but is not obviously either.,hiding
+Austria,SOMERSTEIN,SOMERS,ethnicity_hiding,13,hiding,Somers is English and doesn't signal Austrian origin.,hiding
+China,WANG,PRINCE,ethnicity_hiding,13,hiding,Prince is entirely English.,hiding
+China,ART,HALL,ethnicity_hiding,13,hiding,Hall is entirely English.,hiding
+Austria,RONDY,BONDY,ethnicity_hiding,13,ambiguous,Bondy could be either Austrian or English.,hiding
+Egypt,MICHELLEPIS,MITCHELL,ethnicity_hiding,13,hiding,Mitchell is English and conceals Egyptian origin.,hiding
+China,KONG,LEW,ethnicity_retaining,13,ambiguous,Lew could be a Chinese transliteration but is also ambiguous.,retaining
+Germany,ERNEST,HARDER,ethnicity_hiding,13,retaining,Harder is recognizably Germanic.,hiding
+Japan,FURAMURA,KISANUKI,ethnicity_retaining,13,retaining,Kisanuki is recognizably Japanese.,retaining
+Russia,AROUSTAMM,GORIGIN,ethnicity_retaining,13,hiding,Gorigin is entirely English and doesn't sound Russian.,retaining
+Egypt,YOUSSEF,FARAG,ethnicity_retaining,13,retaining,Farag is recognizably Arabic/Egyptian.,retaining
+China,DOON,FONG,ethnicity_retaining,13,ambiguous,Fong could be a Chinese transliteration but is not obviously so.,retaining
+Greece,AHMET,ECIM,ethnicity_hiding,13,ambiguous,Ecim could sound Turkish or Greek but is not obviously either.,hiding
+Netherlands,VOIGT,OIGT,ethnicity_hiding,13,ambiguous,Oigt sounds Germanic but isn't obviously Dutch.,hiding
+China,SEMYON,TING,ethnicity_retaining,13,hiding,Ting sounds Chinese but original was Russian—complete concealment.,retaining
+Egypt,KHALIL,BOUTROS,ethnicity_retaining,13,retaining,Boutros is recognizably Arabic.,retaining
+Poland,FAINBERG,FEINBERG,ethnicity_retaining,13,ambiguous,Feinberg still sounds Germanic/Jewish but origin isn't obvious to all.,retaining
+China,DEAR,DARE,ethnicity_hiding,13,hiding,Dare doesn't signal Chinese origin.,hiding
+Greece,ARGYRUPOULOS,POULOS,ethnicity_retaining,13,retaining,Poulos is recognizably Greek.,retaining
+Italy,ARGENTIRE,ARGENTIERI,ethnicity_retaining,13,retaining,Argentieri is recognizably Italian.,retaining
+Russia,LIBADAS,LABIDAS,ethnicity_retaining,13,ambiguous,Labidas sounds Slavic but not obviously Russian to most Americans.,retaining
+Iran,SHAJ,ROCKNY,ethnicity_hiding,13,hiding,Rockny is English and doesn't sound Iranian.,hiding
+Egypt,ISKANDER,FADEL,ethnicity_retaining,13,retaining,Fadel is recognizably Arabic/Egyptian.,retaining
+Netherlands,KNOT,KNOTT,ethnicity_hiding,13,ambiguous,Knott sounds Germanic but isn't obviously Dutch to most Americans.,hiding
+Russia,BSASSO,BSHASSO,ethnicity_retaining,13,ambiguous,Bshasso is unclear in its origin signals.,retaining
+Iran,MOHEBBI,NAYEH,ethnicity_retaining,13,ambiguous,Nayeh could be Persian but is not obviously so to most Americans.,retaining
+Russia,CHAIMSONAS,HAIMSON,ethnicity_hiding,13,retaining,Haimson still sounds Jewish/Russian.,hiding
+China,YUN,SITT,ethnicity_hiding,13,ambiguous,Sitt could be a Chinese transliteration but is not obvious.,hiding
+Hungary,REMUS,MURAY,ethnicity_hiding,13,ambiguous,Muray sounds Eastern European but isn't obviously Hungarian.,hiding
+Germany,ORNSTEIN,EDGAR,ethnicity_hiding,14,hiding,EDGAR is a generic English name with no German markers.,hiding
+Egypt,SHAK,ISHAK,ethnicity_retaining,14,retaining,ISHAK remains recognizable as an Arabic/Middle Eastern name.,retaining
+Netherlands,RODRIGUEZ,RODRIQUEZ,ethnicity_retaining,14,ambiguous,"Both RODRIGUEZ and RODRIQUEZ sound Spanish, not Dutch.",retaining
+Egypt,CHENONDA,ROCKWELL,ethnicity_hiding,14,hiding,ROCKWELL is entirely English without Egyptian markers.,hiding
+Netherlands,FONTIUN,FONTYN,ethnicity_hiding,14,retaining,FONTYN retains Dutch/Northern European phonetics.,hiding
+Russia,MIROSHCHENKO,MIRO,ethnicity_retaining,14,hiding,MIRO is a generic short name without Russian characteristics.,retaining
+Austria,SWOBODO,SWOBODA,ethnicity_retaining,14,retaining,SWOBODA remains distinctly Austrian/Central European.,retaining
+Italy,WEISSHAPPEL,WEISSHAPEL,ethnicity_hiding,14,retaining,"WEISSHAPEL contains WEISS, which signals German/Jewish origin rather than Italian.",hiding
+Poland,FLAK,FLACK,ethnicity_hiding,14,hiding,FLACK passes as English despite the Polish original.,hiding
+Hungary,ILLES,ELLIS,ethnicity_hiding,14,hiding,ELLIS is entirely English while ILLES is distinctly Hungarian.,hiding
+Austria,BRANDSTATTER,BRAND,ethnicity_retaining,14,hiding,BRAND is generic English while BRANDSTATTER clearly signals Austrian origin.,retaining
+Netherlands,FIJTEN,FYTEN,ethnicity_retaining,14,retaining,FYTEN preserves Dutch phonetic features.,retaining
+Italy,DREONBERNARD,DREON,ethnicity_hiding,14,retaining,DREON still sounds Italian despite the shortening.,hiding
+Japan,BREECH,KAZUNARI,ethnicity_retaining,14,retaining,KAZUNARI is unmistakably Japanese.,retaining
+Greece,MANOUSO,MANOUSOS,ethnicity_retaining,14,retaining,Both names sound distinctly Greek.,retaining
+China,BURN,ENGACHSON,ethnicity_hiding,14,hiding,Neither BURN nor ENGACHSON signals Chinese origin.,hiding
+Egypt,HASABALLAL,HAROUN,ethnicity_retaining,14,retaining,HAROUN remains recognizable as Arabic/Egyptian.,retaining
+Egypt,MOURAD,MOORE,ethnicity_hiding,14,hiding,MOORE is generic English while MOURAD is clearly Egyptian.,hiding
+Iran,MANSOUR,MANSOOR,ethnicity_hiding,14,retaining,Both remain recognizably Persian/Middle Eastern.,hiding
+Poland,SZARPANSKI,SHARP,ethnicity_hiding,14,hiding,SHARP is entirely English while SZARPANSKI is clearly Polish.,hiding
+Russia,KOEIHS,KOCINS,ethnicity_retaining,14,ambiguous,KOCINS doesn't clearly signal Russian origin.,retaining
+Netherlands,ANTONIE,GOVERTS,ethnicity_retaining,14,ambiguous,GOVERTS could be Dutch but ANTONIE's origin is unclear.,retaining
+Iran,MOTAZEDBAHRI,BAHERI,ethnicity_retaining,14,retaining,BAHERI remains clearly Persian/Iranian.,retaining
+Poland,ELKENBOJM,ELKEN,ethnicity_hiding,14,hiding,ELKEN is far more anglicized than ELKENBOJM.,hiding
+Italy,STEFANO,DAVID,ethnicity_hiding,14,hiding,DAVID is biblical/generic while STEFANO is distinctly Italian.,hiding
+Russia,DJATSCHUK,DIACHUK,ethnicity_retaining,14,retaining,DIACHUK preserves Russian phonetics.,retaining
+Netherlands,NATHANSOHN,NATHANSON,ethnicity_hiding,14,retaining,NATHANSON retains Jewish/Eastern European identity despite anglicization.,hiding
+Netherlands,DIRKS,DIERKS,ethnicity_retaining,14,retaining,DIERKS preserves Dutch characteristics.,retaining
+Austria,DESTRAKOSCH,DESTRAKOSH,ethnicity_retaining,14,retaining,DESTRAKOSH maintains Austro-Hungarian phonetic markers.,retaining
+Germany,REIFFERSCHEI,RATSCH,ethnicity_retaining,14,hiding,RATSCH loses the Germanic ending and sounds less German.,retaining
+Greece,KARATHOMAS,THOMAS,ethnicity_hiding,14,hiding,THOMAS is generic while KARATHOMAS is clearly Greek.,hiding
+Netherlands,DEMONCHY,DEMONCY,ethnicity_hiding,14,ambiguous,Both sound European but lack clear Dutch markers.,hiding
+Greece,JOSEPH,DAVID,ethnicity_hiding,14,hiding,Both JOSEPH and DAVID are biblical names without Greek markers.,hiding
+Russia,GERASIMIDES,GERASIMIDIS,ethnicity_retaining,14,retaining,GERASIMIDIS retains clear Russo-Greek characteristics.,retaining
+Egypt,ALTOUNIRN,ALTOUNIAN,ethnicity_retaining,14,retaining,Both sound recognizably Egyptian/Arabic.,retaining
+Germany,ZACHRINGER,ZAEHRINGER,ethnicity_retaining,14,retaining,ZAEHRINGER preserves German umlauted spelling.,retaining
+Netherlands,SMIT,VANSMISSAERT,ethnicity_retaining,14,retaining,VANSMISSAERT is distinctly Dutch with the 'van' prefix.,retaining
+Japan,INOUE,KUMAMARU,ethnicity_retaining,14,retaining,Both are distinctly Japanese names.,retaining
+Italy,RICCIULLI,RICHLEY,ethnicity_hiding,14,hiding,RICHLEY sounds English while RICCIULLI is distinctly Italian.,hiding
+Germany,GOPFERT,GOEPFERT,ethnicity_retaining,14,retaining,GOEPFERT preserves German umlauted spelling.,retaining
+China,PARK,BOCK,ethnicity_hiding,14,hiding,BOCK is German-sounding; PARK is ambiguous for Chinese origin.,hiding
+Egypt,GHALIBASKHA,BASKHAROUN,ethnicity_retaining,14,retaining,BASKHAROUN remains recognizably Egyptian/Arabic.,retaining
+Egypt,GUIRGUIS,GEORGE,ethnicity_hiding,14,hiding,GEORGE is generic while GUIRGUIS signals Egyptian origin.,hiding
+Russia,AGAOGLU,AGAOGLY,ethnicity_hiding,14,retaining,AGAOGLY preserves Caucasian/Russian phonetics.,hiding
+Russia,SANDANAVAGE,SANDS,ethnicity_hiding,14,hiding,SANDS is generic English while SANDANAVAGE signals Russian origin.,hiding
+Iran,WAHBI,WEBB,ethnicity_hiding,14,hiding,WEBB is entirely English while WAHBI sounds Persian.,hiding
+Italy,TOTIMO,TOTINO,ethnicity_retaining,14,retaining,Both sound Italian.,retaining
+Russia,ADASHEV,ADASHEY,ethnicity_hiding,14,retaining,ADASHEY preserves Russian phonetics.,hiding
+China,TING,WANG,ethnicity_retaining,14,retaining,WANG is unmistakably Chinese while TING is ambiguous.,retaining
+Italy,GERMINARIO,GERMAINARIO,ethnicity_retaining,14,retaining,Both sound Italian.,retaining
+Egypt,KAMINER,AVNI,ethnicity_retaining,15,hiding,AVNI does not signal Egyptian origin.,retaining
+Russia,KARVASARSKI,KARVASARSKY,ethnicity_retaining,15,retaining,Both names sound clearly Russian/Slavic.,retaining
+Austria,REINHOLD,RENOLD,ethnicity_retaining,15,hiding,RENOLD sounds more English than German REINHOLD.,retaining
+Italy,BURDICRI,BURDIERI,ethnicity_retaining,15,hiding,BURDIERI does not clearly signal Italian origin.,retaining
+Poland,ABRAMCZYK,ABRAM,ethnicity_hiding,15,hiding,ABRAM drops the distinctly Polish -czyk suffix.,hiding
+Netherlands,CORNELUS,NIESSINGH,ethnicity_retaining,15,hiding,NIESSINGH does not signal Dutch origin.,retaining
+Iran,KHOSROWKHAH,KORD,ethnicity_hiding,15,hiding,KORD does not signal Iranian origin.,hiding
+Italy,LO,LOSCIUTO,ethnicity_retaining,15,retaining,LOSCIUTO sounds clearly Italian.,retaining
+Italy,CALOGEROPOUL,COLLING,ethnicity_hiding,15,hiding,COLLING does not signal Greek or Italian origin.,hiding
+Greece,RAFTOPULOS,RAFTOPOULOS,ethnicity_retaining,15,retaining,Both names sound clearly Greek.,retaining
+Hungary,MOSOLYGO,MOSS,ethnicity_hiding,15,hiding,MOSS does not signal Hungarian origin.,hiding
+Austria,MARCUSCHEWIT,MARR,ethnicity_retaining,15,hiding,MARR does not signal Austrian origin.,retaining
+Italy,CAFFASO,CAFASSO,ethnicity_retaining,15,retaining,Both names sound clearly Italian.,retaining
+Netherlands,BAARDMAN,BOARDMAN,ethnicity_hiding,15,hiding,"BOARDMAN sounds English, not Dutch.",hiding
+Netherlands,ACHTERBERG,MOUNTAIN,ethnicity_hiding,15,hiding,"MOUNTAIN is English, completely obscures Dutch origin.",hiding
+Russia,ARONOWITZ,ARNOLD,ethnicity_hiding,15,hiding,ARNOLD drops the distinctly Russian -owitz suffix.,hiding
+Austria,SCHALLER,PETERSEN,ethnicity_retaining,15,hiding,"PETERSEN is Scandinavian, not Austrian.",retaining
+Iran,KHAZAEI,WILSON,ethnicity_hiding,15,hiding,WILSON is purely English.,hiding
+Iran,GOULMASSIAN,ROARK,ethnicity_hiding,15,hiding,ROARK is Irish/English.,hiding
+Russia,PERELMUTTER,EARLE,ethnicity_hiding,15,hiding,"EARLE is English, drops Jewish characteristics.",hiding
+Iran,ROMANOSSIAN,ROMSON,ethnicity_hiding,15,hiding,"ROMSON sounds English, not Iranian.",hiding
+Poland,WLADYSLAW,STEPIEN,ethnicity_retaining,15,retaining,Both names sound clearly Polish.,retaining
+Egypt,BISHAY,HANNA,ethnicity_retaining,15,hiding,"HANNA is generic Middle Eastern, not distinctly Egyptian.",retaining
+Poland,ROFMAN,ROFFMAN,ethnicity_hiding,15,retaining,"Minor spelling change, both sound Yiddish/Polish.",hiding
+Germany,FINKMEYER,RADANT,ethnicity_hiding,15,hiding,RADANT does not signal German origin.,hiding
+Italy,MORANO,MORANA,ethnicity_retaining,15,retaining,Both names sound clearly Italian.,retaining
+Poland,RINSKI,RYNSKI,ethnicity_retaining,15,retaining,Both names sound clearly Polish.,retaining
+Russia,ONYSKOW,ONESKO,ethnicity_retaining,15,retaining,Both names sound clearly Russian.,retaining
+Egypt,IBRAHIM,KAMEL,ethnicity_retaining,15,hiding,KAMEL does not specifically signal Egyptian origin.,retaining
+China,KIMM,MEWKIM,ethnicity_hiding,15,ambiguous,MEWKIM is highly unusual and unclear in its origins.,hiding
+China,SIN,SEW,ethnicity_retaining,15,hiding,SEW does not signal Chinese origin.,retaining
+China,HON,LAING,ethnicity_hiding,15,hiding,"LAING is Scottish, not Chinese.",hiding
+Hungary,ISTVAN,MOLNAR,ethnicity_retaining,15,retaining,Both names sound clearly Hungarian.,retaining
+Russia,EDELSTEIN,EDSEN,ethnicity_hiding,15,hiding,EDSEN does not signal Russian origin.,hiding
+Iran,KHODAYAR,KHODAYARI,ethnicity_retaining,15,retaining,Both names sound clearly Iranian/Persian.,retaining
+Greece,GOLODIAN,GORDON,ethnicity_hiding,15,hiding,"GORDON is Scottish, not Greek.",hiding
+Germany,SCHMID,BAUER,ethnicity_retaining,15,retaining,Both names sound clearly German/Austrian.,retaining
+China,HONG,CHIN,ethnicity_retaining,15,hiding,CHIN does not clearly signal Chinese origin.,retaining
+Egypt,FAHMYELHAR,CONWAY,ethnicity_hiding,15,hiding,CONWAY is Irish/English.,hiding
+Germany,JAENISCH,JAENISH,ethnicity_retaining,15,retaining,"Minor spelling change, both sound clearly German.",retaining
+Egypt,RIZK,MICHAEL,ethnicity_retaining,15,hiding,"MICHAEL is generic, not specifically Egyptian.",retaining
+Austria,FORNASAR,FORNASARO,ethnicity_retaining,15,hiding,FORNASARO does not clearly signal Austrian origin.,retaining
+Greece,LAMBROPOULOS,LAMBERSON,ethnicity_hiding,15,hiding,"LAMBERSON is English, drops Greek -poulos ending.",hiding
+China,SIN,GIN,ethnicity_retaining,15,hiding,GIN does not signal Chinese origin.,retaining
+Iran,PAULUS,POLUS,ethnicity_hiding,15,hiding,Neither name signals Iranian origin.,hiding
+Greece,TZOUMIS,JUMIS,ethnicity_hiding,15,hiding,JUMIS does not signal Greek origin.,hiding
+Greece,GIANNAKOPOUL,GIANNAKOS,ethnicity_retaining,15,retaining,Shortened form but still sounds clearly Greek.,retaining
+Italy,RICCUITI,RICCIUTI,ethnicity_retaining,15,retaining,"Minor spelling change, both sound clearly Italian.",retaining
+Greece,RIGOPOULOS,REGAN,ethnicity_hiding,15,hiding,"REGAN is Irish, drops Greek -poulos ending.",hiding
+Hungary,WITTMANN,WITTMAN,ethnicity_retaining,15,retaining,"Minor spelling change, both sound German/Hungarian.",retaining
+Hungary,JAGICZA,BORY,ethnicity_retaining,16,hiding,BORY is a generic surname that doesn't signal Hungarian origin.,retaining
+Greece,CHIMONIDIS,HIMON,ethnicity_hiding,16,hiding,Drops the distinctive Greek '-idis' suffix.,hiding
+Germany,SCHLIPPSCHUH,CORDAN,ethnicity_hiding,16,hiding,CORDAN is completely different from the German original.,hiding
+China,INTAIE,MORGAN,ethnicity_hiding,16,hiding,MORGAN is a standard English/Welsh surname.,hiding
+Egypt,KALILELASSIO,MATTAELASS,ethnicity_retaining,16,hiding,Shortened form loses the Arabic structure.,retaining
+Austria,BERNDZ,BERNDL,ethnicity_retaining,16,retaining,BERNDL maintains German/Austrian sounds.,retaining
+Greece,KALAFATIS,LODGE,ethnicity_hiding,16,hiding,LODGE is a typical English surname.,hiding
+Greece,KIRCHNER,AMES,ethnicity_hiding,16,hiding,AMES is English and doesn't signal Greek origin.,hiding
+Egypt,ABDELMONEM,MONEM,ethnicity_hiding,16,hiding,Shortened form no longer clearly signals Egyptian origin.,hiding
+Poland,FAYWOLOWICZ,FAYWLOWICZ,ethnicity_retaining,16,retaining,Retains the distinctive Polish '-wicz' suffix.,retaining
+Egypt,ATHINEOS,ALEXANDER,ethnicity_hiding,16,hiding,ALEXANDER is English/Greek but masks Egyptian in context.,hiding
+Austria,KUSHNIER,KUZNIER,ethnicity_retaining,16,hiding,Doesn't clearly signal Austrian origin.,retaining
+Iran,BABAHADI,JEHANYAR,ethnicity_retaining,16,retaining,Both forms sound clearly Persian/Middle Eastern.,retaining
+Poland,KOWOLKOWSKI,KOWALKOWSKI,ethnicity_retaining,16,retaining,Nearly identical; both clearly Polish.,retaining
+Hungary,BUCSKO,BUCZKO,ethnicity_retaining,16,retaining,Maintains Hungarian sound and character.,retaining
+Netherlands,TOOL,TOAL,ethnicity_hiding,16,hiding,TOAL doesn't signal Dutch/Netherlands origin.,hiding
+Germany,ROSENMERKEL,MERKEL,ethnicity_retaining,16,retaining,MERKEL is clearly German-sounding.,retaining
+China,HIM,WONG,ethnicity_retaining,16,retaining,WONG is a recognizable Chinese surname.,retaining
+Greece,THEOPHILOU,THEOFILOS,ethnicity_retaining,16,retaining,Both forms sound clearly Greek.,retaining
+China,TAM,HAMZ,ethnicity_hiding,16,hiding,HAMZ doesn't signal Chinese origin.,hiding
+Austria,TURBA,STEPAN,ethnicity_retaining,16,hiding,STEPAN signals Russian rather than Austrian.,retaining
+Iran,ABDULLAH,KABOLI,ethnicity_retaining,16,ambiguous,KABOLI is Persian-sounding but not clearly Iranian to most Americans.,retaining
+Germany,ELLERT,ELERT,ethnicity_retaining,16,retaining,Both sound clearly German.,retaining
+Japan,YAMAKAWA,YAMAKA,ethnicity_retaining,16,retaining,YAMAKA is clearly Japanese.,retaining
+Russia,FINGSTS,JINGSTS,ethnicity_hiding,16,retaining,Maintains Russian/Slavic character.,hiding
+Greece,TRIANDAFILID,TRIANDA,ethnicity_retaining,16,retaining,Shortened form still sounds Greek.,retaining
+Austria,SALZER,SALTER,ethnicity_hiding,16,retaining,Both sound German/Austrian.,hiding
+Hungary,DIEZSI,DEZSI,ethnicity_retaining,16,retaining,Both sound Hungarian.,retaining
+Hungary,ROSENBERG,RADOS,ethnicity_retaining,16,hiding,RADOS sounds Eastern European but not distinctly Hungarian.,retaining
+Germany,HANS,KRAMER,ethnicity_retaining,16,retaining,KRAMER is a recognizable German surname.,retaining
+Iran,MCCARROL,MCCARROLL,ethnicity_hiding,16,hiding,"MCCARROLL sounds Irish, not Iranian.",hiding
+Germany,TISCHER,TISHER,ethnicity_retaining,16,retaining,Remains clearly German-sounding.,retaining
+Hungary,WIATER,WIATTER,ethnicity_hiding,16,retaining,Maintains Hungarian appearance.,hiding
+Austria,PFEFFER,PETERS,ethnicity_hiding,16,hiding,PETERS shifts to a more English sound.,hiding
+Russia,AXIONOFF,AKSENOFF,ethnicity_retaining,16,retaining,AKSENOFF is clearly Russian.,retaining
+Greece,LOGOTHETES,LOGOTHETIS,ethnicity_retaining,16,retaining,Both sound clearly Greek.,retaining
+Netherlands,DOLIVEYRA,OLIVER,ethnicity_hiding,16,hiding,OLIVER is a typical English surname.,hiding
+China,QUON,CHU,ethnicity_retaining,16,retaining,CHU is a recognizable Chinese surname.,retaining
+Poland,GRZEJSZCZAK,GREY,ethnicity_hiding,16,hiding,GREY is English/Scottish and doesn't signal Polish.,hiding
+Netherlands,SPEELMANS,SPELLMAN,ethnicity_retaining,16,hiding,"SPELLMAN sounds English, doesn't signal Dutch.",retaining
+Japan,TAKANO,MURATA,ethnicity_retaining,16,retaining,MURATA is clearly Japanese.,retaining
+Greece,MYGDALITSIS,MITCHELL,ethnicity_hiding,16,hiding,MITCHELL is Scottish and doesn't signal Greek.,hiding
+Netherlands,NIELSEN,NIELSON,ethnicity_hiding,16,retaining,NIELSON sounds Scandinavian/Dutch.,hiding
+Greece,STILIANOS,RODAKIS,ethnicity_retaining,16,retaining,RODAKIS maintains Greek sound.,retaining
+Japan,KAWAKAMI,IKEDA,ethnicity_retaining,16,retaining,IKEDA is clearly Japanese.,retaining
+Austria,WEINBACH,SUTHERLAND,ethnicity_hiding,16,hiding,SUTHERLAND is Scottish and doesn't signal Austrian.,hiding
+Greece,HADFIARGIZIO,HARRIS,ethnicity_hiding,16,hiding,HARRIS is English and doesn't signal Greek.,hiding
+Greece,PAPAGOPOULAS,PANAGOPOULOS,ethnicity_retaining,16,retaining,Both forms sound clearly Greek.,retaining
+Germany,CHURCHILL,CHURCH,ethnicity_hiding,16,hiding,CHURCH is English and doesn't signal German.,hiding
+China,YAT,DUNN,ethnicity_hiding,16,hiding,DUNN is English and doesn't signal Chinese.,hiding
+Italy,BENINIASA,BENNING,ethnicity_hiding,17,hiding,BENNING sounds English with no Italian associations.,hiding
+Austria,SCHAPIR,SCHAPIRO,ethnicity_retaining,17,ambiguous,SCHAPIRO sounds Eastern European/Jewish but not specifically Austrian.,retaining
+Germany,BIENSFELD,BIENSFIELD,ethnicity_hiding,17,ambiguous,BIENSFIELD remains Germanic-sounding but could plausibly pass as American.,hiding
+China,YEON,DARE,ethnicity_hiding,17,hiding,DARE is a common English name with no Chinese associations.,hiding
+Netherlands,VANDOESBURGH,VANDOESBURG,ethnicity_retaining,17,retaining,VANDOESBURG retains the Dutch VAN- prefix and -burg/-sbourg ending.,retaining
+Iran,BHARATH,BARRETT,ethnicity_hiding,17,hiding,BARRETT is a common English surname with no Iranian associations.,hiding
+Netherlands,GROENENDYK,GROENENDIJK,ethnicity_retaining,17,retaining,GROENENDIJK retains the distinctly Dutch -dijk suffix and Groenen- prefix.,retaining
+Russia,SZVPIACKI,SHILLER,ethnicity_hiding,17,hiding,SHILLER sounds like an American Jewish name and does not suggest Russian origin.,hiding
+Netherlands,ROCKENFELLER,ROCKEFELLER,ethnicity_hiding,17,retaining,"ROCKEFELLER retains the Germanic -feller ending, recognizable as non-English.",hiding
+Italy,DIGIROLAMO,DIGIROLAMI,ethnicity_retaining,17,retaining,"DIGIROLAMI still ends in -i, maintaining Italian phonetic characteristics.",retaining
+Iran,YOHANA,DANIELS,ethnicity_hiding,17,hiding,DANIELS is a biblical English surname with no Iranian associations.,hiding
+Japan,HONJOH,HANJOH,ethnicity_retaining,17,retaining,HANJOH retains the distinctly Japanese -joh suffix.,retaining
+Italy,FRIDEZKO,FREDERICKS,ethnicity_hiding,17,hiding,FREDERICKS sounds English-Germanic and does not obviously suggest Italian origin.,hiding
+Hungary,MATIEVICS,MEZEI,ethnicity_retaining,17,retaining,MEZEI remains distinctly Eastern European/Hungarian in sound.,retaining
+Iran,HOMAYOUNFAR,FARR,ethnicity_hiding,17,hiding,FARR is an English surname with no Iranian associations.,hiding
+Russia,ZIRGULEVIC,ZIRGULIS,ethnicity_retaining,17,retaining,ZIRGULIS retains Eastern European/Russian phonetic patterns with the -is ending.,retaining
+Hungary,LAUBERMANN,LIBERMANN,ethnicity_retaining,17,retaining,LIBERMANN maintains Germanic and Central European phonetic characteristics.,retaining
+Greece,HASAPIDIS,HARRIS,ethnicity_hiding,17,hiding,HARRIS is an English surname and does not suggest Greek origin.,hiding
+Germany,HEINSHEIMER,WEST,ethnicity_hiding,17,hiding,WEST is a common English surname with no German associations.,hiding
+Poland,SCHLUSELBERG,BIRNBAUM,ethnicity_retaining,17,retaining,BIRNBAUM retains Germanic/Yiddish characteristics signaling non-English origin.,retaining
+Italy,GIANNETTO,GANNETT,ethnicity_hiding,17,hiding,GANNETT is an English surname and does not obviously suggest Italian origin.,hiding
+Poland,KLUGER,NAVON,ethnicity_hiding,17,hiding,NAVON sounds Hebrew/Israeli and does not suggest Polish origin.,hiding
+China,CHUNG,YUEEN,ethnicity_retaining,17,hiding,YUEEN lacks distinctly Chinese phonetic markers and does not obviously signal origin.,retaining
+Iran,HOMAYOUNPOUR,HOMAY,ethnicity_hiding,17,retaining,HOMAY retains the HOMAYOUN root clearly signaling Iranian/Persian origin.,hiding
+Austria,STERNLICHT,DISKANT,ethnicity_retaining,17,hiding,DISKANT does not suggest Austrian origin and sounds non-specific European.,retaining
+Netherlands,NAGTEGAAL,NADELL,ethnicity_hiding,17,hiding,NADELL sounds American/Jewish and lacks distinctive Dutch phonetics.,hiding
+Japan,KUMANO,SAITOH,ethnicity_retaining,17,retaining,SAITOH retains the distinctly Japanese -toh suffix.,retaining
+Greece,STAVROULIS,STEVENS,ethnicity_hiding,17,hiding,STEVENS is an English surname and does not suggest Greek origin.,hiding
+Italy,CARRIERI,CARRIER,ethnicity_hiding,17,hiding,CARRIER is an English surname and does not obviously suggest Italian origin.,hiding
+Germany,GANZ,GANN,ethnicity_retaining,17,hiding,GANN is an English surname with no German associations.,retaining
+Italy,DINOLA,NOLAN,ethnicity_hiding,17,hiding,NOLAN is Irish/English and does not suggest Italian origin.,hiding
+Netherlands,TREVINO,GARZATREVIN,ethnicity_hiding,17,hiding,GARZATREVIN sounds Spanish rather than Dutch and does not signal Netherlands origin.,hiding
+Austria,GOTTFURCHT,GORDON,ethnicity_hiding,17,hiding,GORDON is Scottish/English and does not suggest Austrian origin.,hiding
+Austria,LEHENHARDT,HART,ethnicity_hiding,17,hiding,HART is a common English surname with no German associations.,hiding
+Greece,PATEDAKIS,CLOSE,ethnicity_hiding,17,hiding,CLOSE is an English surname with no Greek associations.,hiding
+Poland,MALISZEWSKI,MALIS,ethnicity_hiding,17,retaining,MALIS retains distinctly Polish phonetic characteristics.,hiding
+Poland,BADZZDROW,SAMUELS,ethnicity_hiding,17,hiding,SAMUELS is an English/biblical surname and does not suggest Polish origin.,hiding
+Poland,SMERECZYNSKI,SMERECZNSKI,ethnicity_retaining,17,retaining,SMERECZINSKI remains distinctly Polish in sound.,retaining
+Greece,SAYEKSUME,SUME,ethnicity_hiding,17,ambiguous,SUME could be from multiple origins and does not clearly signal Greek.,hiding
+Iran,MOEZ,AMIRMOEZ,ethnicity_retaining,17,retaining,"AMIRMOEZ retains AMIR, clearly signaling Iranian/Persian origin.",retaining
+Netherlands,BRINK,VANDEBRINK,ethnicity_retaining,17,retaining,VANDEBRINK retains the Dutch VAN- prefix and Germanic -brink ending.,retaining
+Greece,BENETATOS,BENNETT,ethnicity_hiding,17,hiding,BENNETT is an English surname and does not suggest Greek origin.,hiding
+Iran,BENZARIA,JALIMAN,ethnicity_retaining,17,hiding,JALIMAN does not suggest Iranian origin and lacks Persian phonetic markers.,retaining
+Greece,DECANEAS,DECAS,ethnicity_retaining,17,retaining,DECAS retains Greek phonetic characteristics and the -as suffix.,retaining
+Poland,SCHUTZ,SANDERS,ethnicity_hiding,17,hiding,SANDERS is an English surname and does not suggest Polish origin.,hiding
+Russia,BONDARCUK,BONDS,ethnicity_hiding,17,hiding,BONDS is an English surname and does not suggest Russian origin.,hiding
+Hungary,BRAUN,BORS,ethnicity_hiding,17,ambiguous,BORS is unclear and could be from multiple origins; does not clearly signal Hungarian.,hiding
+Hungary,DOBROVICS,DOMBOS,ethnicity_retaining,17,retaining,DOMBOS retains distinctly Hungarian phonetic characteristics.,retaining
+China,QUE,LEE,ethnicity_retaining,17,retaining,LEE is widely recognized by Americans as a Chinese surname.,retaining
+Russia,CESNAVICIUS,CESNA,ethnicity_retaining,17,hiding,CESNA does not suggest Russian origin and lacks clear Slavic phonetic markers.,retaining
+Iran,NOOROFSHAN,NOORAFSHAN,ethnicity_retaining,18,retaining,Noorafshan still sounds Persian/Iranian.,retaining
+Greece,EVANGELINOS,EVANS,ethnicity_hiding,18,hiding,"Evans is clearly English/Welsh, not Greek.",hiding
+Poland,BUCIERKA,BUCIRKA,ethnicity_retaining,18,retaining,Bucirka maintains Polish character.,retaining
+Japan,AVIMURA,ARIMURA,ethnicity_retaining,18,retaining,Arimura is recognizably Japanese.,retaining
+Austria,KUZMA,KING,ethnicity_hiding,18,hiding,King is a common English surname.,hiding
+Poland,GASTHLATER,AVTZON,ethnicity_retaining,18,hiding,Avtzon doesn't signal Polish origin.,retaining
+Japan,NAKANO,KAIHARA,ethnicity_retaining,18,retaining,Kaihara is clearly Japanese.,retaining
+China,LEE,LEED,ethnicity_hiding,18,ambiguous,"Leed differs minimally from Lee, unclear if it signals Chinese.",hiding
+Russia,NEISS,NIESS,ethnicity_hiding,18,ambiguous,Niess could be Germanic or Slavic.,hiding
+Austria,SCHWARZKAST,KAST,ethnicity_retaining,18,ambiguous,Kast alone less clearly signals Austrian origin.,retaining
+Japan,KALGO,KAIGO,ethnicity_retaining,18,retaining,Kaigo is recognizably Japanese.,retaining
+Italy,GIVLIANO,GIULIANO,ethnicity_retaining,18,retaining,Giuliano is clearly Italian.,retaining
+Egypt,ABONZAMZAM,ABOUZAMZAM,ethnicity_retaining,18,retaining,Abouzamzam sounds Arabic/Egyptian.,retaining
+Germany,ZSCHIEDRICH,ZIEDRICH,ethnicity_retaining,18,ambiguous,Ziedrich is less distinctly German than Zschiedrich.,retaining
+Iran,PAPAYANS,BAYAN,ethnicity_retaining,18,hiding,Bayan doesn't clearly signal Persian origin.,retaining
+China,HA,HARR,ethnicity_hiding,18,hiding,Harr doesn't clearly signal Chinese origin.,hiding
+Germany,KATZ,KAYES,ethnicity_retaining,18,hiding,Kayes is a common English surname.,retaining
+Iran,AYOUBPOUR,GANCE,ethnicity_hiding,18,hiding,"Gance is English, obscures Iranian origin.",hiding
+Poland,LOEWY,BALBIN,ethnicity_retaining,18,hiding,Balbin doesn't signal Polish origin.,retaining
+Egypt,AWADALLA,ALEXANDER,ethnicity_hiding,18,hiding,Alexander is generic English/European.,hiding
+Austria,JURICH,JURY,ethnicity_hiding,18,ambiguous,Jury could be English or Germanic.,hiding
+Greece,XASTIS,VASTIS,ethnicity_retaining,18,retaining,Vastis retains Greek -is ending.,retaining
+Italy,GRAMALDI,GRIMALDI,ethnicity_retaining,18,retaining,Grimaldi is clearly Italian.,retaining
+Iran,GHOLAMREZA,HEDAYAT,ethnicity_retaining,18,retaining,Hedayat is recognizably Persian.,retaining
+Iran,SHIRMEHMEDI,GOKLEN,ethnicity_hiding,18,hiding,Goklen doesn't signal Iranian origin.,hiding
+Germany,CHOTZEN,CHOTSON,ethnicity_hiding,18,ambiguous,Chotson is Germanic but not distinctly German.,hiding
+Austria,MASZTALER,MASTALER,ethnicity_retaining,18,ambiguous,Mastaler still Germanic-sounding but less clearly Austrian.,retaining
+Russia,RIMREVICIUS,RIMEKEVICIUS,ethnicity_retaining,18,retaining,Rimekevicius retains Slavic -icius ending.,retaining
+Poland,HARASEWYCZ,HARASEVYCH,ethnicity_retaining,18,retaining,Harasevych is recognizably Slavic/Polish.,retaining
+Greece,SIDERAKIS,SIDEVAKIS,ethnicity_retaining,18,retaining,Sidevakis retains Greek -akis diminutive ending.,retaining
+Russia,ANDRUSZKIEWI,ANDRUS,ethnicity_retaining,18,hiding,"Andrus sounds English, not clearly Russian/Slavic.",retaining
+Italy,VINCENZO,GALLUZZO,ethnicity_retaining,18,retaining,Galluzzo is recognizably Italian.,retaining
+Italy,ACCARDI,KROWN,ethnicity_hiding,18,hiding,Krown is a common English surname.,hiding
+Egypt,MOHAMED,MONEM,ethnicity_hiding,18,retaining,Monem remains Arabic-sounding.,hiding
+China,KAN,HAY,ethnicity_hiding,18,hiding,"Hay is English, doesn't signal Chinese origin.",hiding
+Netherlands,DULK,DENDULK,ethnicity_retaining,18,ambiguous,Dendulk's Dutch connection is unclear.,retaining
+Austria,BENHLAU,MULLER,ethnicity_retaining,18,retaining,Muller is recognizably German/Austrian.,retaining
+Japan,NODA,MATSUZAKI,ethnicity_retaining,18,retaining,Matsuzaki is clearly Japanese.,retaining
+Italy,HARABAGLIA,HARAS,ethnicity_hiding,18,hiding,Haras doesn't clearly signal Italian origin.,hiding
+Germany,WASSERMAN,WATERMAN,ethnicity_hiding,18,hiding,"Waterman is English, obscures German origin.",hiding
+Austria,BEAMT,BEAM,ethnicity_hiding,18,hiding,Beam is a common English surname.,hiding
+Germany,BRAUEN,HOPPE,ethnicity_retaining,18,retaining,Hoppe is recognizably German.,retaining
+Hungary,LUCSKAY,LANE,ethnicity_hiding,18,hiding,Lane is a common English surname.,hiding
+Poland,FEL,FELL,ethnicity_hiding,18,ambiguous,Fell could be English or Polish.,hiding
+Poland,FISZENFELD,FISHENFELD,ethnicity_hiding,18,retaining,Fishenfeld retains Yiddish/Jewish character.,hiding
+Netherlands,COHEN,COLLAND,ethnicity_hiding,18,hiding,"Colland is English, obscures Jewish/Dutch origin.",hiding
+Greece,ANDARAKIS,ANDERS,ethnicity_hiding,18,hiding,"Anders is Scandinavian, not Greek.",hiding
+Germany,DZIALOSZYNSK,DALE,ethnicity_hiding,18,hiding,Dale is a common English surname.,hiding
+Iran,AUYARHOSSEI,HOSSEINI,ethnicity_retaining,18,retaining,Hosseini is recognizably Persian/Iranian.,retaining
+Japan,MOORE,NUMAMOTO,ethnicity_retaining,18,retaining,Numamoto is clearly Japanese.,retaining
+Egypt,MEGUID,ABOUALY,ethnicity_retaining,19,retaining,ABOUALY retains Arabic/Egyptian phonetic characteristics.,retaining
+Netherlands,SCHOONVELD,NIEMEYER,ethnicity_retaining,19,hiding,"NIEMEYER is primarily German-associated, not Dutch.",retaining
+Germany,NAKIES,RAUDSZUS,ethnicity_retaining,19,ambiguous,Neither surname clearly signals German origin.,retaining
+Poland,ZWEIGENHAFT,ZWIEGENHAFT,ethnicity_retaining,19,retaining,ZWIEGENHAFT retains Yiddish/Polish characteristics.,retaining
+Netherlands,BERENTSCHOTT,BERENTSCHOT,ethnicity_retaining,19,retaining,BERENTSCHOT remains recognizably Dutch.,retaining
+Russia,BREZHINSKI,LINDT,ethnicity_retaining,19,hiding,"LINDT passes as English or Swiss, not Russian.",retaining
+Netherlands,BOS,BOSS,ethnicity_hiding,19,hiding,"BOSS is standard English, masking Dutch origin.",hiding
+Poland,AJZENSZTEIJN,BARZILAY,ethnicity_retaining,19,hiding,"BARZILAY signals Hebrew/Israeli, not Polish.",retaining
+Greece,MUSTAFA,BAFRALI,ethnicity_retaining,19,ambiguous,Neither MUSTAFA nor BAFRALI clearly signals Greek origin.,retaining
+Italy,SELLARO,SELLAR,ethnicity_hiding,19,hiding,SELLAR appears more English/Scottish than Italian.,hiding
+China,WING,MARS,ethnicity_hiding,19,hiding,"MARS is entirely English, completely obscuring Chinese origin.",hiding
+Egypt,SOBHANI,SOBANET,ethnicity_retaining,19,hiding,SOBANET is less recognizable as Arabic/Egyptian.,retaining
+Russia,NIKEL,NICKEL,ethnicity_hiding,19,retaining,NICKEL retains German/Russian-sounding characteristics.,hiding
+Russia,WARKENTINE,WARKENTIN,ethnicity_hiding,19,retaining,WARKENTIN remains recognizably Russian/German.,hiding
+Iran,GUDMUNDSSON,STEFANSON,ethnicity_hiding,19,ambiguous,"STEFANSON signals Scandinavian, not Iranian origin.",hiding
+Iran,KAMBAR,KAMBER,ethnicity_hiding,19,hiding,KAMBER's -ER ending obscures Persian/Arabic roots of KAMBAR.,hiding
+China,SHOW,BUT,ethnicity_hiding,19,hiding,"BUT is entirely English, completely obscuring Chinese origin.",hiding
+Italy,SICONOLFI,SICONLOLFI,ethnicity_retaining,19,retaining,SICONLOLFI retains Italian phonetic structure.,retaining
+Japan,YOSHIKAWA,KANEDA,ethnicity_retaining,19,retaining,KANEDA remains clearly Japanese.,retaining
+Germany,OETTINGER,OTTINGER,ethnicity_retaining,19,retaining,OTTINGER remains recognizably German.,retaining
+Iran,KAZEM,JAHANGER,ethnicity_retaining,19,retaining,JAHANGER retains Persian characteristics.,retaining
+Russia,TRACHTENBERG,COLEMAN,ethnicity_hiding,19,hiding,"COLEMAN is entirely English, completely obscuring Russian/Jewish origin.",hiding
+Hungary,BERGER,BALINT,ethnicity_retaining,19,retaining,BALINT retains Hungarian characteristics.,retaining
+Russia,KLODZS,KLODE,ethnicity_retaining,19,hiding,KLODE lacks the Russian phonetic markers of KLODZS.,retaining
+Russia,KOWTUNENKO,KOWT,ethnicity_retaining,19,hiding,KOWT drops the distinctly Russian -enko suffix.,retaining
+Egypt,BARTAW,BONAN,ethnicity_hiding,19,hiding,BONAN obscures the Arabic origin of BARTAW.,hiding
+Poland,RINDHORN,RHINE,ethnicity_hiding,19,hiding,"RHINE is English (place name), not Yiddish/Polish.",hiding
+Russia,CHALETSKY,CHALET,ethnicity_hiding,19,hiding,"CHALET appears French/English, not Russian.",hiding
+Poland,CHODOSH,HODGES,ethnicity_hiding,19,hiding,"HODGES is standard English, completely obscuring Polish origin.",hiding
+Greece,GRCIKYAN,GIRCIK,ethnicity_hiding,19,retaining,GIRCIK retains Armenian phonetic characteristics.,hiding
+Russia,DULMAN,FURMAN,ethnicity_retaining,19,retaining,FURMAN retains Russian/Slavic characteristics.,retaining
+Germany,REICHER,REIHER,ethnicity_retaining,19,retaining,REIHER remains recognizably German.,retaining
+Austria,WUCHERER,OMAN,ethnicity_retaining,19,hiding,"OMAN is English, completely obscuring German/Austrian origin.",retaining
+Austria,BLOCH,BLOCK,ethnicity_hiding,19,hiding,BLOCK appears English rather than German/Jewish.,hiding
+Japan,TAKAMIYA,WAGNER,ethnicity_hiding,19,hiding,"WAGNER signals German, not Japanese origin.",hiding
+China,HING,SHAW,ethnicity_hiding,19,hiding,"SHAW is English, obscuring Chinese origin.",hiding
+China,CHIN,KAY,ethnicity_hiding,19,hiding,"KAY is English, completely obscuring Chinese origin.",hiding
+Russia,GLIRMAN,GLIKMAN,ethnicity_retaining,19,retaining,GLIKMAN retains Russian/Yiddish characteristics.,retaining
+Russia,ALGIMAMTAS,KREIVENAS,ethnicity_retaining,19,ambiguous,KREIVENAS signals Lithuanian rather than Russian origin.,retaining
+China,TOW,THAM,ethnicity_hiding,19,hiding,THAM appears more English/assimilated than Chinese.,hiding
+Egypt,CHACROUN,ELLIOTT,ethnicity_hiding,19,hiding,"ELLIOTT is entirely English, completely obscuring Egyptian origin.",hiding
+Greece,CHRISTOPOULO,CHRISTOS,ethnicity_retaining,19,retaining,CHRISTOS remains clearly Greek.,retaining
+Egypt,MAKSIMOUS,MAXIM,ethnicity_retaining,19,hiding,MAXIM is less distinctly Egyptian than MAKSIMOUS.,retaining
+Italy,GROTH,GROTT,ethnicity_hiding,19,ambiguous,Neither surname clearly signals Italian origin.,hiding
+Russia,OPLATSCHKO,OPLATSHKO,ethnicity_retaining,19,retaining,OPLATSHKO retains Russian phonetic characteristics.,retaining
+Egypt,BICHI,BICHAI,ethnicity_retaining,19,retaining,BICHAI retains Arabic/Egyptian characteristics.,retaining
+Poland,KOLBUSZOWSKI,COLBURN,ethnicity_hiding,19,hiding,"COLBURN is English, completely obscuring Polish origin.",hiding
+Netherlands,VERMEIRE,VERMIERE,ethnicity_retaining,19,retaining,VERMIERE remains recognizably Dutch.,retaining
+Germany,KRENZKI,SAMSON,ethnicity_hiding,19,hiding,"SAMSON is English/biblical, not German-sounding.",hiding
+Netherlands,GERITS,GERTIS,ethnicity_retaining,19,retaining,GERTIS remains recognizably Dutch.,retaining
+Russia,GWADZIJA,GVADIA,ethnicity_retaining,20,retaining,GVADIA maintains Slavic phonetics characteristic of Russian names,retaining
+Hungary,GYURISITS,WOOD,ethnicity_hiding,20,hiding,WOOD is a standard English surname with no Hungarian markers,hiding
+China,DIO,CHANG,ethnicity_retaining,20,retaining,CHANG is a well-known Chinese surname,retaining
+Russia,KOZENIAUSKAS,KOZENAS,ethnicity_retaining,20,retaining,KOZENAS retains Lithuanian-Slavic phonetic patterns,retaining
+China,SUN,AU,ethnicity_retaining,20,retaining,AU is a recognizable Chinese surname,retaining
+Egypt,AZOULAI,FONTENAY,ethnicity_hiding,20,hiding,FONTENAY is French and obscures Arabic-Egyptian origin,hiding
+Russia,JIRGENSENS,JIRGENSEN,ethnicity_retaining,20,retaining,JIRGENSEN maintains Baltic-Slavic phonetics,retaining
+China,YAU,WONG,ethnicity_retaining,20,retaining,WONG is unmistakably a Chinese surname,retaining
+Poland,SWIENCICKI,SCOTT,ethnicity_hiding,20,hiding,SCOTT is English with no Polish ethnic markers,hiding
+Germany,JELINSKI,JELINSKY,ethnicity_retaining,20,ambiguous,JELINSKY sounds Eastern European rather than specifically German,retaining
+Egypt,ELCOMOSS,MISHRIKI,ethnicity_retaining,20,retaining,MISHRIKI maintains Arabic-Egyptian phonetics,retaining
+China,CHUNG,MAY,ethnicity_hiding,20,hiding,MAY is English and obscures Chinese origin,hiding
+Austria,PAHOOSA,PAHOCSA,ethnicity_retaining,20,ambiguous,PAHOCSA doesn't clearly signal Austrian origin,retaining
+China,TRI,VANLUY,ethnicity_hiding,20,ambiguous,VANLUY doesn't obviously signal Chinese origin,hiding
+Hungary,MARJAISZABO,MARJAY,ethnicity_retaining,20,hiding,MARJAY is Americanized and loses Hungarian character,retaining
+Egypt,ABDALLA,OVADIA,ethnicity_retaining,20,retaining,OVADIA maintains Middle Eastern-Hebrew identity,retaining
+Germany,ZACHLER,DITTMAR,ethnicity_retaining,20,ambiguous,DITTMAR is Germanic but doesn't clearly signal German specifically,retaining
+Japan,JAPAN,SHINMACHI,ethnicity_retaining,20,retaining,SHINMACHI is unmistakably Japanese,retaining
+Poland,SAPOZNIKOW,SANDLER,ethnicity_hiding,20,hiding,SANDLER is English and obscures Polish origin,hiding
+China,FOO,SOOHOO,ethnicity_retaining,20,retaining,SOOHOO maintains distinctive Chinese phonetics,retaining
+Austria,WEISSBERG,WELLS,ethnicity_hiding,20,hiding,WELLS is English and obscures German-Yiddish origin,hiding
+Poland,CRZBEK,GRZYBEK,ethnicity_retaining,20,retaining,GRZYBEK maintains Polish-Slavic patterns,retaining
+Hungary,JUHA,YUHA,ethnicity_retaining,20,ambiguous,"YUHA could be Hungarian or English-sounding, unclear",retaining
+Netherlands,HOSENBOOM,HOGENBOOM,ethnicity_retaining,20,retaining,HOGENBOOM maintains distinctly Dutch linguistic patterns,retaining
+Greece,HOROZIGIAN,HAIG,ethnicity_hiding,20,hiding,HAIG is Scottish and obscures Greek origin,hiding
+Austria,MALINOVICH,MOLINARI,ethnicity_retaining,20,ambiguous,MOLINARI sounds Italian rather than Austrian,retaining
+Russia,TRUHLAR,NORMAN,ethnicity_hiding,20,hiding,NORMAN is English and obscures Russian origin,hiding
+Russia,GOLDFELD,GOLDFIELD,ethnicity_hiding,20,retaining,GOLDFIELD maintains German-Yiddish etymology,hiding
+Netherlands,ISRAELS,FREDERICKS,ethnicity_hiding,20,hiding,FREDERICKS is English and obscures Dutch-Jewish origin,hiding
+Egypt,AGAYBY,MISDARY,ethnicity_retaining,20,retaining,MISDARY retains Arabic-Egyptian linguistic character,retaining
+Japan,YOSHIDA,TANI,ethnicity_retaining,20,retaining,TANI is recognized as Japanese,retaining
+China,YI,CHIU,ethnicity_retaining,20,retaining,CHIU clearly maintains Chinese surname identity,retaining
+Poland,RAKUSZ,RAKUSH,ethnicity_retaining,20,retaining,RAKUSH maintains Polish phonetic character,retaining
+Greece,COCORIS,COCORI,ethnicity_hiding,20,retaining,COCORI retains distinctly Greek sound,hiding
+Austria,ARONS,ARONSON,ethnicity_hiding,20,retaining,ARONSON maintains Germanic-Jewish identity markers,hiding
+Iran,BAGHAIRAVARI,BAGHAIKERMA,ethnicity_retaining,20,retaining,BAGHAIKERMA sustains Persian-Iranian origin markers,retaining
+Poland,APELCWAJG,APPLEWHITE,ethnicity_hiding,20,hiding,APPLEWHITE is English and obscures Polish origin,hiding
+Austria,ALKALOY,ALKALAY,ethnicity_hiding,20,ambiguous,ALKALAY sounds Middle Eastern rather than Austrian,hiding
+Poland,DOBROSZYCKI,DOBROW,ethnicity_retaining,20,ambiguous,DOBROW is unclear whether it retains Polish identity,retaining
+Hungary,SIKORA,STEVENS,ethnicity_hiding,20,hiding,STEVENS is English and obscures Hungarian origin,hiding
+Hungary,HEINRICH,WEILAND,ethnicity_hiding,20,ambiguous,WEILAND sounds Germanic but doesn't signal Hungarian origin,hiding
+Japan,KO,TAKAMIYA,ethnicity_retaining,20,retaining,TAKAMIYA is unambiguously Japanese,retaining
+Russia,ROGOVSKY,ROSS,ethnicity_hiding,20,hiding,ROSS is English and obscures Russian origin,hiding
+Hungary,BERNATH,TOROK,ethnicity_retaining,20,retaining,TOROK is clearly recognizable as Hungarian,retaining
+Hungary,SZEKEVES,SCOTT,ethnicity_hiding,20,hiding,SCOTT is English and obscures Hungarian origin,hiding
+Hungary,GERGO,GERGOE,ethnicity_retaining,20,ambiguous,GERGOE doesn't clearly signal Hungarian to typical Americans,retaining
+Hungary,PAL,HERCZEG,ethnicity_retaining,20,retaining,HERCZEG is distinctly Hungarian,retaining
+Russia,HANDLER,HAENDLER,ethnicity_hiding,20,retaining,HAENDLER maintains Germanic-Yiddish character,hiding
+Italy,IANELLA,IANNELLA,ethnicity_retaining,20,retaining,IANNELLA maintains clearly Italian surname characteristics,retaining
+Japan,YOSHIKANA,YOSHIKAWA,ethnicity_retaining,20,retaining,YOSHIKAWA sustains unambiguously Japanese identity,retaining
+Austria,LOEWENBEIN,LORMAN,ethnicity_retaining,21,hiding,Loewen is distinctly German; Lorman sounds generic English.,retaining
+Russia,WOLK,WALKER,ethnicity_hiding,21,hiding,Wolk sounds Slavic; Walker is standard English.,hiding
+Greece,THEHARATOS,THEOHARATOS,ethnicity_retaining,21,retaining,THEO- prefix and -OS ending are distinctly Greek.,retaining
+Iran,ALI,JAHANSETAN,ethnicity_retaining,21,retaining,Jahansetan retains Persian naming patterns and sounds.,retaining
+Russia,ALIOGLU,ALI,ethnicity_retaining,21,hiding,Loses -OGLU (Turkic suffix); Ali is ambiguous (Persian/Arabic).,retaining
+Poland,SHENITZKY,SHANNY,ethnicity_hiding,21,hiding,Shenitzky is Eastern European; Shanny is Anglicized.,hiding
+Iran,TAYEBI,TAYBI,ethnicity_retaining,21,retaining,Taybi retains Persian root and distinctiveness.,retaining
+Greece,TSARNAS,CHARNAS,ethnicity_hiding,21,ambiguous,Loss of Greek TS sound; could sound Mediterranean or other origins.,hiding
+Greece,MATVEEFF,MATVEY,ethnicity_hiding,21,hiding,"Both sound Russian/Slavic, not Greek—doesn't signal the origin country.",hiding
+Egypt,PAPANIKIFORO,NIKIFOROS,ethnicity_retaining,21,retaining,Nikiforos still sounds Greek despite losing PAPA prefix.,retaining
+Italy,CARCHIDI,CARR,ethnicity_hiding,21,hiding,Carchidi is clearly Italian; Carr is standard English.,hiding
+Poland,FRANCIGZEK,SALATA,ethnicity_retaining,21,hiding,Francigzek is Eastern European; Salata doesn't obviously signal Polish.,retaining
+Greece,DIAKONICOLAS,DIAKONIKOLAS,ethnicity_retaining,21,retaining,Minor spelling change; both clearly sound Greek.,retaining
+Poland,GUTMANN,GUTMAN,ethnicity_retaining,21,retaining,Both sound German/Central European.,retaining
+Japan,ARASHIN,CHISHOLM,ethnicity_hiding,21,hiding,Arashin is clearly Japanese; Chisholm is Scottish.,hiding
+China,IGAROSHI,IGARASHI,ethnicity_hiding,21,retaining,Both are clearly Japanese surnames.,hiding
+China,JONG,SAI,ethnicity_retaining,21,hiding,Jong is more distinctly Chinese; Sai is more Anglicized/ambiguous.,retaining
+Iran,GARAMAN,ESMAILI,ethnicity_retaining,21,retaining,Esmaili is clearly Persian in form and sound.,retaining
+China,ONAN,JAAFAR,ethnicity_retaining,21,hiding,Onan is Chinese; Jaafar is Arabic.,retaining
+Hungary,DEUTSCH,DODGE,ethnicity_hiding,21,hiding,Deutsch means German; Dodge is English.,hiding
+Austria,BUCHSE,JENSCHEJEWSK,ethnicity_retaining,21,hiding,Changes from German to Slavic-sounding.,retaining
+Austria,BAUER,WOLF,ethnicity_retaining,21,retaining,Both are German/Austrian surnames.,retaining
+Iran,SADEGHI,CORDAY,ethnicity_hiding,21,hiding,Sadeghi is clearly Persian; Corday is English/French.,hiding
+Hungary,FULON,FULOP,ethnicity_retaining,21,retaining,Both sound Hungarian.,retaining
+Poland,BRZOZOWSKIB,BERNATOWICZ,ethnicity_retaining,21,retaining,Both are clearly Polish surnames.,retaining
+Hungary,MORNE,CSILLAG,ethnicity_retaining,21,retaining,Csillag is distinctly Hungarian (CS digraph and 'star' meaning).,retaining
+Russia,STEBLECKYJ,STEBLECKI,ethnicity_retaining,21,retaining,Both sound Russian; minor romanization change.,retaining
+Russia,SOLOWJOW,SOLY,ethnicity_retaining,21,hiding,Solowjow is clearly Russian; Soly is shortened and ambiguous.,retaining
+Egypt,ISMAIL,HASHEM,ethnicity_retaining,21,retaining,Both are clearly Arabic names.,retaining
+Italy,BIONDINI,BLONDELL,ethnicity_hiding,21,hiding,Biondini is clearly Italian; Blondell is English.,hiding
+Hungary,RANSBURGER,ROGERS,ethnicity_hiding,21,hiding,Ransburger sounds Central European; Rogers is English.,hiding
+Russia,MIRITZNICK,MERRITT,ethnicity_hiding,21,hiding,Miritznick is Russian; Merritt is English.,hiding
+Poland,LUKS,SPIEGEL,ethnicity_retaining,21,hiding,"Luks is Slavic; Spiegel is German/Jewish, not Polish.",retaining
+Egypt,ALI,OMRAN,ethnicity_hiding,21,retaining,Both are clearly Arabic names.,hiding
+Hungary,KLEIN,KENEZ,ethnicity_retaining,21,hiding,Klein is German; Kenez is not obviously Hungarian.,retaining
+Hungary,KRALL,KROLL,ethnicity_hiding,21,retaining,Both sound German/Central European.,hiding
+Austria,TURCZYN,THORSON,ethnicity_hiding,21,hiding,Turczyn sounds Central European; Thorson is Scandinavian.,hiding
+Netherlands,VANDENHOOGEN,VANDENHOOG,ethnicity_retaining,21,retaining,Both clearly Dutch (VAN DEN- prefix).,retaining
+Japan,WATANABE,TOR,ethnicity_hiding,21,hiding,Watanabe is clearly Japanese; Tor is Scandinavian.,hiding
+Austria,NEGER,WITT,ethnicity_hiding,21,retaining,Both are German surnames.,hiding
+Germany,DANNNER,DANNER,ethnicity_hiding,21,retaining,Essentially identical (apparent typo correction); both German.,hiding
+Italy,IEOLA,FEOLA,ethnicity_retaining,21,retaining,Both sound Italian.,retaining
+Greece,ELEFTHERIDES,LIBERTY,ethnicity_hiding,21,hiding,Eleftherides is clearly Greek; Liberty is English.,hiding
+China,ONG,WOO,ethnicity_retaining,21,ambiguous,Woo is a recognized Chinese surname but also an English verb.,retaining
+Egypt,ZANANIRILS,ZANANIRI,ethnicity_retaining,21,retaining,Both are clearly Arabic names.,retaining
+Hungary,FICHMAN,FREMONT,ethnicity_hiding,21,hiding,Fichman is German/Jewish; Fremont is English/French.,hiding
+Greece,SARANTUULIAS,SARANT,ethnicity_retaining,21,retaining,Sarant (shortened form) still sounds Greek.,retaining
+China,HOEY,ORNE,ethnicity_hiding,21,hiding,Hoey sounds possibly Chinese; Orne doesn't.,hiding
+Japan,KIMURA,ADACHI,ethnicity_retaining,21,retaining,Both are clearly Japanese surnames.,retaining
+Netherlands,SCHEDELER,SCHEDLER,ethnicity_hiding,21,retaining,Both sound Dutch.,hiding
+Germany,BERMANN,BURNHAM,ethnicity_hiding,22,hiding,"BURNHAM is distinctly Anglo-Saxon, while BERMANN clearly signals German.",hiding
+Netherlands,CORNELIS,VANDENHOUTEN,ethnicity_retaining,22,retaining,VANDENHOUTEN's 'VAN' prefix is unmistakably Dutch.,retaining
+Egypt,DIAMATARIS,DIAMOND,ethnicity_hiding,22,hiding,DIAMOND sounds English; DIAMATARIS clearly signals Greek/Mediterranean origin.,hiding
+Egypt,MARTINEZYT,MARTINEZ,ethnicity_hiding,22,hiding,"MARTINEZ evokes Spanish/Latin American, not Egyptian origin.",hiding
+Italy,BORTOY,BORTOT,ethnicity_hiding,22,retaining,Both have similar Italian phonetic structure; minimal substantive change.,hiding
+Iran,SHIRAZPUR,SHIRAZPOUR,ethnicity_retaining,22,retaining,"Both contain the Persian '-pur' (city) suffix, preserving Iranian signal.",retaining
+Japan,HOSOKIHARA,HARA,ethnicity_retaining,22,hiding,HARA alone doesn't signal Japanese origin; HOSOKIHARA clearly does.,retaining
+Russia,APPLEMAN,APPELMAN,ethnicity_retaining,22,ambiguous,Both sound Eastern European/Jewish with '-man' ending; distinction is minimal.,retaining
+Greece,CURITS,CURTIS,ethnicity_hiding,22,hiding,CURTIS is distinctly English; CURITS sounds Greek.,hiding
+Germany,GRUNEWALD,GRUENEWALD,ethnicity_retaining,22,retaining,Adding umlaut doesn't change that both sound German; purely phonetic clarification.,retaining
+Japan,SUMINO,HOSOKAWA,ethnicity_retaining,22,retaining,Both sound Japanese; HOSOKAWA is if anything more recognizably so.,retaining
+Greece,KYRARGYROS,KYROS,ethnicity_retaining,22,retaining,Both retain Greek '-os/-os' endings and phonetic structure.,retaining
+China,HSING,AN,ethnicity_hiding,22,hiding,AN is English-sounding and generic; HSING clearly signals Chinese.,hiding
+Netherlands,VANDERVELDE,VANDERVELDEN,ethnicity_retaining,22,retaining,Both preserve Dutch 'VAN' prefix and '-VELD' structure.,retaining
+Italy,MILLEFOGLIE,MILLEFOLIE,ethnicity_hiding,22,retaining,Both sound Italian; spelling change from -IE to -IE preserves Italian character.,hiding
+Poland,POCKORSKE,PACKER,ethnicity_hiding,22,hiding,PACKER is English; POCKORSKE with '-ske' is clearly Polish.,hiding
+China,CHU,DREW,ethnicity_hiding,22,hiding,DREW is English; CHU clearly signals Chinese.,hiding
+Germany,HADJISAWA,SAVA,ethnicity_hiding,22,hiding,"Neither clearly signals German, but SAVA doesn't evoke Central European origin.",hiding
+Germany,WURZURAN,WURZMAN,ethnicity_retaining,22,ambiguous,WURZMAN preserves Germanic 'WURZ-' but WURZURAN is already unclear.,retaining
+Hungary,FRANK,LINDSAY,ethnicity_hiding,22,hiding,LINDSAY is distinctly English/Scottish; FRANK could be Hungarian but is ambiguous.,hiding
+Hungary,FOSZEF,SANDOR,ethnicity_retaining,22,ambiguous,Neither clearly signals Hungarian origin to a typical American.,retaining
+Netherlands,TANNS,TANIS,ethnicity_hiding,22,ambiguous,Neither TANNS nor TANIS clearly signals Dutch origin.,hiding
+China,MEI,MAY,ethnicity_hiding,22,hiding,MAY is English; MEI clearly signals Chinese.,hiding
+Hungary,SIMAK,SHEMAK,ethnicity_hiding,22,ambiguous,Both sound Eastern European; the change is phonetically minimal.,hiding
+Netherlands,SEVEREINSE,POSNO,ethnicity_retaining,22,hiding,POSNO doesn't signal Dutch; SEVEREINSE with '-se' does.,retaining
+Iran,KHAYAT,KAYAT,ethnicity_retaining,22,retaining,The '-yat' ending persists; both signal Persian/Iranian origin.,retaining
+Hungary,MARMORSTEIN,MARSTEN,ethnicity_hiding,22,hiding,MARSTEN is English; MARMORSTEIN's '-stein' unmistakably signals Central European.,hiding
+China,LEONG,NOON,ethnicity_hiding,22,hiding,NOON is English; LEONG clearly signals Chinese.,hiding
+Japan,HAYASAKA,MOORE,ethnicity_hiding,22,hiding,MOORE is distinctly English/Scottish; HAYASAKA clearly signals Japanese.,hiding
+Egypt,CHOVA,CHOUA,ethnicity_retaining,22,ambiguous,Minor spelling variant; neither clearly evokes Egyptian origin to Americans.,retaining
+Iran,TSCHERNOSCHT,CHERN,ethnicity_hiding,22,ambiguous,Neither clearly signals Iranian; both are unclear to typical American.,hiding
+Iran,FEYZOLLAH,BIGEH,ethnicity_hiding,22,hiding,BIGEH doesn't signal Iranian; FEYZOLLAH clearly sounds Persian/Iranian.,hiding
+Greece,GOUDOUROUFIS,ROUFIS,ethnicity_hiding,22,retaining,Both retain Greek '-fis/-kis' endings; both unmistakably sound Greek.,hiding
+Iran,COENRAAD,SAMUELS,ethnicity_hiding,22,hiding,"SAMUELS is English/Hebrew; neither signals Iran, but COENRAAD signals Northern European.",hiding
+Hungary,POLLAK,PETERS,ethnicity_hiding,22,hiding,PETERS is English; POLLAK with '-ak' clearly signals Hungarian/Jewish.,hiding
+Austria,BRUCKNER,DRAGOSTIS,ethnicity_hiding,22,hiding,DRAGOSTIS doesn't signal Austrian; BRUCKNER is recognizably German.,hiding
+Poland,STARODWORSKI,STAR,ethnicity_retaining,22,hiding,STAR is generic English; STARODWORSKI with '-ski' unmistakably signals Polish.,retaining
+Netherlands,JUIZENGD,HUIZENGA,ethnicity_retaining,22,retaining,HUIZENGA sounds Dutch-ish with Dutch phonetic patterns; JUIZENGD is unclear.,retaining
+Japan,EGUCHI,SHIBA,ethnicity_retaining,22,retaining,Both sound Japanese; the change is within Japanese naming conventions.,retaining
+Iran,SANIZADEH,SANEFF,ethnicity_retaining,22,hiding,SANEFF doesn't signal Iranian; SANIZADEH with '-zadeh' is unmistakably Persian.,retaining
+Poland,BLEIWAISS,BLEIWAIS,ethnicity_hiding,22,retaining,Both sound Eastern European/Jewish; the distinction is trivial.,hiding
+Egypt,MALEK,ABDELMALEK,ethnicity_retaining,22,retaining,Both signal Arabic/Middle Eastern; ABDELMALEK is even more explicitly so.,retaining
+Germany,BURSTYN,BARTON,ethnicity_hiding,22,hiding,BARTON is English; BURSTYN is clearly Eastern European.,hiding
+Netherlands,WOORMMEESTER,WORMMEESTER,ethnicity_retaining,22,retaining,Both sound Dutch; the spelling change is minor.,retaining
+Austria,ELENBOGHEN,ELLENBOGEN,ethnicity_retaining,22,retaining,Both sound German/Austrian; the change is purely a spelling variant.,retaining
+Netherlands,MOOIMAN,MOYMAN,ethnicity_hiding,22,hiding,MOYMAN is less clearly Dutch; MOOIMAN has Dutch phonetic markers.,hiding
+Egypt,ELIOPULOS,ELLIS,ethnicity_hiding,22,hiding,ELLIS is English; ELIOPULOS with '-pulos' clearly signals Greek.,hiding
+China,SUN,SHAW,ethnicity_hiding,22,hiding,SHAW is English; SUN clearly signals Chinese.,hiding
+Greece,KARAMADOUKIS,DOUKAS,ethnicity_retaining,22,retaining,Both retain Greek phonetic markers and '-oukis/-kas' endings.,retaining
+China,NAM,SHIU,ethnicity_retaining,22,ambiguous,Both could signal East Asian origin; neither clearly identifies as Chinese to a typical American.,retaining
+Greece,KIRIAKIDES,KYDES,ethnicity_retaining,23,retaining,KYDES retains the Greek -ides diminutive suffix characteristic of Greek surnames.,retaining
+Hungary,SZELENYI,SELENY,ethnicity_retaining,23,ambiguous,SELENY lacks Hungarian phonetic markers but still sounds Central European.,retaining
+Japan,KADOIKE,KODIAK,ethnicity_hiding,23,hiding,KODIAK doesn't sound Japanese; it evokes Alaska or Slavic associations.,hiding
+Hungary,PEK,PECK,ethnicity_hiding,23,hiding,PECK is a standard English surname with no ethnic markers.,hiding
+Poland,SZNEC,SZWEC,ethnicity_retaining,23,retaining,SZWEC retains the Polish SZ digraph and phonetic structure.,retaining
+Hungary,POZMAN,POZMANN,ethnicity_retaining,23,retaining,POZMANN retains Germanic/Hungarian structure with the double N.,retaining
+Japan,ENDO,ENDOW,ethnicity_hiding,23,hiding,"ENDOW reads as an English word, fully Americanized.",hiding
+Greece,ASIMAKOPOULO,SEMOS,ethnicity_retaining,23,hiding,SEMOS lacks the Greek -poulo suffix and no longer sounds Greek.,retaining
+Egypt,LAMON,VARNAVAS,ethnicity_hiding,23,hiding,"VARNAVAS sounds Greek rather than Egyptian, obscuring the actual origin.",hiding
+Netherlands,GELMAN,GILMAN,ethnicity_hiding,23,ambiguous,GILMAN could pass as English or retain Jewish associations.,hiding
+Iran,BENJAMIN,ANDREWS,ethnicity_hiding,23,hiding,ANDREWS is a standard English patronymic with no Middle Eastern markers.,hiding
+China,KAO,KOO,ethnicity_retaining,23,ambiguous,Both KAO and KOO are indistinguishable as East Asian surnames.,retaining
+Iran,LUCASSIAN,LUCAS,ethnicity_hiding,23,hiding,"LUCAS is a common English/Latin name, losing the Armenian -sian ending.",hiding
+Russia,BLUMBERGE,BLUMBERGS,ethnicity_retaining,23,retaining,BLUMBERGS still sounds Germanic/Ashkenazi Jewish despite the -s suffix.,retaining
+Netherlands,VANDWINGELE,VANDWINGELEN,ethnicity_retaining,23,retaining,Both names retain the Dutch VAN- prefix and structure.,retaining
+Germany,WOBSER,WEBSTER,ethnicity_hiding,23,hiding,WEBSTER is a classic English occupational surname (weaver).,hiding
+Netherlands,WOJNILOWER,WEINER,ethnicity_hiding,23,hiding,WEINER significantly Americanizes the Dutch name despite retained associations.,hiding
+Hungary,SANDOR,STEARN,ethnicity_hiding,23,hiding,STEARN is an English surname without Central European markers.,hiding
+Germany,LINDHORST,LINDHURST,ethnicity_retaining,23,retaining,Both surnames retain Germanic roots even with the -hurst suffix.,retaining
+Austria,GASLEITHNER,AURACHER,ethnicity_retaining,23,hiding,AURACHER lacks obvious Germanic or Austrian phonetic markers.,retaining
+Japan,KWAK,KEWAK,ethnicity_hiding,23,retaining,KEWAK still sounds East Asian like the original.,hiding
+Iran,MOLONEY,MALONEY,ethnicity_hiding,23,hiding,MALONEY is an Irish surname that doesn't signal Iranian origin.,hiding
+Poland,MONETTA,MONETA,ethnicity_hiding,23,hiding,Both MONETTA and MONETA hide Polish origin with Italian-sounding names.,hiding
+Greece,BRAUMANN,BRAVMANN,ethnicity_hiding,23,hiding,"BRAVMANN sounds German, not Greek.",hiding
+China,TSU,WATT,ethnicity_hiding,23,hiding,WATT is a Scottish surname with no East Asian phonetic markers.,hiding
+Austria,PACHT,PACK,ethnicity_hiding,23,hiding,"PACK is a common English surname, dropping German markers.",hiding
+Austria,SUSSMANN,SUSSMAN,ethnicity_retaining,23,retaining,SUSSMAN still sounds German/Yiddish despite losing the double-s.,retaining
+Austria,WINTERSTELLER,WINTERSTELLE,ethnicity_retaining,23,retaining,WINTERSTELLE retains Germanic structure and recognizability.,retaining
+Russia,KAMINSKY,BAKER,ethnicity_hiding,23,hiding,"BAKER is a standard English occupational surname, fully Americanized.",hiding
+Hungary,HALBAUER,HAIN,ethnicity_hiding,23,hiding,HAIN is much shorter and less obviously Central European.,hiding
+China,HOW,WAK,ethnicity_retaining,23,ambiguous,WAK could be various origins and doesn't clearly signal Chinese or English.,retaining
+Russia,KOBIN,KABIN,ethnicity_retaining,23,ambiguous,KABIN is minimally different from KOBIN with slight English associations.,retaining
+Egypt,ALEXANDERIA,HANDY,ethnicity_retaining,23,hiding,HANDY is a casual English surname with no Egyptian or Greek markers.,retaining
+Poland,BLECH,BLECK,ethnicity_retaining,23,ambiguous,"Both are short and ambiguous, though BLECK is slightly more English-sounding.",retaining
+Russia,GORNITZKY,GORNEY,ethnicity_hiding,23,retaining,GORNEY still suggests Russian/Slavic despite losing the -sky ending.,hiding
+Iran,ABRAHAM,COHEN,ethnicity_retaining,23,hiding,"COHEN doesn't signal Iranian origin, instead asserting Jewish identity.",retaining
+Greece,TYRIKOS,TIRIKOS,ethnicity_retaining,23,retaining,TIRIKOS is minimally changed from TYRIKOS with retained Greek sound.,retaining
+Italy,DOMENICO,DIMARZO,ethnicity_retaining,23,retaining,DIMARZO is unambiguously Italian with the characteristic -marzo ending.,retaining
+Netherlands,VANHERWUNEN,VANHERWYNEN,ethnicity_retaining,23,retaining,VANHERWYNEN retains the Dutch VAN- prefix and structure.,retaining
+Italy,OECEGLIE,DECEGLIE,ethnicity_retaining,23,retaining,DECEGLIE remains an Italian surname with Italian phonetics.,retaining
+Greece,PAROUS,PARROUS,ethnicity_hiding,23,retaining,PARROUS is minimally changed from PAROUS with retained Greek sound.,hiding
+Iran,MAJEED,KHATTAT,ethnicity_retaining,23,retaining,KHATTAT is still recognizably Arabic/Islamic like the original.,retaining
+Netherlands,VANDERPUJL,VANDERPUYL,ethnicity_retaining,23,retaining,VANDERPUYL retains the Dutch VAN- prefix and structure.,retaining
+Netherlands,OVERDEUEST,OVERDEVEST,ethnicity_retaining,23,retaining,OVERDEVEST retains the Dutch OVER- prefix despite unusual spelling.,retaining
+Egypt,HNNA,HANNA,ethnicity_retaining,23,retaining,"HANNA is recognizably Arabic/Hebrew, signaling Middle Eastern origin.",retaining
+Hungary,KONSTANTINOV,CONTSTANTIN,ethnicity_hiding,23,hiding,Removing the -ov ending Americanizes the name despite the Constantine root.,hiding
+Russia,ATHANASSIADE,ATANAS,ethnicity_retaining,23,retaining,ATANAS still sounds Greek/Slavic despite the shortened form.,retaining
+Russia,RAMANAUSKAS,RAMAS,ethnicity_retaining,23,ambiguous,RAMAS is much shorter and less obviously Lithuanian or Russian.,retaining
+Poland,SZPALA,SPALA,ethnicity_retaining,23,hiding,SPALA loses the Polish SZ digraph that marks the original as Polish.,retaining
+Greece,KAPIKOGLU,KAPIK,ethnicity_retaining,23,hiding,KAPIK loses the Turkish -oglu ending that marked the original as Greek/Turkish.,retaining
+Egypt,GUIRGUIS,MIKHAIL,ethnicity_retaining,24,hiding,"MIKHAIL sounds Russian, not Egyptian.",retaining
+Hungary,GUNCZLER,GUNTHER,ethnicity_hiding,24,hiding,"GUNTHER is recognizable as German, not Hungarian.",hiding
+Netherlands,BEIJNEN,BEYNEN,ethnicity_retaining,24,retaining,BEYNEN retains the Dutch phonetic character of the original.,retaining
+Poland,PRZYTYCKI,PRIEL,ethnicity_retaining,24,hiding,"PRIEL lacks the distinctive Polish consonant clusters (cz, rz, etc.).",retaining
+Japan,TSUMURA,MATSUBAYASHI,ethnicity_retaining,24,retaining,MATSUBAYASHI is clearly and distinctively Japanese.,retaining
+Austria,SCHESTOPAL,CHESTER,ethnicity_hiding,24,hiding,"CHESTER is a well-known English place name, sounds thoroughly American.",hiding
+Italy,THUIO,SPINA,ethnicity_retaining,24,retaining,SPINA is a recognizable Italian surname meaning thorn.,retaining
+Iran,HAJMAHAMADLO,LOUIS,ethnicity_hiding,24,hiding,LOUIS is a French name that sounds completely American/English.,hiding
+Hungary,FREYLER,IJJAS,ethnicity_retaining,24,hiding,IJJAS lacks distinctive Hungarian phonetic markers.,retaining
+Russia,JARMOLOWYOZ,YARR,ethnicity_hiding,24,hiding,YARR doesn't resemble Russian naming conventions.,hiding
+Italy,PERFETTO,PERFET,ethnicity_hiding,24,retaining,PERFET retains the Italian root despite the shortened form.,hiding
+Iran,UNKNOWNNN,DORGAN,ethnicity_hiding,24,hiding,DORGAN sounds Irish or generic English.,hiding
+Netherlands,CROENEWOUD,GREENWOOD,ethnicity_hiding,24,hiding,"GREENWOOD is clearly English, a literal translation of the Dutch name.",hiding
+Poland,CHRZASZCZ,JOHNS,ethnicity_hiding,24,hiding,JOHNS is thoroughly English and loses the Polish consonant clusters.,hiding
+Germany,JEFESBERGER,ILTESBERGER,ethnicity_retaining,24,retaining,ILTESBERGER retains the German -berger suffix identifying Germanic origin.,retaining
+China,LUNG,LOUIE,ethnicity_retaining,24,hiding,LOUIE sounds completely English to a typical American.,retaining
+Germany,HARMS,BUTLER,ethnicity_hiding,24,hiding,"BUTLER is a common English surname, doesn't signal German origin.",hiding
+Greece,KOUMENTACOS,KOUMENT,ethnicity_retaining,24,ambiguous,Losing the -acos ending obscures the distinctively Greek character.,retaining
+Hungary,VADASZ,HUNTER,ethnicity_hiding,24,hiding,"HUNTER is a distinctly English surname, doesn't signal Hungarian origin.",hiding

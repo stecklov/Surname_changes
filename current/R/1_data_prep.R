@@ -30,14 +30,23 @@ if(!exists("bunmd_orig"))
 
 ## now restrict
 
+
+
 bunmd <- bunmd_orig
+n0 = nrow(bunmd) # n of whole bunmd:
+
+## select only males
+bunmd <- bunmd[sex == 1]
+
+n1 = nrow(bunmd) ## male restriction
 
 ## restrict to 1936:1970
 bunmd[, year_first_application := byear + age_first_application]
 bunmd <- bunmd[year_first_application %in% 1936:1970]
 
-## select only males
-bunmd <- bunmd[sex == 1]
+n2 = nrow(bunmd) # male and year restriction
+
+
 
 ## cleaning
 bunmd <- bunmd[!is.na(bpl) &
@@ -49,6 +58,25 @@ bunmd <- bunmd[!is.na(bpl) &
                nchar(lname) > 1 &
                nchar(father_lname) > 1 &
                nchar(mother_lname) > 1]
+
+n3 = nrow(bunmd) ## with birthplace, race, zip residence, own and both parents names greater than 1 char
+
+## how do i select foreign born based on ipums "bpl" numeric code
+
+## Good catch — the BUNMD uses the **detailed IPUMS BPLD codes** (5-digit), not the condensed 3-digit BPL. The cutoff scales accordingly:
+
+## - US states: codes up to ~09900
+## - US territories: ~10000–14999
+## - Foreign born: **15000+**
+
+## So to select foreign-born:
+
+bunmd <- bunmd[bpl >= 15000]
+n4 <- nrow(bunmd) ## restricting to foreign
+
+cbind(c(n1, n2, n3, n4))
+
+
 
 ## let's look at Egypt, Iran, Syria, Iraq, Lebanon
 tt = table(bunmd$bpl_string)
@@ -71,9 +99,11 @@ bunmd[bpl_string == "China", origin := "China"]
 bunmd[bpl_string == "Ireland", origin := "Ireland"]
 bunmd[bpl_string %in% c("Greece", "Turkey Greece"), origin := "Greece"]
 
+n5 = nrow(bunmd[!is.na(origin) & origin != "Ireland"])
+## [1] 205453
+
 ## select on race
 table(bunmd[!is.na(origin)]$race_first)
-
 bunmd[origin == "Japan", table(race_first)]
 ## race_first
 ##    1    2    3    4 
@@ -115,6 +145,8 @@ tt = bunmd[todrop == FALSE, table(origin, race_first)]
 ##   Russia  17387    47     0     1     0
 
 bunmd <- bunmd[todrop == FALSE]
+
+
 
 bunmd_foreign <- bunmd[!is.na(origin)]
 

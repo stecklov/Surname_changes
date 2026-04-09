@@ -39,11 +39,31 @@
 - [ ] Add bibliography (name_change.bib exists but not yet wired up).
 - [ ] Consider adding mortality analysis (script 4) or ZIP3 analysis
       (script 5) results to the paper.
+- [ ] Hebrew/Zionist name changes miscategorized as "English changers":
+      DJN holders changing to Hebrew names (SHALOM, GOREN, SHAVIT,
+      TORIM, CARMELI, GIL) are classified as ethnicity-hiding because
+      no Hebrew training corpus exists. These are really a distinct
+      category. Consider adding Hebrew corpus or flagging in text.
 - [ ] Remove editorial notes/brackets from manuscript ([cite], [make it
       easier to understand], etc.).
 - [ ] Remove "LLM hallucination?" note and verify the ScienceDaily quote.
 - [ ] Get 2025 PNAS template from Overleaf for final formatting (current
       cls is v1.45 from 2019 — works but may differ from submission format).
+- [ ] Pre-changer adjustment for main results: use a uniform multiplier
+      of 0.5 × English-changer rate to estimate pre-changers for all
+      origins. Total hiding = English changers × 1.5. This is generous
+      (errs on the high side) and avoids origin-specific tuning.
+- [ ] Supplementary materials: maternal maiden name validation of
+      pre-changers. Show the bounds table (scripts 10_mother_lname.R)
+      demonstrating that 0.5 is reasonable for most origins, slightly
+      low for Germany (cognate/translation effect inflates pre-hidden),
+      slightly high for Hungary (linguistic distance means changes show
+      up as mismatches not pre-hidden). Iran/Egypt pre-hidden mostly
+      non-ethnic births. Main findings robust to any reasonable choice.
+- [ ] LLM validation of n-gram classifier (scripts 8, 9): POC done on
+      Table 1 names (89% agreement, 3-category scheme) and 1150
+      pre-hidden/no-change names. Could expand to full dataset or
+      incorporate as supplementary robustness check.
 
 ## Session 2026-04-08: Illustrative examples table for many_countries
 

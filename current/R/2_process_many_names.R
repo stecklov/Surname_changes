@@ -132,6 +132,51 @@ dt[origin %in% classify_origins & (is.na(origin_tilde) | origin_tilde == ""),
    origin_tilde := origin]
 
 ## ============================================================
+## -- Classify mother's maiden name (same hybrid: ENI + n-gram)
+## ============================================================
+cat("\n=== Classifying mother's maiden name ===\n")
+
+dt[, mother_eni := NA_real_]
+dt[, mother_eni_origin_hat := NA_character_]
+dt[, mother_origin_hat := NA_character_]
+
+for (org in classify_origins) {
+    cat("  ", org, "\n")
+
+    ## ENI: reuse same frequency pools as for son's name
+    org_father_names <- dt[origin == org, .(lname = father_lname)]
+    org_father_names <- org_father_names[!is.na(lname)]
+    org_father_names[, origin := org]
+
+    eni_pool <- rbind(eng_names_dt, org_father_names)
+    eni_pool[, english := origin == "england_1851"]
+    tt <- eni_pool[, table(lname, english)]
+    N_eni <- rowSums(tt)
+    ptt <- prop.table(tt, 2)
+    eni_vec <- ptt[, "TRUE"] / (ptt[, "TRUE"] + ptt[, "FALSE"])
+    eni_vec <- eni_vec[N_eni >= 5]
+
+    dt[origin == org, mother_eni := eni_vec[mother_lname]]
+    dt[origin == org, mother_eni_origin_hat := ifelse(mother_eni > 0.5,
+                                                      "england_1851", org)]
+
+    ## n-gram
+    this_db <- full_db[c("england_1851", org)]
+    dt[origin == org, mother_origin_hat := textcat(mother_lname, p = this_db)]
+}
+
+## Hybrid: ENI where available, n-gram fallback
+dt[origin %in% classify_origins,
+   mother_origin_tilde := ifelse(!is.na(mother_eni),
+                                 mother_eni_origin_hat, mother_origin_hat)]
+dt[origin %in% classify_origins &
+   (is.na(mother_origin_tilde) | mother_origin_tilde == ""),
+   mother_origin_tilde := origin]
+
+## Binary flag
+dt[, mother_english := as.integer(mother_origin_tilde == "england_1851")]
+
+## ============================================================
 ## -- Assign change type (4 categories)
 ## ============================================================
 cat("\n=== Assigning change types ===\n")

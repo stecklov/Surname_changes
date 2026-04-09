@@ -1,0 +1,1151 @@
+origin,lname,change_type,batch,llm_label,llm_reason,pipeline_label,agree
+China,SOON,no_change,1,ambiguous,SOON is an English word but also a Chinese surname.,ethnic,TRUE
+Iran,ARAMIAN,no_change,1,ethnic,Armenian -ian suffix clearly signals ethnic origin.,ethnic,TRUE
+Germany,LOGAN,pre_hidden,1,english,Logan is a recognized Scottish/English surname.,english,TRUE
+Netherlands,SIMPSON,pre_hidden,1,english,Simpson is a standard English patronymic surname.,english,TRUE
+Egypt,ALGAZI,no_change,1,ethnic,Arabic Al- prefix clearly identifies the name's origin.,ethnic,TRUE
+Poland,ERNST,pre_hidden,1,ambiguous,Could be German Ernst or anglicized Ernest.,english,TRUE
+Austria,LOFFEL,no_change,1,ethnic,German Löffel (spoon) retains recognizable Germanic character.,ethnic,TRUE
+Austria,ELLIOTT,pre_hidden,1,english,Elliott is a clearly English surname.,english,TRUE
+Italy,VENNITTI,no_change,1,ethnic,Italian -tti suffix clearly signals ethnic origin.,ethnic,TRUE
+Russia,BALE,pre_hidden,1,english,Bale is a common English word used as surname.,english,TRUE
+Russia,MOORE,pre_hidden,1,english,Moore is a standard English surname.,english,TRUE
+Hungary,BARSY,no_change,1,ethnic,Barsy has Hungarian phonetic and morphological features.,ethnic,TRUE
+Italy,CINALLI,no_change,1,ethnic,Italian -alli suffix clearly signals ethnic origin.,ethnic,TRUE
+Poland,CHARNEY,pre_hidden,1,ambiguous,Could be Yiddish/Jewish or an anglicized variant.,english,TRUE
+Greece,TSAHIRIDIS,no_change,1,ethnic,Greek -idis patronymic suffix clearly signals origin.,ethnic,TRUE
+Greece,MICHALOPOULO,no_change,1,ethnic,Greek -opoulo patronymic suffix clearly signals origin.,ethnic,TRUE
+Poland,NICPON,no_change,1,ethnic,"Polish phonetics and structure, not English-sounding.",ethnic,TRUE
+Russia,BELL,pre_hidden,1,english,Bell is a common English word and surname.,english,TRUE
+Hungary,GALLAY,pre_hidden,1,ambiguous,Could be Hungarian or could be anglicized.,english,TRUE
+Russia,SAYAD,pre_hidden,1,ethnic,Sayad appears to be Arabic or Persian origin.,english,FALSE
+Germany,CURANT,no_change,1,ambiguous,Could be Currant (English) or French-derived.,ethnic,TRUE
+Netherlands,VANGRINSVEN,no_change,1,ethnic,Dutch Van- prefix with Dutch phonetics retained.,ethnic,TRUE
+China,GOR,pre_hidden,1,ambiguous,"Very short name, origin unclear without context.",english,TRUE
+Germany,GOULD,pre_hidden,1,english,Gould is a recognized English surname meaning gold.,english,TRUE
+Germany,ROSENBUSCH,no_change,1,ethnic,German Rosen+Busch clearly retains Germanic origin.,ethnic,TRUE
+Austria,VRTIK,no_change,1,ethnic,VRTIK has non-English consonant clusters and phonetics.,ethnic,TRUE
+Germany,BERND,no_change,1,ethnic,Bernd is recognizably a German name.,ethnic,TRUE
+Egypt,RUSSELL,pre_hidden,1,english,Russell is a standard English surname.,english,TRUE
+Poland,KING,pre_hidden,1,english,King is a common English word used as surname.,english,TRUE
+Hungary,PALMER,pre_hidden,1,english,Palmer is a standard English occupational surname.,english,TRUE
+Poland,PTASZYNSKI,no_change,1,ethnic,Polish -ski suffix with Polish consonant clusters.,ethnic,TRUE
+Italy,CRISP,pre_hidden,1,english,Crisp is an English word used as surname.,english,TRUE
+Austria,FOX,pre_hidden,1,english,Fox is a common English word used as surname.,english,TRUE
+Russia,HORN,pre_hidden,1,english,Horn is an English word used as surname.,english,TRUE
+Iran,THOMAS,pre_hidden,1,english,Thomas is a Christian name commonly anglicized.,english,TRUE
+Poland,STONE,pre_hidden,1,english,Stone is a common English word used as surname.,english,TRUE
+Germany,GRANT,pre_hidden,1,english,Grant is a recognized English/Scottish surname.,english,TRUE
+Italy,CORRADETTI,no_change,1,ethnic,Italian -etti diminutive suffix signals ethnic origin.,ethnic,TRUE
+Poland,WELLER,pre_hidden,1,ambiguous,Could be German/Yiddish or English occupational.,english,TRUE
+Italy,MACDONALD,pre_hidden,1,english,MacDonald is a clearly Scottish/English surname.,english,TRUE
+Hungary,BLAU,no_change,1,ambiguous,Blau (German for blue) could be ethnic or anglicized.,ethnic,TRUE
+Hungary,ALEXANDER,pre_hidden,1,ambiguous,Alexander is used widely in Greek and English.,english,TRUE
+Greece,VENES,pre_hidden,1,ambiguous,Venes could be Greek or a variant of Venus.,english,TRUE
+Russia,GILAN,pre_hidden,1,ambiguous,"Gilan origin unclear, could be Persian or other.",english,TRUE
+Austria,FEFFER,no_change,1,ambiguous,Feffer (Yiddish pepper) could be ethnic or anglicized.,ethnic,TRUE
+Greece,MATARAS,no_change,1,ethnic,Mataras has recognizable Greek phonetic features.,ethnic,TRUE
+China,SURH,pre_hidden,1,ambiguous,Surh origin and language unclear from spelling.,english,TRUE
+Netherlands,ROOZEN,no_change,1,ethnic,Dutch Roozen (from rood=red) retains Dutch features.,ethnic,TRUE
+Poland,GRAINER,pre_hidden,1,english,Grainer follows English occupational surname patterns.,english,TRUE
+Japan,WALKER,pre_hidden,1,english,Walker is a common English occupational surname.,english,TRUE
+Netherlands,VANTUINEN,no_change,2,ethnic,Dutch 'van' prefix and 'tuinen' (gardens) clearly mark Dutch origin.,ethnic,TRUE
+Russia,JOULEV,no_change,2,ethnic,Russian patronymic '-ev' suffix is distinctive.,ethnic,TRUE
+Iran,HARRISON,pre_hidden,2,english,Completely English given name derivative (Harrison = son of Henry).,english,TRUE
+Germany,SHERWOOD,pre_hidden,2,english,English place name surname (Sherwood Forest).,english,TRUE
+Germany,MAUTE,no_change,2,ethnic,"German surname structure, not English.",ethnic,TRUE
+Hungary,BENOWITZ,no_change,2,ethnic,Jewish Eastern European '-witz' suffix is distinctive.,ethnic,TRUE
+Japan,MURAO,no_change,2,ethnic,Japanese name with '-o' ending.,ethnic,TRUE
+Greece,PAPAYOTI,no_change,2,ethnic,Greek 'pap-' (father) root and '-yoti' diminutive suffix.,ethnic,TRUE
+Netherlands,HENDERSON,pre_hidden,2,english,"Scottish/English surname, sounds English.",english,TRUE
+Netherlands,SIETSMA,no_change,2,ethnic,Dutch/Frisian '-ma' suffix with Siet- root marks Lowlands origin.,ethnic,TRUE
+Russia,BALL,pre_hidden,2,english,Common English surname.,english,TRUE
+Germany,PERRY,pre_hidden,2,english,English surname (occupational or place-related).,english,TRUE
+Germany,HAYNES,pre_hidden,2,english,English surname structure.,english,TRUE
+Greece,MOYSSAKOS,no_change,2,ethnic,Greek '-akos' suffix is distinctive.,ethnic,TRUE
+Hungary,ASCALON,no_change,2,ambiguous,Could be from place name or Hebrew origin.,ethnic,TRUE
+China,WOOD,pre_hidden,2,english,Common English surname.,english,TRUE
+Germany,STROUD,pre_hidden,2,english,"English place name surname (Stroud, Gloucestershire).",english,TRUE
+Germany,REGAN,pre_hidden,2,english,Sounds English despite Irish origins.,english,TRUE
+Poland,LAZARUS,pre_hidden,2,ambiguous,Biblical name that could be original or anglicized from Lazarovitch.,english,TRUE
+Italy,SLAVEC,pre_hidden,2,ethnic,South Slavic '-ec' suffix is not English.,english,FALSE
+Russia,MINICZ,no_change,2,ethnic,Polish '-icz' patronymic ending is distinctive.,ethnic,TRUE
+Hungary,KOLOZI,no_change,2,ethnic,"Hungarian surname structure, not English.",ethnic,TRUE
+Egypt,LLOYD,pre_hidden,2,english,"Welsh/English surname, sounds English.",english,TRUE
+Iran,AHDIEH,no_change,2,ethnic,Persian '-ieh' suffix is distinctive.,ethnic,TRUE
+Germany,MCCALL,pre_hidden,2,english,Scottish surname but sounds English.,english,TRUE
+Austria,DAX,pre_hidden,2,ambiguous,"Very short name, ambiguous origin.",english,TRUE
+Poland,SHAW,pre_hidden,2,english,English surname.,english,TRUE
+Greece,FIFLIS,no_change,2,ethnic,Greek surname structure and '-lis' suffix.,ethnic,TRUE
+Austria,WEIGL,no_change,2,ethnic,"German surname structure, likely from 'Weigl' root.",ethnic,TRUE
+Austria,TEUTSCHMANN,no_change,2,ethnic,German 'mann' + 'Teutsch' (Deutsch) is unmistakably German.,ethnic,TRUE
+Netherlands,BOON,pre_hidden,2,ambiguous,Could be Dutch (bean) or English.,english,TRUE
+Russia,ALPER,pre_hidden,2,ambiguous,Could be German/Yiddish or English-sounding.,english,TRUE
+Greece,JAMES,pre_hidden,2,english,English biblical given name.,english,TRUE
+Japan,EVANS,pre_hidden,2,english,Welsh/English surname.,english,TRUE
+Russia,SOBCZAK,no_change,2,ethnic,Slavic '-ak' suffix with Slav- root.,ethnic,TRUE
+Russia,YOUNG,pre_hidden,2,english,Common English surname.,english,TRUE
+Russia,FEDIW,no_change,2,ethnic,Ukrainian/Russian '-iw' ending is distinctive.,ethnic,TRUE
+Russia,TRUUTS,no_change,2,ambiguous,Double consonants and 'uts' ending don't match English patterns clearly.,ethnic,TRUE
+Germany,PIERSON,pre_hidden,2,ambiguous,Follows '-son' English pattern but could be anglicized from longer name.,english,TRUE
+Egypt,BISHOP,pre_hidden,2,english,English occupational surname (bishop).,english,TRUE
+Austria,BANKS,pre_hidden,2,english,English surname.,english,TRUE
+Austria,SANDERS,pre_hidden,2,english,English/Scandinavian but sounds English.,english,TRUE
+Greece,GARDNER,pre_hidden,2,english,English occupational surname (gardener).,english,TRUE
+Netherlands,BUITENHUIS,no_change,2,ethnic,'Buiten' (outside) + 'huis' (house) are clearly Dutch words.,ethnic,TRUE
+Greece,CHAMBERS,pre_hidden,2,english,English surname.,english,TRUE
+Russia,JACIW,no_change,2,ethnic,Slavic '-iw' ending characteristic of Ukrainian surnames.,ethnic,TRUE
+Greece,GULIADIS,no_change,2,ethnic,Greek '-adis' suffix is distinctive.,ethnic,TRUE
+China,SING,no_change,2,ambiguous,Could be Chinese transliteration or English surname.,ethnic,TRUE
+Germany,DYER,pre_hidden,2,english,English occupational surname (dyer).,english,TRUE
+Germany,BUTANOWICZ,no_change,2,ethnic,Polish '-wicz' patronymic suffix is distinctive.,ethnic,TRUE
+Netherlands,SMITS,no_change,3,ethnic,SMITS is a typical Dutch surname with the characteristic -its ending,ethnic,TRUE
+Italy,SCICHILONE,no_change,3,ethnic,SCICHILONE clearly signals Italian origin with the -one ending,ethnic,TRUE
+Iran,KING,pre_hidden,3,english,KING is a distinctly English word and common English surname,english,TRUE
+Italy,BERRY,pre_hidden,3,english,"BERRY is a common English surname, likely already changed from Italian",english,TRUE
+Austria,YOUNG,pre_hidden,3,english,YOUNG is a distinctly English word and common English surname,english,TRUE
+Austria,THOMAS,pre_hidden,3,ambiguous,THOMAS is used in both English and German-speaking contexts as a surname,english,TRUE
+Poland,RIST,no_change,3,ambiguous,RIST could be shortened from German/Eastern European or be English,ethnic,TRUE
+Poland,SZYMKOWSKI,no_change,3,ethnic,SZYMKOWSKI clearly signals Polish origin with the characteristic -ski ending,ethnic,TRUE
+China,PENN,pre_hidden,3,english,"PENN is a distinctly English surname, likely changed from Chinese",english,TRUE
+Egypt,KEISER,no_change,3,ambiguous,KEISER could be Kaiser anglicized or a romanized Arabic name,ethnic,TRUE
+Italy,FRALE,no_change,3,ethnic,FRALE has an Italian sound and morphology,ethnic,TRUE
+Greece,KAROUNOS,no_change,3,ethnic,KAROUNOS clearly signals Greek origin with the -nos ending,ethnic,TRUE
+Germany,WOODFORD,pre_hidden,3,english,WOODFORD is a distinctly English place-based surname,english,TRUE
+Japan,TAKEBE,no_change,3,ethnic,TAKEBE clearly signals Japanese origin,ethnic,TRUE
+Russia,SPIND,no_change,3,ambiguous,SPIND does not clearly signal Russian or English origin,ethnic,TRUE
+Germany,KLEFFNER,no_change,3,ethnic,KLEFFNER clearly signals German origin with the -ner ending,ethnic,TRUE
+China,DEAN,pre_hidden,3,english,"DEAN is a distinctly English surname, likely changed from Chinese",english,TRUE
+Netherlands,HALLINGSE,pre_hidden,3,ethnic,HALLINGSE clearly signals Dutch origin,english,FALSE
+Japan,HENRY,no_change,3,english,"HENRY is a distinctly English given name used as surname, likely changed",ethnic,FALSE
+Egypt,MONEM,pre_hidden,3,ethnic,MONEM signals Arabic/Egyptian origin,english,FALSE
+Greece,TERAZIS,no_change,3,ethnic,TERAZIS clearly signals Greek origin with the -is ending,ethnic,TRUE
+China,WOI,no_change,3,ambiguous,WOI does not clearly resemble English or typical Chinese romanization,ethnic,TRUE
+Italy,MORE,pre_hidden,3,ambiguous,MORE could plausibly be English or a shortened Italian surname,english,TRUE
+Greece,KOSTIS,no_change,3,ethnic,KOSTIS clearly signals Greek origin with the -is ending,ethnic,TRUE
+Poland,KLAUZNICER,no_change,3,ethnic,KLAUZNICER clearly signals Polish/German origin,ethnic,TRUE
+Germany,HUHN,no_change,3,ethnic,HUHN clearly signals German origin (means 'chicken' in German),ethnic,TRUE
+Poland,LOW,pre_hidden,3,ambiguous,LOW could be English or a shortened Polish surname,english,TRUE
+Germany,WEISKOPF,no_change,3,ethnic,WEISKOPF clearly signals German/Yiddish origin (Weis + Kopf compound),ethnic,TRUE
+Netherlands,ELLIS,pre_hidden,3,english,"ELLIS is a distinctly English surname, likely changed from Dutch",english,TRUE
+Germany,SILGE,no_change,3,ethnic,SILGE clearly signals German origin,ethnic,TRUE
+China,SEEN,no_change,3,english,"SEEN is a distinctly English word/surname, likely changed from Chinese",ethnic,FALSE
+Netherlands,VANHARTEN,no_change,3,ethnic,VANHARTEN clearly signals Dutch origin with the characteristic 'van' prefix,ethnic,TRUE
+China,PARKER,pre_hidden,3,english,"PARKER is a distinctly English occupational surname, likely changed from Chinese",english,TRUE
+Russia,SKUYBIDA,no_change,3,ethnic,SKUYBIDA clearly signals Russian origin,ethnic,TRUE
+Netherlands,WIENECKE,no_change,3,ethnic,WIENECKE clearly signals German/Dutch origin,ethnic,TRUE
+Hungary,DUFFY,pre_hidden,3,ambiguous,DUFFY is Irish-sounding; unclear if English or changed from Hungarian,english,TRUE
+Greece,CALOUDIS,no_change,3,ethnic,CALOUDIS clearly signals Greek origin with the -is ending,ethnic,TRUE
+Russia,DUKE,pre_hidden,3,english,DUKE is a distinctly English word and common English surname,english,TRUE
+Japan,MIZUMURA,no_change,3,ethnic,MIZUMURA clearly signals Japanese origin,ethnic,TRUE
+Hungary,REIBER,no_change,3,ethnic,REIBER clearly signals German origin,ethnic,TRUE
+Russia,COLTON,pre_hidden,3,english,"COLTON is a distinctly English place-based surname, likely changed from Russian",english,TRUE
+Japan,ICHIISHI,no_change,3,ethnic,ICHIISHI clearly signals Japanese origin,ethnic,TRUE
+Germany,LAY,pre_hidden,3,ambiguous,LAY could be English or shortened from German,english,TRUE
+Hungary,ROIK,no_change,3,ambiguous,ROIK does not clearly signal Hungarian or English origin,ethnic,TRUE
+Germany,SCHLUTTENHOF,no_change,3,ethnic,SCHLUTTENHOF clearly signals German origin with compound structure,ethnic,TRUE
+Netherlands,WAARDENBURG,no_change,3,ethnic,WAARDENBURG clearly signals Dutch origin as a place-based surname,ethnic,TRUE
+Japan,YOUNG,pre_hidden,3,english,YOUNG is a distinctly English word and common English surname,english,TRUE
+Netherlands,HART,pre_hidden,3,ambiguous,HART could plausibly be Dutch (hart=heart) or standard English surname,english,TRUE
+Italy,DINEZIO,no_change,3,ethnic,DINEZIO clearly signals Italian origin,ethnic,TRUE
+Austria,KOVACH,no_change,3,ethnic,KOVACH clearly signals Eastern European/Slavic origin,ethnic,TRUE
+Japan,GEORGE,pre_hidden,4,english,"Common English/Greek given name, not typically Japanese.",english,TRUE
+Italy,CARDILLO,no_change,4,ethnic,Italian -illo suffix clearly signals Southern Italian origin.,ethnic,TRUE
+Russia,KNIGHT,pre_hidden,4,english,"English surname, likely changed from Russian original.",english,TRUE
+Poland,STANTON,pre_hidden,4,english,"English place name (Stanton), clearly anglicized.",english,TRUE
+Russia,FRANKLIN,pre_hidden,4,english,"English patronymic surname, likely changed from Russian.",english,TRUE
+Austria,PUSZKARCZUK,no_change,4,ethnic,Slavic -uk suffix clearly signals Eastern European origin.,ethnic,TRUE
+Austria,EDELHOFER,no_change,4,ethnic,German/Austrian -hofer suffix (farmstead) marks Alpine origin.,ethnic,TRUE
+Germany,ADAMS,pre_hidden,4,english,"English patronymic, likely changed from German original.",english,TRUE
+Italy,MONTEFUSCO,no_change,4,ethnic,Italian compound name (monte + fusco) clearly signals Italian origin.,ethnic,TRUE
+Poland,DZIABACINSKI,no_change,4,ethnic,Polish -ski suffix unmistakably marks Polish origin.,ethnic,TRUE
+Italy,BERNARD,pre_hidden,4,ambiguous,Bernard appears across Europe; could be original Italian or anglicized.,english,TRUE
+Austria,ABICAIR,no_change,4,ambiguous,Does not match typical Austrian/German patterns; unclear origin.,ethnic,TRUE
+Russia,KUTCHUK,no_change,4,ethnic,Slavic -chuk suffix clearly signals Eastern European origin.,ethnic,TRUE
+Iran,ADAMS,pre_hidden,4,english,"English patronymic, clearly changed from Iranian original.",english,TRUE
+Greece,POULIOPOULOS,no_change,4,ethnic,Greek -poulos suffix unmistakably marks Greek origin.,ethnic,TRUE
+Japan,KAMO,no_change,4,ethnic,Kamo is a recognizable Japanese surname.,ethnic,TRUE
+Russia,JAKOBSON,pre_hidden,4,ethnic,-son patronymic pattern marks Scandinavian/Jewish Eastern European origin.,english,FALSE
+Hungary,FURTH,pre_hidden,4,ambiguous,Could derive from German place Fürth or be anglicized; unclear.,english,TRUE
+Austria,MARSDEN,pre_hidden,4,english,"English place name (Marsden), clearly anglicized.",english,TRUE
+Germany,LINNE,no_change,4,ambiguous,Could be German (linden) or English; short and ambiguous.,ethnic,TRUE
+Greece,MILONES,pre_hidden,4,ethnic,Greek -ones suffix clearly marks Greek origin.,english,FALSE
+Greece,KORFIAS,no_change,4,ethnic,Greek -ias suffix unmistakably marks Greek origin.,ethnic,TRUE
+China,HOLT,pre_hidden,4,english,"English surname, clearly changed from Chinese original.",english,TRUE
+Austria,RICHARDSON,pre_hidden,4,english,"English patronymic (Richard's son), clearly anglicized.",english,TRUE
+Netherlands,RUTS,pre_hidden,4,ambiguous,Very short; could be Dutch or English monosyllabic surname.,english,TRUE
+Japan,KUNIMURA,no_change,4,ethnic,Kunimura is a recognizable Japanese surname.,ethnic,TRUE
+Germany,BRADLEY,pre_hidden,4,english,"English place name (Bradley), clearly anglicized.",english,TRUE
+Greece,KOUIRINIS,no_change,4,ethnic,Greek -inis suffix unmistakably marks Greek origin.,ethnic,TRUE
+Iran,YOUNG,pre_hidden,4,english,"English surname, clearly changed from Iranian original.",english,TRUE
+Netherlands,CHARDON,no_change,4,ambiguous,French word (thistle) used as surname; unclear if original or anglicized.,ethnic,TRUE
+Austria,SCHNECK,no_change,4,ethnic,German/Yiddish word (snail) clearly marks Central European origin.,ethnic,TRUE
+Italy,MARASPIN,no_change,4,ethnic,Italian -in suffix clearly signals Italian origin.,ethnic,TRUE
+Greece,CURTIS,pre_hidden,4,english,"Latin-origin English occupational surname, likely changed from Greek.",english,TRUE
+Germany,FAY,pre_hidden,4,english,"Short English surname, likely changed from German original.",english,TRUE
+Hungary,BUDAY,pre_hidden,4,ethnic,Hungarian -day suffix unmistakably marks Hungarian origin.,english,FALSE
+Italy,VANIGLIA,no_change,4,ethnic,Vaniglia is the Italian word for vanilla; clearly Italian.,ethnic,TRUE
+Poland,RUSSELL,pre_hidden,4,english,"English surname, clearly changed from Polish original.",english,TRUE
+China,SHER,no_change,4,ambiguous,Could be Chinese transliteration or English monosyllabic surname.,ethnic,TRUE
+Iran,ALAI,no_change,4,ethnic,Sounds Persian/Iranian rather than English.,ethnic,TRUE
+Germany,WARTON,pre_hidden,4,english,"English place name (Warton), clearly anglicized.",english,TRUE
+Greece,CARPENTER,pre_hidden,4,english,"English occupational surname, clearly changed from Greek.",english,TRUE
+Italy,FITZPATRICK,pre_hidden,4,english,"Irish/English patronymic, clearly changed from Italian original.",english,TRUE
+Greece,CAPARIS,no_change,4,ethnic,Greek -aris suffix unmistakably marks Greek origin.,ethnic,TRUE
+Germany,MANZ,no_change,4,ambiguous,Very short; could be German variant or English surname.,ethnic,TRUE
+Germany,SEIM,no_change,4,ambiguous,Very short; could be German or English; unclear origin.,ethnic,TRUE
+Poland,PLESZCZYNSKI,no_change,4,ethnic,Polish -ski suffix unmistakably marks Polish origin.,ethnic,TRUE
+Italy,BELL,pre_hidden,4,english,"English surname, clearly changed from Italian original.",english,TRUE
+Netherlands,HUUSSEN,no_change,4,ethnic,Dutch -huis combined with -sen clearly marks Dutch origin.,ethnic,TRUE
+Italy,TUONO,no_change,4,ethnic,Tuono is the Italian word for thunder; clearly Italian.,ethnic,TRUE
+Russia,BIECHE,no_change,4,ethnic,German/Yiddish origin clearly signals Central/Eastern European heritage.,ethnic,TRUE
+Netherlands,HOEKEMA,no_change,5,ethnic,Dutch suffix '-ema' and 'hoek' (corner) element clearly indicate Dutch origin.,ethnic,TRUE
+Iran,KELLY,no_change,5,english,"Common Anglicized Irish surname, fully English in appearance.",ethnic,FALSE
+Italy,SCARVACE,no_change,5,ethnic,Italian-sounding surname with characteristic Italian phonetics.,ethnic,TRUE
+Russia,EVANS,pre_hidden,5,english,Welsh name but fully established in English-speaking contexts.,english,TRUE
+China,BOON,pre_hidden,5,english,"English word and surname, appears fully Anglicized.",english,TRUE
+China,SHIA,no_change,5,ethnic,Chinese romanization pattern doesn't match English surnames.,ethnic,TRUE
+China,TSEN,no_change,5,ethnic,"Chinese pinyin romanization, characteristic of Chinese names.",ethnic,TRUE
+Iran,BAGHAI,no_change,5,ethnic,Persian-sounding with 'bagh' (garden) element.,ethnic,TRUE
+China,JEW,no_change,5,ambiguous,Could be English/Yiddish surname or Anglicized Chinese name.,ethnic,TRUE
+Japan,COX,pre_hidden,5,english,Common English surname.,english,TRUE
+Japan,ITAHASHI,no_change,5,ethnic,"Clear Japanese compound structure (ita=board, hashi=bridge).",ethnic,TRUE
+Germany,NIERENSTEIN,no_change,5,ethnic,German surname with '-stein' (stone) suffix.,ethnic,TRUE
+Greece,ROMAS,pre_hidden,5,ambiguous,Could be Greek surname or English name equally plausible.,english,TRUE
+Poland,BEER,pre_hidden,5,english,English word and established surname.,english,TRUE
+Hungary,JILLING,pre_hidden,5,english,English-sounding surname with '-ing' suffix.,english,TRUE
+Italy,CAVALLARY,pre_hidden,5,ambiguous,Italian base 'cavallo' mixed with English '-ary' suffix.,english,TRUE
+Japan,STONE,pre_hidden,5,english,Common English surname.,english,TRUE
+Japan,KOTANI,no_change,5,ethnic,Japanese surname structure and phonetics.,ethnic,TRUE
+Netherlands,LESLIE,pre_hidden,5,english,"Scottish/English name, fully established in English contexts.",english,TRUE
+Greece,WILLIAMSON,pre_hidden,5,english,English patronymic structure with '-son' suffix.,english,TRUE
+Italy,DEMARIO,no_change,5,ethnic,Italian name structure with 'De Mario' indicating Italian origin.,ethnic,TRUE
+Austria,NADEL,no_change,5,ethnic,German word 'Nadel' (needle) retains German phonetics.,ethnic,TRUE
+Netherlands,NICHOLAS,pre_hidden,5,english,"Common English/Greek name, fully Anglicized.",english,TRUE
+Austria,SCHICK,no_change,5,ethnic,German word 'Schick' retains German characteristics.,ethnic,TRUE
+Hungary,SULE,no_change,5,ambiguous,Could be Hungarian or English surname with no clear markers.,ethnic,TRUE
+Greece,VREES,pre_hidden,5,ambiguous,Germanic/Dutch sounding despite Greek origin.,english,TRUE
+Austria,FISHER,pre_hidden,5,english,Common English occupational surname.,english,TRUE
+Hungary,SPROCH,no_change,5,ethnic,"German/Yiddish-sounding, not English surname.",ethnic,TRUE
+Italy,RICHARDSON,pre_hidden,5,english,English patronymic structure with '-son' suffix.,english,TRUE
+Italy,BONE,pre_hidden,5,english,"English word and surname, appears Anglicized.",english,TRUE
+China,HSIAN,no_change,5,ethnic,Chinese romanization with aspiration marking (H-).,ethnic,TRUE
+Austria,MANN,pre_hidden,5,ethnic,German word 'Mann' (man) retains German origin.,english,FALSE
+Germany,PAETSCH,no_change,5,ethnic,German surname with umlaut indicator in spelling.,ethnic,TRUE
+Netherlands,STELZMAN,no_change,5,ethnic,German elements 'stelz' and '-man' indicate German origin.,ethnic,TRUE
+Germany,MARKHAM,pre_hidden,5,english,English place-name type (mark+ham) despite German origin.,english,TRUE
+Russia,NICKEL,pre_hidden,5,english,"English word/surname, commonly Anglicized.",english,TRUE
+Russia,HOLLAND,pre_hidden,5,english,"English place name, doesn't sound Russian.",english,TRUE
+Russia,KORSZENBOJN,no_change,5,ethnic,Yiddish/Polish structure typical of Eastern European surnames.,ethnic,TRUE
+Austria,BELULOVICH,no_change,5,ethnic,Slavic '-ovich' patronymic ending indicates Slavic origin.,ethnic,TRUE
+Hungary,ROBERTS,pre_hidden,5,english,English patronymic structure with '-s' suffix.,english,TRUE
+Germany,STAMP,pre_hidden,5,english,English word and surname.,english,TRUE
+Netherlands,KEMP,pre_hidden,5,english,Germanic word but established English surname.,english,TRUE
+Italy,IANNINO,no_change,5,ethnic,Italian diminutive suffix '-ino' indicates Italian origin.,ethnic,TRUE
+Netherlands,ROMPAS,no_change,5,ambiguous,No clear ethnic or English markers present.,ethnic,TRUE
+Greece,KAKAVIATOS,no_change,5,ethnic,Greek surname with '-atos' ending.,ethnic,TRUE
+Poland,LUSH,pre_hidden,5,english,English word and surname.,english,TRUE
+Hungary,GORDON,pre_hidden,5,english,Scottish/English surname.,english,TRUE
+Italy,CALTABELLOTT,pre_hidden,5,ethnic,Italian place-name structure (Caltagirone-like).,english,FALSE
+Germany,STRANG,pre_hidden,5,ambiguous,Could be German 'Strang' (rope) or English surname equally.,english,TRUE
+Poland,PACKER,pre_hidden,5,english,English occupational surname (one who packs).,english,TRUE
+Germany,SNOW,pre_hidden,6,english,Common English surname with no recognizable German markers.,english,TRUE
+Greece,WILLIAMS,pre_hidden,6,english,Common English surname pattern with -iams suffix.,english,TRUE
+Russia,LEVINSON,no_change,6,ethnic,"Levin stem is recognizably Yiddish/Eastern European, reinforced by -son ending.",ethnic,TRUE
+Russia,VINOKOUR,no_change,6,ethnic,Clearly Russian (vinograd-related root).,ethnic,TRUE
+Iran,POORSINA,no_change,6,ethnic,Persian elements Poor and Sina clearly signal non-English origin.,ethnic,TRUE
+Iran,BROWN,pre_hidden,6,english,Common English color-based surname.,english,TRUE
+Germany,JENKINS,pre_hidden,6,english,"Common English surname with -kins, not recognizably German.",english,TRUE
+Greece,CHRISTOFIDIS,no_change,6,ethnic,Greek -idis suffix and Christo- stem clearly mark Greek origin.,ethnic,TRUE
+Russia,RAZMINAS,no_change,6,ethnic,Russian/Eastern European stem and -nas suffix pattern.,ethnic,TRUE
+Italy,DELVECCHIO,no_change,6,ethnic,Italian 'del vecchio' (of the old) is transparent foreign structure.,ethnic,TRUE
+Austria,HAWKINS,pre_hidden,6,english,Common English surname with no German markers.,english,TRUE
+Germany,THOMSON,pre_hidden,6,english,English/Scottish form without recognizable German phonetics.,english,TRUE
+Hungary,LEVY,no_change,6,ethnic,Recognizably Hebrew/Jewish surname.,ethnic,TRUE
+China,JOE,no_change,6,ambiguous,Could be English given name or romanized Chinese.,ethnic,TRUE
+Austria,KRIEGLER,no_change,6,ethnic,German Krieg stem plus -ler suffix clearly marks German origin.,ethnic,TRUE
+China,GARVIN,no_change,6,english,English surname with no recognizable Chinese markers.,ethnic,FALSE
+China,LYNN,pre_hidden,6,english,Common English given name.,english,TRUE
+Netherlands,ZONNEVELD,no_change,6,ethnic,Dutch zon (sun) + veld (field) structure clearly Dutch.,ethnic,TRUE
+Italy,TARTIVITA,no_change,6,ethnic,Italian -vita ending and phonetics clearly signal Italian.,ethnic,TRUE
+Austria,REED,pre_hidden,6,english,Common English surname.,english,TRUE
+China,HALL,pre_hidden,6,english,Common English surname.,english,TRUE
+Egypt,EDWARDS,pre_hidden,6,english,Common English -wards surname pattern.,english,TRUE
+Japan,SMITH,pre_hidden,6,english,Common English occupational surname.,english,TRUE
+Germany,BRYANT,pre_hidden,6,english,Common English surname.,english,TRUE
+Iran,PINCHOT,no_change,6,english,French-sounding or English-ified; not recognizably Iranian.,ethnic,FALSE
+Russia,MILLS,pre_hidden,6,english,Common English occupational surname.,english,TRUE
+Hungary,KARCHAK,no_change,6,ethnic,Hungarian/Eastern European suffix and stem structure.,ethnic,TRUE
+Netherlands,CARBAAT,no_change,6,ethnic,Dutch construction; clearly foreign to English.,ethnic,TRUE
+Greece,DAIS,no_change,6,ambiguous,Could be Greek -ais suffix or English word (raised platform).,ethnic,TRUE
+Italy,DREON,pre_hidden,6,ethnic,Italian -on ending and phonetics suggest Italian origin.,english,FALSE
+Hungary,BABEL,no_change,6,ethnic,Hebrew/Jewish origin recognizable.,ethnic,TRUE
+Italy,RODGERS,pre_hidden,6,english,Common English -ers surname with no Italian markers.,english,TRUE
+Poland,LEONARD,pre_hidden,6,english,English/French given name used as surname; not recognizably Polish.,english,TRUE
+Japan,INOUE,no_change,6,ethnic,Japanese Ino-ue structure clearly recognizable as Japanese.,ethnic,TRUE
+Japan,YOON,no_change,6,ambiguous,Yoon is Korean; unclear how it relates to Japanese origin.,ethnic,TRUE
+Hungary,VAJTA,no_change,6,ethnic,Hungarian suffix and phonetics clearly signal Hungarian origin.,ethnic,TRUE
+Japan,WARD,pre_hidden,6,english,Common English surname.,english,TRUE
+Netherlands,THOMAS,pre_hidden,6,english,Biblical given name used as English surname.,english,TRUE
+Poland,BROWN,pre_hidden,6,english,Common English color-based surname.,english,TRUE
+Austria,HEIMANN,no_change,6,ethnic,German Heim (home) + -mann structure clearly marks German origin.,ethnic,TRUE
+Poland,BROSTOFF,no_change,6,ethnic,Eastern European -off ending and stem pattern.,ethnic,TRUE
+Italy,GEORGE,pre_hidden,6,english,Common English given name used as surname.,english,TRUE
+Germany,ROGERS,pre_hidden,6,english,Common English -ers surname with no German markers.,english,TRUE
+Germany,PAPALEXIS,no_change,6,ethnic,Greek Papa (father) + lexis elements unmistakably mark Greek origin.,ethnic,TRUE
+Italy,BEASLEY,pre_hidden,6,english,Common English surname with no Italian markers.,english,TRUE
+Austria,STRICK,no_change,6,ethnic,German Strick (cord) is recognizable to German speakers.,ethnic,TRUE
+China,JING,no_change,6,ethnic,Clearly Chinese.,ethnic,TRUE
+Netherlands,GRIFFIOEN,no_change,6,ethnic,Dutch construction; clearly foreign to English.,ethnic,TRUE
+Italy,BARBER,pre_hidden,6,english,Common English occupational surname.,english,TRUE
+Greece,BOND,pre_hidden,6,english,Common English surname.,english,TRUE
+Netherlands,BAILEY,pre_hidden,7,english,Common English surname spelling used in English-speaking contexts.,english,TRUE
+Greece,GORDON,pre_hidden,7,english,Scottish/English surname common in English-speaking populations.,english,TRUE
+Hungary,KOHLMANN,no_change,7,ethnic,German suffix '-mann' with Kohl (German word) clearly marks ethnic origin.,ethnic,TRUE
+Greece,MITCHELL,pre_hidden,7,english,Scottish/English surname that sounds English.,english,TRUE
+Russia,SHORE,pre_hidden,7,ambiguous,Could plausibly be English or an Anglicized form of a Russian name.,english,TRUE
+Germany,KLEISTER,no_change,7,ethnic,German '-er' or '-ster' ending marks ethnic origin.,ethnic,TRUE
+Austria,RIPLEY,no_change,7,english,English surname consistent with Anglo-Saxon naming.,ethnic,FALSE
+Poland,FREEMAN,pre_hidden,7,english,English-sounding name that could be an adopted English surname.,english,TRUE
+Russia,GRABAUSKAS,no_change,7,ethnic,Baltic '-auskas' ending is distinctive of Lithuanian surnames.,ethnic,TRUE
+Germany,MOORE,pre_hidden,7,english,"English surname, possibly Anglicized from German Mohr.",english,TRUE
+Austria,FRANCIS,pre_hidden,7,english,English first name used as a surname.,english,TRUE
+Germany,ROBANDT,no_change,7,ethnic,German '-dt' or '-andt' ending with German phonetics.,ethnic,TRUE
+Austria,BALL,pre_hidden,7,english,English surname consistent with Germanic English names.,english,TRUE
+Japan,MIYANO,no_change,7,ethnic,"Clearly Japanese elements (miya = shrine, no = field).",ethnic,TRUE
+Iran,MATTHEWS,pre_hidden,7,english,English patronymic surname form.,english,TRUE
+Poland,SKRZYPCZAK,no_change,7,ethnic,Polish '-czak' ending with characteristic consonant clusters.,ethnic,TRUE
+Italy,VALLARELLI,no_change,7,ethnic,Italian '-elli' diminutive suffix clearly marks origin.,ethnic,TRUE
+Japan,ONITSUKA,no_change,7,ethnic,"Clearly Japanese compound name (oni, tsuka).",ethnic,TRUE
+Greece,LUCAS,pre_hidden,7,english,"Common English form, possibly Anglicized from Greek Loukas.",english,TRUE
+Poland,EVANTASH,pre_hidden,7,ethnic,Slavic '-ash' ending marks non-English origin.,english,FALSE
+Japan,MURAMATSU,no_change,7,ethnic,"Clearly Japanese elements (mura = village, matsu = pine).",ethnic,TRUE
+Greece,PRASSAS,no_change,7,ethnic,Greek '-as' ending is distinctly Greek.,ethnic,TRUE
+China,KIN,no_change,7,ambiguous,Short name that could be English or Chinese origin.,ethnic,TRUE
+Russia,WYLLIE,pre_hidden,7,english,"Scottish/English spelling of Wylie, common in English contexts.",english,TRUE
+Poland,PAWLICHA,no_change,7,ethnic,Polish '-icha' ending marks Slavic origin.,ethnic,TRUE
+Russia,GALE,pre_hidden,7,english,English surname.,english,TRUE
+Russia,REKIS,no_change,7,ethnic,Not English-sounding; appears to be Russian or Baltic.,ethnic,TRUE
+Poland,HOSZKO,no_change,7,ethnic,Polish '-ko' diminutive ending is distinctive.,ethnic,TRUE
+Greece,TIKIRYAN,no_change,7,ethnic,Armenian '-yan' ending marks Armenian/Greek Armenian origin.,ethnic,TRUE
+Austria,MICHELUZZI,no_change,7,ethnic,Italian '-uzzi' ending marks Italian origin.,ethnic,TRUE
+Netherlands,JONGKIND,pre_hidden,7,ethnic,Dutch 'jong' (young) + 'kind' (child) shows Dutch etymology.,english,FALSE
+Greece,SAMUEL,pre_hidden,7,english,Biblical/English name common in English-speaking contexts.,english,TRUE
+Austria,PETSCHAUER,no_change,7,ethnic,German '-auer' ending marks German/Austrian origin.,ethnic,TRUE
+Poland,CIUNEL,no_change,7,ethnic,Polish surname structure and phonetics.,ethnic,TRUE
+Netherlands,BOSCHMAN,no_change,7,ethnic,Dutch 'bosch' (forest) + 'man' shows Dutch construction.,ethnic,TRUE
+Poland,BERGRYN,no_change,7,ethnic,Polish surname structure and phonetics.,ethnic,TRUE
+Germany,KUPISZ,no_change,7,ethnic,Slavic '-isz' ending marks Slavic origin.,ethnic,TRUE
+Netherlands,REYNIERSE,no_change,7,ethnic,Dutch '-ierse' construction shows Dutch origin.,ethnic,TRUE
+China,TSUYAMA,no_change,7,ambiguous,Japanese-sounding elements but listed as China origin; unclear.,ethnic,TRUE
+China,JOHNSON,pre_hidden,7,english,Clearly English patronymic surname.,english,TRUE
+Poland,PSZCZOLKOWSK,no_change,7,ethnic,Polish 'ski' ending with distinctive consonant clusters.,ethnic,TRUE
+Italy,MILES,pre_hidden,7,english,English surname.,english,TRUE
+Greece,STYLIARAS,no_change,7,ethnic,Greek '-aras' ending is distinctly Greek.,ethnic,TRUE
+Germany,KIRCHGAESSNE,no_change,7,ethnic,German 'kirche' (church) element plus German ending.,ethnic,TRUE
+Hungary,LAUSCH,no_change,7,ethnic,German/Hungarian ending and structure.,ethnic,TRUE
+Iran,LIAGHAT,no_change,7,ethnic,Clearly Persian name.,ethnic,TRUE
+Italy,TODD,pre_hidden,7,english,English surname.,english,TRUE
+Austria,KLASEK,no_change,7,ethnic,German/Czech/Slovak ending marks Central European origin.,ethnic,TRUE
+Greece,SALPINGIDIS,no_change,7,ethnic,Greek '-idis' ending is distinctly Greek.,ethnic,TRUE
+Poland,SIDOREWICZ,no_change,7,ethnic,Polish '-ewicz' ending is distinctly Polish.,ethnic,TRUE
+China,LIGH,pre_hidden,8,ambiguous,"Very short, unclear if transliteration of Chinese name or changed to English",english,TRUE
+Austria,JOHNSON,pre_hidden,8,english,Classic English -son patronymic suffix indicates prior anglicization,english,TRUE
+Germany,SKARZYNSKI,no_change,8,ethnic,Polish -ski ending is unmistakably Slavic/foreign,ethnic,TRUE
+Austria,GRUEN,no_change,8,ethnic,German word for 'green'; clearly Germanic origin,ethnic,TRUE
+Austria,FRUHWIRTH,no_change,8,ethnic,German elements (früh + wirth) clearly mark Austrian/German origin,ethnic,TRUE
+Germany,EDGE,pre_hidden,8,english,Sounds like English word/surname; likely already anglicized,english,TRUE
+Netherlands,WEINER,pre_hidden,8,ambiguous,Could be German Wiener or English Weiner; unclear which for Dutch origin,english,TRUE
+China,TALBOT,pre_hidden,8,english,Norman English surname; unlikely unless this name was already adopted,english,TRUE
+Germany,HEMSING,no_change,8,ambiguous,Could be English variant (Hemming) or German form (Hemsing),ethnic,TRUE
+Germany,SCHUNTER,no_change,8,ethnic,German surname with Germanic consonant cluster; clearly foreign,ethnic,TRUE
+Russia,DONALDSON,pre_hidden,8,english,Classic English -son patronymic indicates anglicization,english,TRUE
+Hungary,SAMET,pre_hidden,8,ethnic,Hungarian/Jewish surname; clearly non-English origin,english,FALSE
+Italy,CHAPMAN,pre_hidden,8,english,English occupational surname (maker of maps); likely already changed,english,TRUE
+Iran,BANNY,no_change,8,ambiguous,Short form with unclear Persian or English origin,ethnic,TRUE
+Austria,TSCHIEDEL,no_change,8,ethnic,Austrian spelling and German-origin elements clearly mark foreign origin,ethnic,TRUE
+Greece,KROUSTOS,no_change,8,ethnic,Greek -os ending unmistakably marks Greek origin,ethnic,TRUE
+Italy,GALLEA,no_change,8,ethnic,Italian surname form clearly signals Italian origin,ethnic,TRUE
+Poland,MARCH,pre_hidden,8,ambiguous,Could be English word/surname or Polish name that happens to sound English,english,TRUE
+Austria,HAJEK,no_change,8,ethnic,Czech name (Hájek = grove); Slavic elements mark foreign origin,ethnic,TRUE
+Egypt,ELZARKA,no_change,8,ethnic,Arabic EL- prefix and suffix unmistakably mark Arabic origin,ethnic,TRUE
+Austria,DIXON,pre_hidden,8,english,English surname; indicates prior anglicization from Austrian origin,english,TRUE
+Egypt,GABALLAH,no_change,8,ethnic,Arabic suffix -ah unmistakably marks Egyptian/Arabic origin,ethnic,TRUE
+Iran,REYNOLDS,pre_hidden,8,english,Classic English patronymic surname; likely already anglicized,english,TRUE
+Greece,SARAFYAN,no_change,8,ethnic,Armenian -yan suffix unmistakably marks Armenian origin,ethnic,TRUE
+Germany,RICE,pre_hidden,8,english,Common English word; could plausibly be an anglicized name,english,TRUE
+Iran,SHAHBAZI,no_change,8,ethnic,Persian elements clearly mark Persian/Iranian origin,ethnic,TRUE
+China,OR,pre_hidden,8,ambiguous,Very short; could be Chinese transliteration or English word,english,TRUE
+Netherlands,TJALSMA,no_change,8,ethnic,Frisian TJ- prefix and -sma ending unmistakably mark Dutch/Frisian origin,ethnic,TRUE
+Italy,PARIS,pre_hidden,8,ambiguous,Could be English place name or already-changed Italian surname,english,TRUE
+Poland,MALIN,no_change,8,ambiguous,Could be English or Jewish/Polish origin; insufficient markers either way,ethnic,TRUE
+Poland,EIBLUM,no_change,8,ethnic,Yiddish -blum suffix unmistakably marks Jewish origin,ethnic,TRUE
+Austria,HAINES,pre_hidden,8,english,Sounds like English surname (variant of Haynes),english,TRUE
+Russia,DAVIDSON,pre_hidden,8,english,English -son patronymic indicates prior anglicization,english,TRUE
+Russia,MATWIJEJKO,no_change,8,ethnic,Russian/Slavic consonant patterns and -ejko suffix clearly mark origin,ethnic,TRUE
+Poland,REITER,no_change,8,ethnic,German/Yiddish surname (Reiter = rider); clearly foreign origin,ethnic,TRUE
+Russia,PILL,pre_hidden,8,ambiguous,Very short English word; could be Russian name changed or unchanged,english,TRUE
+Greece,CUMMINGS,pre_hidden,8,english,English surname; unlikely unless already adopted by Greek immigrant,english,TRUE
+Iran,NEHDAR,no_change,8,ethnic,Persian elements mark Iranian origin,ethnic,TRUE
+Italy,LAPERTOSA,no_change,8,ethnic,Italian surname form clearly signals Italian origin,ethnic,TRUE
+Germany,STIRLING,pre_hidden,8,english,English place name/surname; indicates prior anglicization,english,TRUE
+Poland,FISHENFELD,pre_hidden,8,ethnic,Yiddish -feld suffix unmistakably marks Jewish origin,english,FALSE
+Hungary,MARSHALL,pre_hidden,8,english,Classic English surname; indicates prior anglicization from Hungarian,english,TRUE
+Italy,MURPHY,pre_hidden,8,english,Irish/English surname; likely already adopted by Italian immigrant,english,TRUE
+Netherlands,SOTTHEWES,no_change,8,ethnic,Dutch form with non-English patterns; clearly marks foreign origin,ethnic,TRUE
+Germany,RUDLOFF,no_change,8,ethnic,German surname with Germanic elements clearly marks origin,ethnic,TRUE
+Greece,KLAPAKIS,no_change,8,ethnic,Greek -akis suffix unmistakably marks Greek origin,ethnic,TRUE
+Austria,BROOKS,pre_hidden,8,english,Common English word/surname; indicates prior anglicization,english,TRUE
+Greece,GAGAS,no_change,8,ambiguous,Short form without clear Greek markers; could be already changed,ethnic,TRUE
+Italy,FRANK,pre_hidden,8,english,Common English name; likely already adopted by Italian immigrant,english,TRUE
+Hungary,MARTIN,pre_hidden,8,english,Classic English name; indicates prior anglicization from Hungarian,english,TRUE
+Netherlands,ALLEN,pre_hidden,9,english,"Common English surname, could be anglicized from Van Allen.",english,TRUE
+Netherlands,VANDERPAS,no_change,9,ethnic,Dutch 'Van Der' prefix is unmistakably foreign.,ethnic,TRUE
+Poland,YELLEN,pre_hidden,9,ethnic,Yiddish/Polish -ellen ending signals Eastern European origin.,english,FALSE
+China,LONG,pre_hidden,9,english,"Simple English word, plausible as anglicized Chinese name.",english,TRUE
+Poland,AKERMAN,pre_hidden,9,ambiguous,Germanic -man suffix but could pass as English.,english,TRUE
+Hungary,ELDER,pre_hidden,9,english,Common English word used as surname.,english,TRUE
+Poland,GERWEL,no_change,9,ethnic,Consonant clustering and -el ending mark it as clearly foreign.,ethnic,TRUE
+Austria,SCHENKL,no_change,9,ethnic,Germanic SCH- prefix and -kl ending unmistakably Austrian.,ethnic,TRUE
+Greece,LIMPERIS,no_change,9,ethnic,Typical Greek -is ending is immediately recognizable.,ethnic,TRUE
+Netherlands,DEAN,pre_hidden,9,english,"Simple English name, commonly used in English.",english,TRUE
+Austria,BROWN,pre_hidden,9,english,Common English color word adapted as surname.,english,TRUE
+Russia,LESHNER,pre_hidden,9,ethnic,Yiddish/Germanic -ner suffix signals Eastern European Jewish origin.,english,FALSE
+Greece,BENRUBI,pre_hidden,9,ethnic,Greek/Mediterranean origin evident in structure and -i ending variant.,english,FALSE
+Hungary,KOROM,no_change,9,ethnic,No English equivalent; clearly Hungarian.,ethnic,TRUE
+Italy,MATASSA,no_change,9,ethnic,Italian -assa ending unmistakably marks it as Italian.,ethnic,TRUE
+Netherlands,DRUKKER,no_change,9,ethnic,Dutch DRUK- with -ker suffix is distinctly Dutch.,ethnic,TRUE
+Poland,WALLACE,pre_hidden,9,english,"Scottish/English surname, sounds fully English.",english,TRUE
+Russia,CASTLE,pre_hidden,9,english,"English word, plausible as anglicized Russian name.",english,TRUE
+Hungary,NASH,pre_hidden,9,english,Established English surname (short -ash ending).,english,TRUE
+Greece,BESSO,no_change,9,ambiguous,Could be Italian or Greek without typical ethnic ending patterns.,ethnic,TRUE
+Netherlands,POWELL,pre_hidden,9,english,"Welsh/English surname, sounds fully English.",english,TRUE
+Russia,GARSON,pre_hidden,9,ambiguous,Could be anglicized from Jewish Gerson or standalone English.,english,TRUE
+Austria,BELSER,no_change,9,ethnic,German -er suffix and bel- root mark it as Germanic.,ethnic,TRUE
+Italy,COUPER,pre_hidden,9,ambiguous,Could be English 'cooper' or Romance origin.,english,TRUE
+Hungary,FIELD,pre_hidden,9,english,Common English word used as surname.,english,TRUE
+Greece,TURKKAN,pre_hidden,9,ethnic,Turkish/Ottoman origin evident in -kkan ending and structure.,english,FALSE
+Russia,STARK,pre_hidden,9,english,"English word, sounds English as surname.",english,TRUE
+Germany,DAMM,pre_hidden,9,ambiguous,German Damm could be anglicized or retained.,english,TRUE
+Netherlands,LAMBERT,pre_hidden,9,english,Germanic root but sounds English; likely anglicized.,english,TRUE
+Austria,HOCHEDLINGER,no_change,9,ethnic,Long Germanic compound with -linger ending unmistakably Austrian.,ethnic,TRUE
+Germany,LESLIE,pre_hidden,9,english,"Scottish/English surname, sounds fully English.",english,TRUE
+Germany,BESOLD,no_change,9,ethnic,Germanic -old ending and besa- root signal German origin.,ethnic,TRUE
+Netherlands,MARTIN,pre_hidden,9,english,"Common English/Romance name, sounds English.",english,TRUE
+Greece,CAMPBELL,pre_hidden,9,english,"Scottish/English surname, sounds fully English.",english,TRUE
+Egypt,FAM,no_change,9,ambiguous,Could be Arabic shortened or very minimal English.,ethnic,TRUE
+Greece,THOMAS,pre_hidden,9,english,"Common English/Greek name, sounds fully English.",english,TRUE
+Poland,ROY,pre_hidden,9,english,Simple English word or very heavily anglicized.,english,TRUE
+Germany,STOEVER,pre_hidden,9,ethnic,German Stöver with Germanic structure unmistakably marks it as German.,english,FALSE
+Russia,GINSBURG,pre_hidden,9,ethnic,Yiddish -burg suffix signals Jewish Eastern European origin.,english,FALSE
+Russia,ROOT,pre_hidden,9,english,"English word, sounds English as surname.",english,TRUE
+Italy,LAW,pre_hidden,9,english,"English word, sounds English as surname.",english,TRUE
+Hungary,WINTER,pre_hidden,9,english,Common English word used as surname.,english,TRUE
+Hungary,KOOS,no_change,9,ethnic,No English equivalent; clearly Hungarian or Eastern European.,ethnic,TRUE
+Egypt,MANACHI,no_change,9,ethnic,Arabic -achi ending and structure signal Middle Eastern origin.,ethnic,TRUE
+Italy,DEMA,no_change,9,ambiguous,Could be Italian or other Mediterranean/Romance origin.,ethnic,TRUE
+Russia,AUGSTKALNS,no_change,9,ethnic,Long Latvian compound with -kalns ending unmistakably Baltic.,ethnic,TRUE
+Hungary,SUBOSITS,no_change,9,ethnic,Slavic/Hungarian -its ending marks it as Eastern European.,ethnic,TRUE
+Italy,GUGLIELMINOT,no_change,9,ethnic,Long Italian compound unmistakably marks it as Italian.,ethnic,TRUE
+China,AU,no_change,9,ambiguous,Very short; could be unchanged Chinese or minimal anglicization.,ethnic,TRUE
+Egypt,LEONELLI,no_change,9,ethnic,Italian -elli ending unmistakably marks it as Italian.,ethnic,TRUE
+Poland,EICHEN,pre_hidden,10,ethnic,German/Yiddish word for oak; clear Germanic origin.,english,FALSE
+Hungary,CHAPO,pre_hidden,10,ethnic,Not recognizable as English or obvious Hungarian word; unclear foreign origin.,english,FALSE
+Austria,ENGELMANN,no_change,10,ethnic,German -mann suffix with Germanic structure.,ethnic,TRUE
+Egypt,BAKER,pre_hidden,10,english,Common English occupational surname.,english,TRUE
+Netherlands,DANIELS,pre_hidden,10,english,Biblical name (Daniel) in standard English patronymic form.,english,TRUE
+Greece,BURAK,no_change,10,ethnic,Turkish origin (burak); clearly non-English.,ethnic,TRUE
+Hungary,TABAK,no_change,10,ethnic,German/Yiddish/Hungarian word for tobacco; clear ethnic marker.,ethnic,TRUE
+Germany,GREEN,pre_hidden,10,english,English color word; common English surname.,english,TRUE
+China,FOX,pre_hidden,10,english,English animal word; common English surname.,english,TRUE
+Greece,BATSILAS,no_change,10,ethnic,Greek -las diminutive suffix; clear Greek origin marker.,ethnic,TRUE
+Germany,SCHMOLL,no_change,10,ethnic,German-sounding name without clear English analogue.,ethnic,TRUE
+Russia,MYERS,pre_hidden,10,english,Established English surname; works naturally in English.,english,TRUE
+China,MOW,no_change,10,ambiguous,Could be Chinese surname romanization or English word (mow).,ethnic,TRUE
+Austria,GRILL,pre_hidden,10,ethnic,German word (grill) with clear Germanic origin.,english,FALSE
+Austria,SEIDNER,no_change,10,ethnic,German -er occupational suffix with Germanic root (Seid-).,ethnic,TRUE
+Italy,CASTROGIOVAN,no_change,10,ethnic,Clearly Italian compound surname; unmistakably foreign.,ethnic,TRUE
+Germany,HERZBERG,no_change,10,ethnic,German -berg suffix with ethnic structural markers.,ethnic,TRUE
+Poland,GILBERT,pre_hidden,10,english,English given name (Gilbert) in surname form.,english,TRUE
+Germany,RAWLE,pre_hidden,10,english,Established English surname found in English records.,english,TRUE
+Greece,JAMESON,pre_hidden,10,english,English place name form (Hudson's Bay) in standard English patronymic.,english,TRUE
+Egypt,HUDSON,pre_hidden,10,english,"Clearly English surname (Hudson, common place-name origin).",english,TRUE
+China,QUINTO,no_change,10,ambiguous,Could be Spanish/Italian (quinto=fifth) or already-changed name.,ethnic,TRUE
+Greece,MATHEWS,pre_hidden,10,english,Biblical name (Matthew) in standard English plural form.,english,TRUE
+Netherlands,JOUVENAAR,no_change,10,ethnic,Dutch 'Van' prefix structure; clearly Germanic/Dutch origin.,ethnic,TRUE
+Netherlands,SCHOOS,no_change,10,ethnic,Dutch/Germanic structure; clearly non-English origin.,ethnic,TRUE
+Poland,BRAUNER,pre_hidden,10,ethnic,German -er suffix with 'braun' (brown) root; clear Germanic marker.,english,FALSE
+Russia,LISTEN,no_change,10,ambiguous,English word (listen) but unusual as surname; could be Russian transliteration.,ethnic,TRUE
+Germany,EATON,pre_hidden,10,english,English place name (Eaton); standard English surname.,english,TRUE
+Greece,TZILINIS,no_change,10,ethnic,Greek tz- initial and -inis suffix; unmistakably Greek.,ethnic,TRUE
+Germany,BLACKMAN,pre_hidden,10,english,English color + man structure; standard English compound surname.,english,TRUE
+Poland,RENN,no_change,10,ambiguous,Very short; could be German (Renne) or English variant.,ethnic,TRUE
+Poland,ABBOTT,pre_hidden,10,english,English given name (Abbott); standard English surname form.,english,TRUE
+Russia,GREEN,pre_hidden,10,english,English color word; common English surname.,english,TRUE
+Italy,CHERRY,pre_hidden,10,english,English fruit word; standard English surname.,english,TRUE
+Germany,HOGG,pre_hidden,10,english,Established English surname; common in English records.,english,TRUE
+Poland,TOCHTERMANN,no_change,10,ethnic,German 'Tochter' (daughter) + mann; clear German structure.,ethnic,TRUE
+Japan,MILLER,pre_hidden,10,english,English occupational surname (miller); very common in English.,english,TRUE
+Egypt,OWEN,pre_hidden,10,english,English/Welsh given name form; standard English surname.,english,TRUE
+Japan,ESAKI,no_change,10,ethnic,Japanese -aki suffix; clear Japanese origin marker.,ethnic,TRUE
+Hungary,KAIN,no_change,10,ambiguous,Could be Cain (biblical/English) or Khan-variant; unclear.,ethnic,TRUE
+Germany,FORSTER,pre_hidden,10,ethnic,German Förster (forester); clear Germanic occupational term.,english,FALSE
+Japan,MORGAN,pre_hidden,10,english,English/Welsh given name form; standard English surname.,english,TRUE
+Poland,MARCINEK,no_change,10,ethnic,Polish -ek diminutive suffix; unmistakably Polish.,ethnic,TRUE
+Russia,LINK,no_change,10,english,English word (link) and established English surname.,ethnic,FALSE
+Netherlands,ARNOLD,pre_hidden,10,english,English given name (Arnold); standard English surname form.,english,TRUE
+Italy,PHILLIPS,pre_hidden,10,english,English given name (Philip) in standard plural form.,english,TRUE
+Poland,SIERADZKI,no_change,10,ethnic,Polish -ski adjective suffix; unmistakably Polish.,ethnic,TRUE
+Russia,DUNKEL,no_change,10,ethnic,German 'dunkel' (dark); clear Germanic origin.,ethnic,TRUE
+Netherlands,VANWINGERDEN,no_change,10,ethnic,Dutch 'Van' prefix with clear Dutch place name structure.,ethnic,TRUE
+Austria,DISTELHEIM,no_change,10,ethnic,German 'Distel' (thistle) + 'heim' (home); clear Germanic markers.,ethnic,TRUE
+Iran,MORRIS,pre_hidden,11,english,Morris is a standard English surname.,english,TRUE
+Netherlands,KORTE,no_change,11,ethnic,"Korte is Dutch, meaning 'short.'",ethnic,TRUE
+Italy,BAFFO,no_change,11,ethnic,Baffo is clearly Italian.,ethnic,TRUE
+Poland,RAWLUK,no_change,11,ethnic,Rawluk has the characteristic Polish -uk ending.,ethnic,TRUE
+Greece,MARSIS,no_change,11,ethnic,Marsis has the characteristic Greek -is ending.,ethnic,TRUE
+Iran,YOUNAN,no_change,11,ethnic,Younan is an Arabic/Persian-origin name.,ethnic,TRUE
+Poland,JENKINS,pre_hidden,11,english,Jenkins is a standard English surname.,english,TRUE
+Austria,SAFFIR,no_change,11,ambiguous,Saffir could be from multiple origins or Anglicized.,ethnic,TRUE
+Italy,CHRISTOPHER,no_change,11,english,Christopher is an English personal name used as surname.,ethnic,FALSE
+Italy,STANLEY,pre_hidden,11,english,Stanley is a standard English surname.,english,TRUE
+Austria,SGAGLIARDICH,no_change,11,ethnic,Sgagliardich is clearly Italian.,ethnic,TRUE
+Netherlands,STOFFERS,no_change,11,ethnic,Stoffers has the Dutch -ers ending.,ethnic,TRUE
+Greece,COUTSIS,no_change,11,ethnic,Coutsis has the characteristic Greek -is ending.,ethnic,TRUE
+Germany,MIROWITZ,no_change,11,ethnic,Mirowitz has the Yiddish -owitz ending.,ethnic,TRUE
+Austria,GANSFUSS,no_change,11,ethnic,Gansfuss is a German compound word (goose-foot).,ethnic,TRUE
+Greece,REVETHIS,pre_hidden,11,ethnic,Revethis has the characteristic Greek -is ending.,english,FALSE
+Austria,ARNOLD,pre_hidden,11,english,Arnold is a standard English surname.,english,TRUE
+Italy,FABRIZI,no_change,11,ethnic,Fabrizi is clearly Italian with -i ending.,ethnic,TRUE
+Russia,RICHARDS,pre_hidden,11,english,Richards is a standard English surname.,english,TRUE
+Russia,LEEPING,no_change,11,ambiguous,Leeping has unclear origin; could be multiple languages.,ethnic,TRUE
+China,DARE,pre_hidden,11,english,Dare is clearly English.,english,TRUE
+Japan,OSHITA,no_change,11,ethnic,Oshita has the characteristic Japanese -ita ending.,ethnic,TRUE
+Netherlands,EICHHOLTZ,no_change,11,ethnic,Eichholtz appears to be German.,ethnic,TRUE
+Greece,VERRAROS,no_change,11,ethnic,Verraros has the characteristic Greek -ros ending.,ethnic,TRUE
+Japan,KIM,pre_hidden,11,ethnic,Kim is a Korean/East Asian surname.,english,FALSE
+Greece,SIMSON,pre_hidden,11,ambiguous,Simson could be Scottish/English or from Greek origins; unclear.,english,TRUE
+Germany,WOERNER,no_change,11,ethnic,Woerner has the German -er ending.,ethnic,TRUE
+Netherlands,ROBERT,pre_hidden,11,english,Robert is an English personal name.,english,TRUE
+Hungary,RITTER,no_change,11,ambiguous,Ritter is German but could also sound English.,ethnic,TRUE
+Japan,MARTIN,pre_hidden,11,english,Martin is a standard English surname.,english,TRUE
+Austria,HUDSON,pre_hidden,11,english,Hudson is a standard English surname.,english,TRUE
+Poland,BUCKLER,no_change,11,english,Buckler is an English word/surname.,ethnic,FALSE
+Iran,MARTIN,pre_hidden,11,english,Martin is a standard English surname.,english,TRUE
+Iran,PEARSON,pre_hidden,11,english,Pearson is a standard English surname.,english,TRUE
+Greece,APOSTOLAROS,no_change,11,ethnic,Apostolaros has the characteristic Greek -ros ending.,ethnic,TRUE
+Austria,RUECKL,no_change,11,ethnic,Rueckl has German features and umlaut.,ethnic,TRUE
+Germany,MICHAEL,pre_hidden,11,ambiguous,Michael could be from German or English sources; unclear.,english,TRUE
+Hungary,FERGUSON,pre_hidden,11,english,Ferguson is a Scottish/English surname.,english,TRUE
+Hungary,BARTH,no_change,11,ambiguous,Barth is German but context-dependent in classification.,ethnic,TRUE
+Austria,COULSON,pre_hidden,11,english,Coulson is a standard English surname.,english,TRUE
+China,HSU,no_change,11,ethnic,Hsu is a Chinese surname.,ethnic,TRUE
+Netherlands,SANDERS,pre_hidden,11,ambiguous,Sanders could be Dutch or English; ambiguous.,english,TRUE
+Netherlands,MASTERS,pre_hidden,11,english,Masters is an English word/surname.,english,TRUE
+Poland,WISHNER,pre_hidden,11,ambiguous,Wishner has Yiddish/Eastern European feel but ambiguous.,english,TRUE
+Austria,JONES,pre_hidden,11,english,Jones is a Welsh/English surname.,english,TRUE
+Greece,BOORAS,no_change,11,ethnic,Booras has the characteristic Greek -as ending.,ethnic,TRUE
+Poland,LUKASZYK,no_change,11,ethnic,Lukaszyk has the characteristic Polish -czyk ending.,ethnic,TRUE
+Russia,BUDRY,no_change,11,ambiguous,Budry has unclear origin.,ethnic,TRUE
+Poland,ANTHONY,pre_hidden,11,english,Anthony is an English personal name used as surname.,english,TRUE
+Greece,ARGIROPOULOS,no_change,11,ethnic,Argiropoulos has the characteristic Greek -poulos ending.,ethnic,TRUE
+Poland,TANNER,pre_hidden,12,english,Classic English occupational surname,english,TRUE
+Italy,CURTIS,pre_hidden,12,english,English/French-sounding name,english,TRUE
+Netherlands,COOK,pre_hidden,12,english,Typical English occupational surname,english,TRUE
+Austria,WEITZMANN,no_change,12,ethnic,German '-mann' suffix clearly indicates Germanic origin,ethnic,TRUE
+Netherlands,DAVIDSON,pre_hidden,12,english,Scottish patronymic pattern signals Anglicization,english,TRUE
+China,WADE,pre_hidden,12,english,Completely English surname,english,TRUE
+Hungary,ECKERT,no_change,12,ethnic,Germanic elements indicate German/Hungarian origin,ethnic,TRUE
+Poland,BOWER,pre_hidden,12,english,English occupational name (bow-maker),english,TRUE
+Greece,ADAMS,pre_hidden,12,english,Clear English patronymic format,english,TRUE
+Russia,JACENKO,no_change,12,ethnic,Russian '-enko' suffix is distinctly Slavic,ethnic,TRUE
+Egypt,THOMPSON,pre_hidden,12,english,Typical English patronymic,english,TRUE
+Egypt,NEWMAN,pre_hidden,12,english,Pure English surname,english,TRUE
+Germany,GUTHRIE,pre_hidden,12,ambiguous,Scottish-sounding but could derive from Germanic root,english,TRUE
+Germany,INGLE,pre_hidden,12,english,English surname meaning fire or angle,english,TRUE
+Germany,REIMANN,no_change,12,ethnic,Clear German '-mann' suffix,ethnic,TRUE
+Hungary,HORN,pre_hidden,12,english,Sounds like common English surname,english,TRUE
+Netherlands,WALTERS,pre_hidden,12,english,English patronymic (son of Walter),english,TRUE
+Poland,SANDERS,pre_hidden,12,english,English patronymic (son of Alexander),english,TRUE
+China,LEW,no_change,12,ambiguous,Could be Wade-Giles romanization or English surname,ethnic,TRUE
+Poland,RUDNICKI,no_change,12,ethnic,Polish '-icki' suffix is distinctly Polish,ethnic,TRUE
+Russia,KRIPAVICIUS,no_change,12,ethnic,Clear Slavic/Lithuanian '-icius' ending,ethnic,TRUE
+Poland,PIERSON,pre_hidden,12,english,English patronymic despite Polish origin,english,TRUE
+Hungary,COOPER,pre_hidden,12,english,English occupational surname (barrel-maker),english,TRUE
+Poland,EDBERG,no_change,12,ambiguous,"Scandinavian-sounding, unclear if Anglicized",ethnic,TRUE
+Netherlands,COBELENS,no_change,12,ethnic,Dutch-sounding structure and elements,ethnic,TRUE
+Poland,FLATOW,no_change,12,ethnic,Clearly Yiddish/German-Polish structure,ethnic,TRUE
+Hungary,MUSCHITZ,no_change,12,ethnic,Slavic/Germanic '-itz' ending,ethnic,TRUE
+Netherlands,MIDDE,no_change,12,ethnic,Dutch-sounding name,ethnic,TRUE
+Poland,KIND,pre_hidden,12,english,Sounds like English word; plausibly Anglicized,english,TRUE
+Netherlands,BAAY,no_change,12,ethnic,Dutch-sounding name,ethnic,TRUE
+Austria,TUSHAK,pre_hidden,12,ethnic,Slavic '-ak' ending indicates Eastern European origin,english,FALSE
+China,CHAW,no_change,12,ambiguous,Could be Chinese romanization or English-influenced,ethnic,TRUE
+Italy,DETHOMASIS,pre_hidden,12,ethnic,Greek or uncommon Italian pattern,english,FALSE
+Austria,BROT,no_change,12,ethnic,German word (bread) signals German origin,ethnic,TRUE
+Germany,PELZEL,no_change,12,ethnic,German surname structure,ethnic,TRUE
+Poland,GRUNFELD,pre_hidden,12,ethnic,Yiddish place-name (Grunfeld = green field),english,FALSE
+Austria,WALKER,pre_hidden,12,english,English occupational surname,english,TRUE
+Poland,ZYGIEL,no_change,12,ethnic,Clearly Polish surname structure,ethnic,TRUE
+China,JAW,no_change,12,ambiguous,Could be Chinese romanization (Zhao/Zhu) or English,ethnic,TRUE
+Netherlands,PENNY,pre_hidden,12,english,English word and surname,english,TRUE
+Italy,VISO,no_change,12,ethnic,Italian word meaning face,ethnic,TRUE
+Japan,TAKAOKA,no_change,12,ethnic,Clearly Japanese surname,ethnic,TRUE
+Greece,SUNGU,no_change,12,ambiguous,Unclear origin and unfamiliar structure,ethnic,TRUE
+Greece,ONAT,pre_hidden,12,ambiguous,Could be Turkish or Greek variant,english,TRUE
+Germany,SAUNDERS,pre_hidden,12,english,English patronymic (son of Alexander),english,TRUE
+Germany,BOOTH,pre_hidden,12,english,English occupational surname,english,TRUE
+Greece,GIANNIOTIS,no_change,12,ethnic,Clear Greek '-iotis' patronymic suffix,ethnic,TRUE
+Russia,NAPA,no_change,12,ambiguous,"Short surname, could be Russian or English-influenced",ethnic,TRUE
+Netherlands,HAMMER,no_change,12,ambiguous,Could be occupational (German/Dutch) or English,ethnic,TRUE
+Japan,MOORE,pre_hidden,12,english,Completely English surname,english,TRUE
+Hungary,VERES,no_change,13,ethnic,"VERES is a Hungarian word (meaning 'red'), clear ethnic marker.",ethnic,TRUE
+Netherlands,HORN,pre_hidden,13,ambiguous,HORN could be Dutch (van Horn shortened) or English surname.,english,TRUE
+Italy,NICOLICH,no_change,13,ethnic,"NICOLICH has Italian '-ich' suffix, uncommon in English.",ethnic,TRUE
+Greece,ROSETOS,no_change,13,ethnic,ROSETOS has typical Greek '-etos' ending.,ethnic,TRUE
+Greece,PARR,pre_hidden,13,english,PARR is a recognized English surname.,english,TRUE
+Greece,MAYO,pre_hidden,13,english,"MAYO sounds like English county/word, could be changed.",english,TRUE
+Italy,CIANFRANI,no_change,13,ethnic,CIANFRANI is clearly Italian in morphology.,ethnic,TRUE
+Egypt,MILLER,pre_hidden,13,english,MILLER is ubiquitous English occupational.,english,TRUE
+Netherlands,TAYLOR,pre_hidden,13,english,TAYLOR is classic English occupational.,english,TRUE
+Netherlands,BRYANT,pre_hidden,13,english,BRYANT is established English surname.,english,TRUE
+Germany,MARSHALL,pre_hidden,13,english,MARSHALL is English occupational.,english,TRUE
+Italy,VALENTINE,pre_hidden,13,ambiguous,VALENTINE could be English (saint) or Italian.,english,TRUE
+Poland,FOIK,no_change,13,ethnic,"FOIK does not sound English, appears Yiddish/Polish.",ethnic,TRUE
+Italy,NICOLA,no_change,13,ethnic,NICOLA is clearly Italian.,ethnic,TRUE
+Hungary,PRAG,no_change,13,ambiguous,PRAG unclear whether shortened or already changed.,ethnic,TRUE
+Italy,MAIATICO,no_change,13,ethnic,MAIATICO is clearly Italian.,ethnic,TRUE
+Netherlands,RICE,pre_hidden,13,english,RICE is English word-surname.,english,TRUE
+Germany,BARTLETT,pre_hidden,13,english,BARTLETT is English surname.,english,TRUE
+Russia,BROOK,pre_hidden,13,english,BROOK is English word/surname.,english,TRUE
+Italy,CAMALI,no_change,13,ethnic,CAMALI is clearly Italian.,ethnic,TRUE
+Austria,DAWSON,pre_hidden,13,english,DAWSON is English patronymic.,english,TRUE
+Russia,SCHAMES,no_change,13,ethnic,SCHAMES has Yiddish/Russian 'sch' pattern.,ethnic,TRUE
+Hungary,HIDEG,pre_hidden,13,ethnic,HIDEG is Hungarian word (meaning 'cold').,english,FALSE
+Austria,BONDY,pre_hidden,13,ambiguous,"BONDY could be Austrian or English, unclear.",english,TRUE
+Italy,HARRISON,pre_hidden,13,english,HARRISON is English patronymic.,english,TRUE
+Netherlands,BUTLER,pre_hidden,13,english,BUTLER is English occupational.,english,TRUE
+Netherlands,VANLEEMPUT,no_change,13,ethnic,"VANLEEMPUT has Dutch 'van' prefix, clearly ethnic.",ethnic,TRUE
+Russia,WAYNE,pre_hidden,13,english,WAYNE is English word/name.,english,TRUE
+Netherlands,JOHNSON,pre_hidden,13,english,JOHNSON is English patronymic.,english,TRUE
+Poland,MONK,pre_hidden,13,english,MONK is English occupational term.,english,TRUE
+Russia,SZYLUK,no_change,13,ethnic,"SZYLUK has Slavic pattern, not English.",ethnic,TRUE
+Hungary,MANN,pre_hidden,13,ambiguous,MANN could be English or German/Yiddish.,english,TRUE
+Austria,BOND,pre_hidden,13,english,BOND is English surname/word.,english,TRUE
+Netherlands,VANHOFF,no_change,13,ethnic,"VANHOFF has Dutch 'van' prefix, clearly ethnic.",ethnic,TRUE
+China,KUNG,no_change,13,ethnic,"KUNG is Chinese Romanization, clearly ethnic.",ethnic,TRUE
+Russia,SURDOKAS,no_change,13,ethnic,"SURDOKAS has Slavic pattern, not English.",ethnic,TRUE
+Poland,KOPELMAN,no_change,13,ethnic,KOPELMAN has Yiddish '-man' suffix.,ethnic,TRUE
+Italy,POPE,pre_hidden,13,english,POPE is English occupational name.,english,TRUE
+Germany,SCHAJER,no_change,13,ethnic,"SCHAJER has German 'sch' pattern, ethnic.",ethnic,TRUE
+Italy,JACKMAN,pre_hidden,13,english,JACKMAN is English occupational.,english,TRUE
+Japan,HILL,pre_hidden,13,english,HILL is English landform surname.,english,TRUE
+China,BUCK,pre_hidden,13,english,"BUCK is English word/slang, clearly English.",english,TRUE
+Netherlands,SWART,pre_hidden,13,ethnic,SWART is Dutch word (meaning 'black').,english,FALSE
+Russia,JACKSON,pre_hidden,13,english,JACKSON is English patronymic.,english,TRUE
+Italy,SESTO,no_change,13,ethnic,SESTO is Italian (meaning 'sixth').,ethnic,TRUE
+Russia,MULLENS,pre_hidden,13,english,MULLENS is variant of English Mullins.,english,TRUE
+Hungary,FISCHHOF,no_change,13,ethnic,FISCHHOF has German/Yiddish 'hof' element.,ethnic,TRUE
+Russia,THOMAS,pre_hidden,13,english,"THOMAS is English first name, recognizably English.",english,TRUE
+Poland,KNAPP,pre_hidden,13,ambiguous,"KNAPP could be English or German, unclear.",english,TRUE
+Poland,WALLEN,pre_hidden,13,ambiguous,"WALLEN could be English or Scandinavian, unclear.",english,TRUE
+Austria,RING,no_change,14,english,Simple English word/surname.,ethnic,FALSE
+Germany,GIJSBERS,no_change,14,ethnic,-ers suffix clearly marks Dutch/Germanic origin.,ethnic,TRUE
+Italy,JULIAN,pre_hidden,14,ambiguous,Could be Italianized or already Anglicized Julian.,english,TRUE
+Germany,PATRIOK,no_change,14,ethnic,-ok ending is distinctly Germanic/Eastern European.,ethnic,TRUE
+Netherlands,WALLER,pre_hidden,14,english,Classic English occupational surname.,english,TRUE
+Netherlands,PIEROT,no_change,14,ethnic,French diminutive -ot suffix marks foreign origin.,ethnic,TRUE
+Netherlands,MEEUWISSE,no_change,14,ethnic,Clearly Dutch with -isse suffix and meeuw (seagull) root.,ethnic,TRUE
+Austria,BAILEY,pre_hidden,14,english,Classic English surname.,english,TRUE
+Hungary,WILLIGER,pre_hidden,14,ethnic,German comparative -iger suffix marks Germanic origin.,english,FALSE
+Austria,STARK,no_change,14,ambiguous,German word but also appears in English surnames.,ethnic,TRUE
+Italy,BROWN,pre_hidden,14,english,Common English color surname.,english,TRUE
+Iran,WALLACE,pre_hidden,14,english,Scottish/English despite Iranian origin.,english,TRUE
+Hungary,LOW,pre_hidden,14,ambiguous,Very short; could be English or a changed name.,english,TRUE
+Hungary,STANLEY,pre_hidden,14,english,English place name and common surname.,english,TRUE
+Russia,ROWE,pre_hidden,14,english,English surname.,english,TRUE
+Russia,NORMAN,pre_hidden,14,english,English/Norman descent name.,english,TRUE
+Poland,HOCH,pre_hidden,14,ethnic,"German word for 'high', clearly Germanic not English.",english,FALSE
+Poland,BERMANSKI,no_change,14,ethnic,Polish -ski ending unmistakably marks Slavic origin.,ethnic,TRUE
+Hungary,INDIG,no_change,14,ethnic,Hungarian -ig suffix marks ethnic origin.,ethnic,TRUE
+Italy,LIGATO,no_change,14,ethnic,Italian -ato ending clearly marks Italian origin.,ethnic,TRUE
+Russia,HEWITT,pre_hidden,14,english,English surname.,english,TRUE
+Poland,KELLER,pre_hidden,14,ethnic,"German word (cellar) with -er suffix, not English.",english,FALSE
+Poland,GRZEDA,no_change,14,ethnic,"Polish word (ridge), clearly Slavic.",ethnic,TRUE
+Germany,STONE,pre_hidden,14,english,English word/surname.,english,TRUE
+Germany,SQUIRE,pre_hidden,14,english,English word/title.,english,TRUE
+Netherlands,VANDERSTAPPE,no_change,14,ethnic,Dutch 'van der' prefix unmistakably marks origin.,ethnic,TRUE
+Poland,WIECKI,no_change,14,ethnic,Polish -ecki ending marks Slavic origin.,ethnic,TRUE
+Hungary,MESTYAN,no_change,14,ethnic,Hungarian -yan suffix marks ethnic origin.,ethnic,TRUE
+Russia,BERNOTAS,no_change,14,ethnic,Russian/Lithuanian phonetic pattern marks Eastern European.,ethnic,TRUE
+Netherlands,HENNEKES,no_change,14,ethnic,Dutch -es/-kes suffix marks Dutch origin.,ethnic,TRUE
+Italy,VITARO,no_change,14,ethnic,Italian -aro suffix clearly marks Italian origin.,ethnic,TRUE
+Greece,GAVRIEL,no_change,14,ethnic,Hebrew/Greek variant clearly marks ethnic origin.,ethnic,TRUE
+Hungary,GOODMAN,pre_hidden,14,english,English occupational compound surname.,english,TRUE
+Russia,KURITZKY,no_change,14,ethnic,Russian -sky ending unmistakably marks Slavic origin.,ethnic,TRUE
+Hungary,YOUNG,pre_hidden,14,english,English word/surname.,english,TRUE
+Germany,GUGLER,no_change,14,ethnic,German -er suffix with Germanic root marks ethnic.,ethnic,TRUE
+Germany,STEWART,pre_hidden,14,english,Scottish/English surname.,english,TRUE
+Iran,KERBASSI,no_change,14,ethnic,Persian -i suffix marks Iranian origin.,ethnic,TRUE
+Greece,KAZAZIAN,no_change,14,ethnic,Armenian -ian suffix clearly marks ethnic origin.,ethnic,TRUE
+Hungary,DEBRE,no_change,14,ambiguous,Short; potentially Hungarian place-based or other.,ethnic,TRUE
+Greece,DAVIS,pre_hidden,14,english,English surname despite Greek origin.,english,TRUE
+Russia,BLYNAS,no_change,14,ethnic,Lithuanian/Russian -nas ending marks Eastern European.,ethnic,TRUE
+Germany,ULRICH,no_change,14,ethnic,"Germanic personal name Ulrich, not English.",ethnic,TRUE
+Poland,LINN,pre_hidden,14,ambiguous,Could be English (Scottish) or Slavic.,english,TRUE
+Austria,GRATZL,no_change,14,ethnic,Austrian diminutive -zl suffix marks ethnic origin.,ethnic,TRUE
+Italy,GIAMPAOLO,no_change,14,ethnic,Italian compound clearly marks Italian origin.,ethnic,TRUE
+China,DER,no_change,14,ambiguous,Too minimal to reliably classify.,ethnic,TRUE
+Italy,GRAY,pre_hidden,14,english,English color word/surname.,english,TRUE
+Austria,LAMB,pre_hidden,14,english,English word/surname.,english,TRUE
+Netherlands,SYSTERMANS,no_change,14,ethnic,Dutch -mans suffix marks Dutch origin.,ethnic,TRUE
+Hungary,ROSS,pre_hidden,15,english,Ross is a common Scottish/English surname.,english,TRUE
+Austria,HILL,pre_hidden,15,english,Hill is a standard English place-derived surname.,english,TRUE
+Iran,WILSON,pre_hidden,15,english,Wilson is a classic English surname.,english,TRUE
+Japan,CHIZUKA,no_change,15,ethnic,Chizuka is clearly recognizable as Japanese.,ethnic,TRUE
+Russia,FIELD,pre_hidden,15,english,Field is an English occupation/place-derived name.,english,TRUE
+Germany,SUSCHKE,no_change,15,ethnic,Suschke has the characteristic German diminutive ending -schke.,ethnic,TRUE
+Netherlands,BUURMAN,no_change,15,ethnic,Buurman contains Dutch 'buur' (neighbor) with -man suffix.,ethnic,TRUE
+Poland,GROMADZIN,no_change,15,ethnic,Gromadzin has the characteristic Polish -dzin ending.,ethnic,TRUE
+Poland,GOODMAN,pre_hidden,15,english,Goodman sounds English despite possible origins in Gutman.,english,TRUE
+Greece,BRASS,pre_hidden,15,english,Brass is an English word that could serve as an anglicized surname.,english,TRUE
+Netherlands,PAYNE,pre_hidden,15,english,Payne is an English-sounding name.,english,TRUE
+Hungary,GEORGE,pre_hidden,15,english,George is an English first name commonly used as a surname.,english,TRUE
+Hungary,GUBI,no_change,15,ambiguous,Gubi is too short and unclear in origin.,ethnic,TRUE
+Italy,EHMER,no_change,15,ambiguous,"Ehmer could be German or other origin, not clearly marked.",ethnic,TRUE
+Germany,GOTZMANN,no_change,15,ethnic,Gotzmann has the characteristic German -mann suffix.,ethnic,TRUE
+Italy,BOTTILLO,no_change,15,ethnic,Bottillo has the characteristic Italian -illo suffix.,ethnic,TRUE
+Austria,ALTER,pre_hidden,15,ambiguous,"Alter could be English (verb) or German origin, unclear.",english,TRUE
+Egypt,COLEMAN,pre_hidden,15,english,Coleman is English-sounding with -man suffix typical in anglicized names.,english,TRUE
+Hungary,MONOSTORY,pre_hidden,15,ethnic,Monostory clearly signals Hungarian origin with -story suffix.,english,FALSE
+Greece,YUP,no_change,15,ambiguous,Yup is too short and obscure to classify definitively.,ethnic,TRUE
+Greece,TSAMIS,no_change,15,ethnic,Tsamis has the characteristic Greek -is ending.,ethnic,TRUE
+Hungary,STONE,pre_hidden,15,english,Stone is a common English surname.,english,TRUE
+Poland,LANDOWSKI,no_change,15,ethnic,Landowski has the characteristic Polish -ski ending.,ethnic,TRUE
+Poland,GRZYMSKI,no_change,15,ethnic,Grzymski has the characteristic Polish -ski ending.,ethnic,TRUE
+Italy,WHEELER,pre_hidden,15,english,Wheeler is an English occupation-derived surname.,english,TRUE
+Germany,DEJUNCKER,no_change,15,ethnic,Dejuncker has German/Dutch phonetic markers.,ethnic,TRUE
+Russia,BICHNEVICIUS,no_change,15,ethnic,Bichnevicius has the characteristic Slavic -cius ending.,ethnic,TRUE
+Russia,WAGMAN,no_change,15,ethnic,Wagman retains German/Yiddish ethnic markers despite -man suffix.,ethnic,TRUE
+Italy,SMITH,pre_hidden,15,english,Smith is the most common and recognizable English surname.,english,TRUE
+Japan,REED,pre_hidden,15,english,Reed is an English-sounding surname.,english,TRUE
+Germany,QUINN,pre_hidden,15,ethnic,Quinn is clearly recognizable as an Irish surname.,english,FALSE
+Austria,TURKISH,pre_hidden,15,ambiguous,Turkish as a surname is unusual; unclear if anglicized or actually Turkish origin.,english,TRUE
+Hungary,BROWN,pre_hidden,15,english,Brown is a common English surname.,english,TRUE
+Germany,ZAISER,no_change,15,ethnic,Zaiser appears to be German origin with possible Kaiser connection.,ethnic,TRUE
+Netherlands,WHITE,pre_hidden,15,english,White is an English color word used as surname.,english,TRUE
+Hungary,KRAJCZAR,no_change,15,ethnic,Krajczar has characteristic Hungarian markers including -czar.,ethnic,TRUE
+China,DUNN,pre_hidden,15,english,Dunn is an English-sounding surname.,english,TRUE
+Russia,CHODAK,no_change,15,ethnic,Chodak has Slavic/Russian phonetic characteristics.,ethnic,TRUE
+Hungary,CSOMBOK,no_change,15,ethnic,Csombok has the characteristic Hungarian cs cluster.,ethnic,TRUE
+Germany,GUTZEIT,no_change,15,ethnic,Gutzeit is clearly German with zeit (time) component.,ethnic,TRUE
+Austria,HOLT,pre_hidden,15,english,Holt is an English word (small wood) used as surname.,english,TRUE
+Austria,BERLINER,no_change,15,ethnic,"Berliner directly references Berlin with -er suffix, clearly German origin.",ethnic,TRUE
+Russia,FRANCIS,pre_hidden,15,english,Francis is an English name commonly used as surname.,english,TRUE
+Egypt,MORGAN,pre_hidden,15,english,Morgan is a Welsh/English surname.,english,TRUE
+China,BACON,pre_hidden,15,english,Bacon is a common English surname.,english,TRUE
+Hungary,ERDEY,pre_hidden,15,ethnic,Erdey has characteristic Hungarian markers.,english,FALSE
+Italy,GRAMAGLIA,no_change,15,ethnic,Gramaglia is clearly recognizable as Italian.,ethnic,TRUE
+Russia,LAKE,pre_hidden,15,english,Lake is an English word used as surname.,english,TRUE
+Italy,ABRAM,pre_hidden,15,ethnic,Abram signals Hebrew/biblical origin despite potential anglicization from Abraham.,english,FALSE
+Hungary,WEISZ,no_change,15,ethnic,"Weisz is Yiddish/German for white, clearly ethnic origin.",ethnic,TRUE
+Egypt,MARTIN,pre_hidden,16,english,MARTIN is a common English surname; could plausibly be pre-changed.,english,TRUE
+Egypt,POLIAKINE,no_change,16,ethnic,"POLIAKINE has Greek/Eastern European -ine suffix, clearly foreign.",ethnic,TRUE
+Greece,LOULOU,no_change,16,ethnic,LOULOU sounds distinctly Greek or Mediterranean.,ethnic,TRUE
+Hungary,BOLLA,no_change,16,ethnic,"BOLLA has Hungarian -a ending, characteristic of Hungarian surnames.",ethnic,TRUE
+Netherlands,BROKLING,pre_hidden,16,ethnic,BROKLING has Germanic -ling suffix typical of Dutch/German names.,english,FALSE
+Poland,WITAN,pre_hidden,16,ethnic,WITAN does not resemble English surnames and sounds Eastern European.,english,FALSE
+Hungary,WALLER,pre_hidden,16,english,WALLER is an English occupational name (wall-maker); sounds authentically English.,english,TRUE
+Austria,MAY,pre_hidden,16,english,MAY is a common English surname or word-based name.,english,TRUE
+China,ZENG,no_change,16,ethnic,ZENG is clearly a Chinese surname.,ethnic,TRUE
+Italy,HUGHES,pre_hidden,16,english,HUGHES is an English/Welsh surname; could be original or pre-changed.,english,TRUE
+Greece,PHILLIPS,pre_hidden,16,english,"PHILLIPS is a common English surname, likely already changed.",english,TRUE
+Austria,ARTHUR,pre_hidden,16,english,ARTHUR is an English first name or surname; sounds English.,english,TRUE
+Greece,SMITH,pre_hidden,16,english,"SMITH is a classic English occupational surname, almost certainly changed.",english,TRUE
+Hungary,LUCAS,pre_hidden,16,ambiguous,LUCAS could be Latin/English or Eastern European; not distinctly foreign.,english,TRUE
+Greece,PELTEKIS,no_change,16,ethnic,"PELTEKIS has Greek -kis suffix, clearly Greek origin.",ethnic,TRUE
+Netherlands,VANDERMEER,no_change,16,ethnic,"VANDERMEER has Dutch 'van der' structure, clearly Dutch.",ethnic,TRUE
+Italy,VALDEMI,no_change,16,ethnic,VALDEMI has Italian -i ending typical of Italian surnames.,ethnic,TRUE
+Poland,KOPER,pre_hidden,16,ethnic,KOPER does not sound English; likely Polish or Slavic.,english,FALSE
+Poland,DRONZIK,no_change,16,ethnic,DRONZIK has Polish/Slavic -zik suffix.,ethnic,TRUE
+Austria,WILLIAMS,pre_hidden,16,english,WILLIAMS is a classic English patronymic surname.,english,TRUE
+Iran,PHILLIPS,pre_hidden,16,english,"PHILLIPS is a common English surname, likely already changed.",english,TRUE
+China,HOR,pre_hidden,16,ambiguous,HOR is very short and unclear; could be Chinese or English romanization.,english,TRUE
+Hungary,KUTROVACZ,no_change,16,ethnic,KUTROVACZ has Hungarian/Slavic -acz suffix.,ethnic,TRUE
+Netherlands,VANMASTRIGT,no_change,16,ethnic,VANMASTRIGT has Dutch 'van' prefix; clearly Dutch structure.,ethnic,TRUE
+Russia,KATEN,no_change,16,ambiguous,KATEN could be English or Russian; not distinctly foreign-sounding.,ethnic,TRUE
+Russia,LOBUR,no_change,16,ethnic,LOBUR does not sound English; likely Russian or Slavic.,ethnic,TRUE
+Italy,PAPILLO,no_change,16,ethnic,PAPILLO has Italian -illo suffix typical of Italian surnames.,ethnic,TRUE
+Egypt,MCCLANAHAN,no_change,16,english,"MCCLANAHAN has Irish/English Mc- prefix structure, likely pre-changed.",ethnic,FALSE
+Netherlands,VANKLEEF,no_change,16,ethnic,VANKLEEF has Dutch 'van' prefix; clearly Dutch.,ethnic,TRUE
+Netherlands,FORD,pre_hidden,16,english,FORD is an English word-based surname.,english,TRUE
+Hungary,FETZER,no_change,16,ethnic,FETZER has German/Hungarian -er suffix; not distinctly English.,ethnic,TRUE
+Japan,YAMASHIRO,no_change,16,ethnic,YAMASHIRO is clearly Japanese.,ethnic,TRUE
+Egypt,SHAW,pre_hidden,16,english,SHAW is a common English surname.,english,TRUE
+Austria,KOWALSKI,no_change,16,ethnic,KOWALSKI is clearly Polish with -ski suffix.,ethnic,TRUE
+Greece,STEPHANOU,no_change,16,ethnic,STEPHANOU has Greek -ou ending.,ethnic,TRUE
+Netherlands,PAUL,pre_hidden,16,english,PAUL is a common English name/surname.,english,TRUE
+Netherlands,BOELEN,no_change,16,ethnic,BOELEN is Dutch-sounding with characteristic Dutch structure.,ethnic,TRUE
+Hungary,HOFLINGER,no_change,16,ethnic,HOFLINGER has German/Hungarian -er suffix; not English-sounding.,ethnic,TRUE
+Austria,LEWIS,pre_hidden,16,english,LEWIS is a common English surname.,english,TRUE
+Japan,STEVENS,pre_hidden,16,english,"STEVENS is an English patronymic surname, likely changed.",english,TRUE
+Greece,HUMPHREYS,pre_hidden,16,english,HUMPHREYS is an English surname.,english,TRUE
+Greece,SALONIKIOS,no_change,16,ethnic,"SALONIKIOS is clearly Greek, from Salonica; -ios ending marks Greek origin.",ethnic,TRUE
+Russia,SHATOFF,no_change,16,ethnic,SHATOFF has Russian -off suffix.,ethnic,TRUE
+Hungary,MILLER,pre_hidden,16,english,"MILLER is an English occupational surname, likely changed.",english,TRUE
+Egypt,MECHOULLAM,no_change,16,ethnic,MECHOULLAM appears Arabic or Hebrew; clearly foreign.,ethnic,TRUE
+Germany,CORCILIUS,no_change,16,ambiguous,CORCILIUS is Latin/medical-sounding; unclear if changed or original.,ethnic,TRUE
+Austria,WARNER,pre_hidden,16,english,WARNER is an English surname.,english,TRUE
+Russia,ZAKARIAN,no_change,16,ethnic,ZAKARIAN has Armenian -ian suffix.,ethnic,TRUE
+Japan,ALLEN,pre_hidden,16,english,"ALLEN is an English surname, likely changed.",english,TRUE
+Russia,MARTENSON,no_change,16,ambiguous,"MARTENSON has -son suffix suggesting English/Scandinavian, but could go either way.",ethnic,TRUE
+Greece,ANDERSON,pre_hidden,17,english,Patronymic English surname (son of Andrew).,english,TRUE
+Italy,SIMONS,pre_hidden,17,english,Common English/Jewish surname.,english,TRUE
+Egypt,AZATCHI,no_change,17,ethnic,"Non-English phonetic pattern, not Anglicized.",ethnic,TRUE
+Austria,SMALL,pre_hidden,17,english,English descriptive word/surname.,english,TRUE
+Austria,VALKENIER,no_change,17,ethnic,Dutch/Germanic phonetic structure with -nier ending.,ethnic,TRUE
+Greece,OWENS,pre_hidden,17,english,Welsh-English patronymic surname.,english,TRUE
+Egypt,HABIB,no_change,17,ethnic,"Arabic name, clearly non-English.",ethnic,TRUE
+Greece,STEPHENSON,pre_hidden,17,english,English patronymic surname (son of Stephen).,english,TRUE
+Austria,HERNRIED,no_change,17,ethnic,"Germanic phonetic structure, non-English.",ethnic,TRUE
+Greece,EVANS,pre_hidden,17,english,Welsh-English patronymic surname.,english,TRUE
+Hungary,ZINK,no_change,17,ambiguous,Could be German occupational (Zink=zinc) or already-Anglicized surname.,ethnic,TRUE
+Greece,KENT,pre_hidden,17,english,English place name surname.,english,TRUE
+Poland,DUNN,pre_hidden,17,english,"English/Irish surname, well-established in English-speaking world.",english,TRUE
+Hungary,EDELMAN,no_change,17,ethnic,Yiddish/German compound name with -man ending.,ethnic,TRUE
+Italy,DALY,pre_hidden,17,english,English-sounding Irish surname.,english,TRUE
+Austria,NECKER,no_change,17,ethnic,"Germanic surname structure, not English.",ethnic,TRUE
+Germany,LOECHERT,no_change,17,ethnic,"German surname with umlaut, clearly non-English.",ethnic,TRUE
+Germany,FREDERICK,pre_hidden,17,english,English variant of Germanic Frederick/Friedrich.,english,TRUE
+Italy,ANDERSON,pre_hidden,17,english,Patronymic English surname (son of Andrew).,english,TRUE
+Russia,BROWZIN,no_change,17,ethnic,"Russian nominal ending -in, non-English structure.",ethnic,TRUE
+Italy,AQUIA,no_change,17,ethnic,Italian/Romance language phonetic pattern.,ethnic,TRUE
+Italy,COLOSIMO,no_change,17,ethnic,Italian surname with -imo ending.,ethnic,TRUE
+China,TSIN,no_change,17,ethnic,"Chinese romanization pattern, non-English.",ethnic,TRUE
+Russia,AMBRULAITIS,no_change,17,ethnic,Russian/Lithuanian nominal ending -itis.,ethnic,TRUE
+Poland,CERBIN,no_change,17,ethnic,"Polish surname structure, non-English.",ethnic,TRUE
+Egypt,RIZK,no_change,17,ethnic,"Arabic name, clearly non-English.",ethnic,TRUE
+Hungary,BATIZFALVI,no_change,17,ethnic,Hungarian place-based surname structure.,ethnic,TRUE
+Iran,VAKIL,no_change,17,ethnic,"Persian name, clearly non-English.",ethnic,TRUE
+Iran,SAHIM,no_change,17,ethnic,"Arabic/Persian name, non-English.",ethnic,TRUE
+Poland,KOSTYK,no_change,17,ethnic,Polish surname structure with -yk ending.,ethnic,TRUE
+Austria,BLANK,pre_hidden,17,english,English word/surname meaning bare or plain.,english,TRUE
+Japan,ROBINSON,pre_hidden,17,english,Common English patronymic surname.,english,TRUE
+Germany,SIMOKAT,no_change,17,ethnic,"Germanic phonetic pattern, non-English structure.",ethnic,TRUE
+Russia,BRAY,pre_hidden,17,english,English word/surname (to cry out).,english,TRUE
+Russia,DESJATSKOW,no_change,17,ethnic,Russian surname with -kow/-ow ending.,ethnic,TRUE
+Poland,POLACZEK,no_change,17,ethnic,Polish diminutive surname ending -czek.,ethnic,TRUE
+Hungary,WARD,pre_hidden,17,english,English word/surname meaning guardian or division.,english,TRUE
+Hungary,STRANG,pre_hidden,17,english,"English-sounding surname, common in English-speaking regions.",english,TRUE
+China,LUCK,pre_hidden,17,english,English word/surname meaning fortune.,english,TRUE
+Hungary,MASSEY,pre_hidden,17,english,English patronymic surname.,english,TRUE
+Italy,WOODALL,pre_hidden,17,english,English compound surname from wood and all.,english,TRUE
+Austria,PRICE,pre_hidden,17,english,Common English surname.,english,TRUE
+Netherlands,FLACH,pre_hidden,17,ethnic,"Dutch/Germanic surname structure, non-English.",english,FALSE
+Netherlands,KREMER,no_change,17,ethnic,"Dutch/Germanic surname, non-English.",ethnic,TRUE
+Austria,ROBERTS,pre_hidden,17,english,English patronymic surname (son of Robert).,english,TRUE
+Greece,POTTER,pre_hidden,17,english,English occupational surname (pottery maker).,english,TRUE
+Greece,JONES,pre_hidden,17,english,Classic English/Welsh patronymic surname.,english,TRUE
+Hungary,BERZAI,no_change,17,ethnic,"Hungarian surname structure, non-English.",ethnic,TRUE
+Poland,BRICKMAN,pre_hidden,17,english,English compound surname from brick and man.,english,TRUE
+Hungary,GVOZDANOV,no_change,17,ethnic,Russian/Slavic surname with -anov ending.,ethnic,TRUE
+Poland,MAN,pre_hidden,18,english,"Simple English word/name, likely a shortened or Anglicized form.",english,TRUE
+Russia,PEARCE,pre_hidden,18,english,Classic English surname with no ethnic markers.,english,TRUE
+Greece,MATTHEWS,pre_hidden,18,english,"English personal name form (Matthew + s), doesn't sound Greek.",english,TRUE
+Italy,HOOPER,pre_hidden,18,english,"English occupational surname, no Italian characteristics.",english,TRUE
+Russia,GREENFIELD,pre_hidden,18,ambiguous,English compound but also typical Jewish-Anglicized surname.,english,TRUE
+Hungary,HERBERT,pre_hidden,18,english,"English personal name, no Hungarian characteristics.",english,TRUE
+Netherlands,BAKER,pre_hidden,18,english,Common English occupational surname.,english,TRUE
+Hungary,MOSES,pre_hidden,18,ambiguous,Biblical name common in Jewish surnames; unclear if original or changed.,english,TRUE
+Germany,GLANDER,no_change,18,ethnic,German -er/-ander suffix pattern suggests Germanic origin.,ethnic,TRUE
+Austria,NASH,pre_hidden,18,english,"English adjective used as surname, typical English pattern.",english,TRUE
+Egypt,ELBINDARI,no_change,18,ethnic,Arabic el- prefix clearly signals foreign/Semitic origin.,ethnic,TRUE
+Russia,PANTSCHENKO,no_change,18,ethnic,Distinctive Russian -enko suffix is unmistakably Slavic.,ethnic,TRUE
+Austria,STOFFELMAYR,no_change,18,ethnic,German/Alpine -mayr suffix and compound structure signals ethnic origin.,ethnic,TRUE
+Austria,BLACK,pre_hidden,18,english,English color-based surname.,english,TRUE
+Greece,MERRIMAN,pre_hidden,18,english,"English surname form, no Greek characteristics.",english,TRUE
+Poland,GUNTHER,pre_hidden,18,ambiguous,Germanic name that could be original or already Anglicized.,english,TRUE
+Russia,KROCHMAL,no_change,18,ethnic,Yiddish/Slavic origin (krokhmol/starch) with non-English structure.,ethnic,TRUE
+Netherlands,POTTER,pre_hidden,18,english,Common English occupational surname.,english,TRUE
+Germany,GLAUBITZ,no_change,18,ethnic,German -itz suffix typical of German/Jewish surnames.,ethnic,TRUE
+Hungary,CARROLL,pre_hidden,18,english,"Irish-English surname, no Hungarian characteristics.",english,TRUE
+Poland,WLODYGA,no_change,18,ethnic,"Slavic consonant clusters (W-, -dga) typical of Polish origin.",ethnic,TRUE
+Egypt,ZISSOU,no_change,18,ethnic,"North African phonetics, doesn't match English patterns.",ethnic,TRUE
+Greece,MILLAS,pre_hidden,18,ethnic,Greek -as diminutive ending is characteristic of Greek surnames.,english,FALSE
+Russia,HUTT,pre_hidden,18,english,"Very short, simple English name or shortened form.",english,TRUE
+Poland,WARSHAW,pre_hidden,18,english,"English spelling/Anglicization of Warsaw, likely intentionally changed.",english,TRUE
+Hungary,FREUND,pre_hidden,18,ethnic,"Yiddish/German word (friend) as surname, typical Jewish usage.",english,FALSE
+Greece,PERKINS,pre_hidden,18,english,"English personal name surname, no Greek characteristics.",english,TRUE
+Netherlands,WIND,pre_hidden,18,english,English word used as surname.,english,TRUE
+Netherlands,PAGE,pre_hidden,18,english,English occupational surname (servant/page).,english,TRUE
+Greece,GREGORY,pre_hidden,18,english,"English personal name (Gregory), no Greek characteristics.",english,TRUE
+Netherlands,PAAY,no_change,18,ethnic,"Dutch phonetics and structure, doesn't match English patterns.",ethnic,TRUE
+Greece,OKTAY,pre_hidden,18,ethnic,"Turkish-looking name, doesn't fit English or Greek patterns.",english,FALSE
+Netherlands,VANDENHOGEN,no_change,18,ethnic,Dutch patronymic 'Van den' structure signals Dutch origin.,ethnic,TRUE
+Russia,DENNY,pre_hidden,18,english,English surname derived from Dennis/Denny.,english,TRUE
+Iran,ELLIS,pre_hidden,18,english,Classic English surname.,english,TRUE
+Japan,SHAW,pre_hidden,18,english,"English surname, likely Anglicized from Japanese.",english,TRUE
+Iran,WRIGHT,pre_hidden,18,english,English occupational surname (wright/maker).,english,TRUE
+Russia,HENDERSON,pre_hidden,18,english,English patronymic form (son of Henry).,english,TRUE
+China,HANGIN,no_change,18,ambiguous,"Unclear origin, doesn't clearly signal English or ethnic characteristics.",ethnic,TRUE
+Greece,BROWN,pre_hidden,18,english,English color-based surname.,english,TRUE
+Hungary,MYERS,pre_hidden,18,english,"English surname, likely Anglicized from Germanic Mayer.",english,TRUE
+Poland,WOYTHALER,no_change,18,ethnic,"German/Yiddish -er/-aler endings, compound structure suggests ethnic origin.",ethnic,TRUE
+Russia,GILL,pre_hidden,18,english,English surname (occupational/geographic).,english,TRUE
+Russia,NEWMAN,pre_hidden,18,english,English surname (new + man).,english,TRUE
+Germany,REICHERT,no_change,18,ethnic,German -ert suffix and structure clearly signal Germanic origin.,ethnic,TRUE
+Hungary,HUNYADIBUZA,no_change,18,ethnic,"Compound Hungarian structure, doesn't match English patterns.",ethnic,TRUE
+Austria,PERKINS,pre_hidden,18,english,"English surname, no Austrian characteristics.",english,TRUE
+Greece,BEYO,no_change,18,ambiguous,"Unclear origin, doesn't clearly fit English or ethnic categories.",ethnic,TRUE
+Iran,PEZESHKIAN,no_change,18,ethnic,Persian -ian suffix and pezeshk (physician) clearly signal Iranian origin.,ethnic,TRUE
+Greece,DIMOU,no_change,18,ethnic,Greek -ou diminutive ending is characteristic of Greek surnames.,ethnic,TRUE
+Russia,FOGEL,pre_hidden,19,ethnic,FOGEL is a recognizable Yiddish surname meaning 'bird.',english,FALSE
+Poland,CIECHOMSKI,no_change,19,ethnic,CIECHOMSKI has the distinctive Polish -ski suffix.,ethnic,TRUE
+Germany,BODUROW,no_change,19,ambiguous,BODUROW is uncommon and unclear in origin; could be pre-changed.,ethnic,TRUE
+Austria,BLECH,no_change,19,ethnic,BLECH is a recognizable Yiddish/German surname (meaning 'sheet metal').,ethnic,TRUE
+Hungary,PETERS,pre_hidden,19,english,"PETERS is a common English surname, consistent with an anglicized Germanic name.",english,TRUE
+China,SHAW,pre_hidden,19,english,SHAW is a standard English surname.,english,TRUE
+Hungary,ROMAN,pre_hidden,19,ambiguous,ROMAN could be English or mark an ethnic origin; unclear without more context.,english,TRUE
+China,JUI,no_change,19,ethnic,JUI appears to be a Chinese surname.,ethnic,TRUE
+Italy,CAMPOLO,no_change,19,ethnic,CAMPOLO has the distinctive Italian -olo suffix.,ethnic,TRUE
+Greece,KARAVELIS,no_change,19,ethnic,KARAVELIS has the characteristic Greek -is ending.,ethnic,TRUE
+Netherlands,OVERHAND,no_change,19,ambiguous,OVERHAND could be Dutch or English; insufficient markers.,ethnic,TRUE
+Poland,LYCZKOWSKYJ,no_change,19,ethnic,LYCZKOWSKYJ has the distinctive Polish/Ukrainian -skyj ending.,ethnic,TRUE
+China,DAY,pre_hidden,19,english,DAY is a standard English surname.,english,TRUE
+Russia,ALLEN,pre_hidden,19,english,"ALLEN is a common English surname, consistent with a pre-changed name.",english,TRUE
+China,JONES,pre_hidden,19,english,JONES is a standard English surname.,english,TRUE
+Germany,BRUEHL,no_change,19,ethnic,BRUEHL is recognizably German with the umlaut notation (ü).,ethnic,TRUE
+Poland,PERLMUTTER,no_change,19,ethnic,PERLMUTTER is a recognizable Yiddish/German surname.,ethnic,TRUE
+Japan,MILLS,pre_hidden,19,english,MILLS is a standard English surname.,english,TRUE
+Poland,FIRESTONE,pre_hidden,19,english,FIRESTONE sounds distinctly English despite possible Yiddish roots (Feuerstein).,english,TRUE
+Austria,STRASCHIL,no_change,19,ambiguous,STRASCHIL is unclear in origin; could be pre-changed Slavic or unusual German.,ethnic,TRUE
+Austria,MOSER,no_change,19,ethnic,MOSER is a recognizable German/Austrian surname.,ethnic,TRUE
+China,COE,pre_hidden,19,english,COE is a standard English surname.,english,TRUE
+Russia,CZUJ,no_change,19,ethnic,CZUJ has the distinctive Slavic CZ consonant cluster.,ethnic,TRUE
+Italy,STEELE,pre_hidden,19,english,STEELE is a standard English surname.,english,TRUE
+Hungary,ECKER,pre_hidden,19,ambiguous,ECKER has German/Yiddish markers (-er) but is somewhat anglicized-sounding.,english,TRUE
+Hungary,PETZRIK,no_change,19,ethnic,PETZRIK has non-English morphology suggesting Hungarian or German origin.,ethnic,TRUE
+Russia,WALKER,pre_hidden,19,english,"WALKER is a common English surname, consistent with a pre-changed name.",english,TRUE
+Poland,LEWIS,pre_hidden,19,english,"LEWIS is a standard English surname, likely anglicized from Hebrew Levi.",english,TRUE
+Netherlands,PERRET,no_change,19,ambiguous,PERRET could be French or Dutch; insufficient markers to distinguish.,ethnic,TRUE
+Hungary,VEYONT,no_change,19,ambiguous,VEYONT is highly unusual with unclear origin and inconsistent morphology.,ethnic,TRUE
+Japan,BAILEY,pre_hidden,19,english,BAILEY is a standard English surname.,english,TRUE
+Iran,GASPARIAN,no_change,19,ethnic,GASPARIAN has the distinctive Armenian -ian suffix.,ethnic,TRUE
+Greece,JOHNSON,pre_hidden,19,english,"JOHNSON is a standard English surname, likely pre-changed from Greek.",english,TRUE
+Russia,GRAHAM,pre_hidden,19,english,GRAHAM is a standard English surname.,english,TRUE
+Poland,MYKYTENKO,no_change,19,ethnic,MYKYTENKO has the distinctive Ukrainian -enko suffix.,ethnic,TRUE
+Egypt,ISMAIL,no_change,19,ethnic,ISMAIL is a recognizable Arabic name.,ethnic,TRUE
+Germany,GORE,pre_hidden,19,english,GORE is a standard English surname.,english,TRUE
+Poland,KARKOWSKI,no_change,19,ethnic,KARKOWSKI has the distinctive Polish -ski suffix.,ethnic,TRUE
+Russia,LEVENSTAM,no_change,19,ambiguous,LEVENSTAM is unusual; could be Swedish-influenced or pre-changed.,ethnic,TRUE
+Italy,NOSTRO,no_change,19,ethnic,NOSTRO is recognizably Italian (meaning 'ours').,ethnic,TRUE
+Italy,FERRIGHETTO,no_change,19,ethnic,FERRIGHETTO has the distinctive Italian diminutive -etto suffix.,ethnic,TRUE
+Germany,FENSKE,no_change,19,ethnic,FENSKE is a recognizable German surname.,ethnic,TRUE
+Austria,PECHARICH,no_change,19,ambiguous,PECHARICH has Slavic markers (-ich/-ovich) but morphology is unclear.,ethnic,TRUE
+Egypt,HOVSEPIAN,no_change,19,ethnic,HOVSEPIAN has the distinctive Armenian -ian suffix.,ethnic,TRUE
+Hungary,KIS,pre_hidden,19,ambiguous,KIS is minimal and could be English (as an adjective) or Hungarian.,english,TRUE
+Russia,TAREMAE,no_change,19,ambiguous,TAREMAE is highly unusual; could be Japanese or a pre-changed name.,ethnic,TRUE
+Germany,BILLIG,pre_hidden,19,ethnic,BILLIG is a recognizable German word/surname (meaning 'cheap').,english,FALSE
+Austria,CHISTE,no_change,19,ambiguous,CHISTE is unclear in origin; could be Slavic or pre-changed.,ethnic,TRUE
+Netherlands,KENT,pre_hidden,19,english,KENT is a standard English surname.,english,TRUE
+China,MACK,pre_hidden,19,english,MACK is a standard English surname.,english,TRUE
+Iran,ARMSTRONG,pre_hidden,20,english,Clearly English occupational surname.,english,TRUE
+Netherlands,DAVID,pre_hidden,20,ambiguous,Biblical name common in English but also original to Dutch/Jewish traditions.,english,TRUE
+Russia,BELLAVIN,no_change,20,ethnic,Russian -in ending typical of Slavic surnames.,ethnic,TRUE
+Italy,RAVIDA,no_change,20,ethnic,Italian -a ending characteristic of Italian surnames.,ethnic,TRUE
+Iran,TOUR,no_change,20,ambiguous,Too short and could match multiple origins.,ethnic,TRUE
+Iran,FISHER,pre_hidden,20,english,English occupational surname.,english,TRUE
+Netherlands,KUH,no_change,20,ambiguous,"Uncommon structure, doesn't match clear Dutch or English patterns.",ethnic,TRUE
+Germany,MERKLINGER,no_change,20,ethnic,German -inger ending characteristic of German surnames.,ethnic,TRUE
+Russia,FRIEDRIKSON,no_change,20,ethnic,Slavic patronymic -son with Germanic first name structure.,ethnic,TRUE
+Austria,DOPPELT,no_change,20,ethnic,"German word meaning 'double', clearly Germanic.",ethnic,TRUE
+Germany,CRONAUER,no_change,20,ethnic,German -auer ending typical of German surnames.,ethnic,TRUE
+Egypt,FERRO,no_change,20,ambiguous,Italian/Spanish -o ending but could plausibly be anglicized.,ethnic,TRUE
+Hungary,BERNER,no_change,20,ambiguous,Could be German (from Bern) or an English surname.,ethnic,TRUE
+Italy,MINUTI,no_change,20,ethnic,"Italian plural form, clearly Italian.",ethnic,TRUE
+Hungary,CSANAKY,no_change,20,ethnic,Hungarian Cs- combination characteristic of Hungarian names.,ethnic,TRUE
+Italy,MORROCU,pre_hidden,20,ethnic,Sicilian/Southern Italian structure and -u ending.,english,FALSE
+Italy,MUNDO,no_change,20,ambiguous,"Could be Spanish/Italian or anglicized, unclear.",ethnic,TRUE
+Poland,ALTUS,pre_hidden,20,ambiguous,"Latin or Polish origin, could pass as English.",english,TRUE
+Italy,MAXWELL,pre_hidden,20,english,Common Scottish/English surname.,english,TRUE
+Egypt,WILSON,pre_hidden,20,english,Standard English patronymic surname.,english,TRUE
+Germany,NORMAN,pre_hidden,20,ambiguous,Could be English (Norman) or German.,english,TRUE
+Russia,CHUTTER,no_change,20,ambiguous,"Doesn't match clear Russian patterns, origin unclear.",ethnic,TRUE
+Poland,GILARY,no_change,20,ambiguous,Structure ambiguous between Polish and English.,ethnic,TRUE
+Japan,TOMOBUCHI,no_change,20,ethnic,Japanese -buchi ending characteristic of Japanese names.,ethnic,TRUE
+Greece,KING,pre_hidden,20,english,English surname.,english,TRUE
+Italy,WEBBER,pre_hidden,20,english,English occupational surname.,english,TRUE
+Hungary,KISZELI,no_change,20,ethnic,Hungarian -eli ending characteristic of Hungarian names.,ethnic,TRUE
+Poland,KOZERA,no_change,20,ethnic,Polish -a ending typical of Polish surnames.,ethnic,TRUE
+Japan,BROWN,pre_hidden,20,english,English color name.,english,TRUE
+Greece,TRIPOUSIS,no_change,20,ethnic,Greek -sis ending and Greek root clearly mark as Greek.,ethnic,TRUE
+Austria,REID,pre_hidden,20,english,"Scottish surname, clearly English-sounding.",english,TRUE
+Netherlands,TENBRINKE,no_change,20,ethnic,Dutch construction 'ten brinke' clearly Dutch.,ethnic,TRUE
+Poland,ANCMAN,no_change,20,ambiguous,Could be Ashkenazi Jewish or English -man suffix.,ethnic,TRUE
+Poland,DOWNAR,pre_hidden,20,ethnic,Polish -ar ending typical of Polish surnames.,english,FALSE
+Austria,RUBLER,no_change,20,ambiguous,"Could be Jewish or German surname, origin unclear.",ethnic,TRUE
+Egypt,STONE,pre_hidden,20,english,English surname.,english,TRUE
+Hungary,APPEL,pre_hidden,20,ambiguous,Could be Ashkenazi Jewish or German surname.,english,TRUE
+Poland,WATERMAN,pre_hidden,20,english,English compound surname.,english,TRUE
+Hungary,WHITE,pre_hidden,20,english,English color name.,english,TRUE
+Iran,WATSON,pre_hidden,20,english,English patronymic surname.,english,TRUE
+Egypt,SELIAN,no_change,20,ambiguous,Could be Arabic or anglicized name.,ethnic,TRUE
+Italy,PUZZI,no_change,20,ethnic,Italian -i ending typical of Italian surnames.,ethnic,TRUE
+Hungary,BATYKA,no_change,20,ambiguous,"Could be Hungarian or Polish, structure unclear.",ethnic,TRUE
+Iran,JORDAN,no_change,20,english,"English place name, clearly English-sounding.",ethnic,FALSE
+Poland,FRAS,no_change,20,ethnic,"Polish short form, clearly retains ethnic marker.",ethnic,TRUE
+Netherlands,PALACHE,no_change,20,ethnic,"Dutch or Sephardic Jewish structure, clearly foreign.",ethnic,TRUE
+Italy,ODDO,no_change,20,ethnic,"Italian diminutive form, clearly Italian.",ethnic,TRUE
+Russia,NASTOPKA,no_change,20,ethnic,Russian -a ending and structure typical of Russian surnames.,ethnic,TRUE
+Germany,WERKMANN,no_change,20,ethnic,"German compound (Werk + Mann), clearly German.",ethnic,TRUE
+Greece,EASTON,pre_hidden,20,english,"English place name, clearly English-sounding.",english,TRUE
+Italy,RUFFA,no_change,21,ethnic,RUFFA is a recognizable Italian surname with the characteristic -a ending.,ethnic,TRUE
+Netherlands,BARKER,pre_hidden,21,english,BARKER is a common English surname derived from an English word/occupation.,english,TRUE
+Italy,GALIZIO,no_change,21,ethnic,GALIZIO is a distinctly Italian surname with the -izio ending.,ethnic,TRUE
+Hungary,CHANKY,pre_hidden,21,ambiguous,CHANKY lacks clear ethnic markers and could plausibly be anglicized Hungarian or English.,english,TRUE
+China,HOWE,pre_hidden,21,english,HOWE is an established English surname.,english,TRUE
+Germany,MCMILLAN,pre_hidden,21,english,MCMILLAN is a Scottish/English surname (unusual attribution to German origin).,english,TRUE
+Italy,PETITO,no_change,21,ethnic,PETITO is clearly Italian with the -ito diminutive ending.,ethnic,TRUE
+Netherlands,FAVIER,pre_hidden,21,ethnic,FAVIER appears French or Dutch with the -ier ending characteristic of those languages.,english,FALSE
+Russia,MILLARD,pre_hidden,21,english,MILLARD is an established English surname.,english,TRUE
+Germany,LONDON,pre_hidden,21,english,LONDON is an English place name used as a surname.,english,TRUE
+Netherlands,HILL,pre_hidden,21,english,HILL is a common English word and surname.,english,TRUE
+Iran,GOSEV,no_change,21,ethnic,GOSEV has the Slavic -ev ending that signals Russian/Eastern European origin.,ethnic,TRUE
+Austria,LEFKOWITZ,no_change,21,ethnic,LEFKOWITZ is a recognizable Yiddish-Jewish surname with the -owitz ending.,ethnic,TRUE
+Germany,BUEHNER,no_change,21,ethnic,"BUEHNER retains the German umlaut (ü), a clear German language marker.",ethnic,TRUE
+Italy,GIANCROCE,no_change,21,ethnic,GIANCROCE is clearly Italian with Gian- prefix and -croce (cross) element.,ethnic,TRUE
+Poland,BLAUFARB,no_change,21,ethnic,"BLAUFARB is a Yiddish surname (blau=blue, farb=color) with obvious ethnic markers.",ethnic,TRUE
+Italy,ALLEN,pre_hidden,21,english,ALLEN is an established English surname.,english,TRUE
+Austria,WILLNER,pre_hidden,21,ethnic,WILLNER retains the German/Austrian -ner ending and appears unanglicized.,english,FALSE
+Russia,ADAMSON,pre_hidden,21,english,ADAMSON is an English surname with the -son patronymic ending.,english,TRUE
+Greece,RANKIN,pre_hidden,21,english,RANKIN is an established English/Scottish surname.,english,TRUE
+China,SHIKADA,no_change,21,ethnic,"SHIKADA appears to be a Japanese surname, distinctly non-English.",ethnic,TRUE
+Germany,UPADEK,no_change,21,ethnic,"UPADEK has the Slavic -ek ending that suggests Polish or Czech origin, not German.",ethnic,TRUE
+Hungary,SZENTES,no_change,21,ethnic,SZENTES is a recognizable Hungarian surname with Hungarian phonetics.,ethnic,TRUE
+Hungary,MITCHEL,pre_hidden,21,english,MITCHEL is an English name form.,english,TRUE
+Italy,PIROSO,no_change,21,ethnic,PIROSO is clearly Italian with the -oso ending typical of Italian surnames.,ethnic,TRUE
+Russia,WRIGHT,pre_hidden,21,english,WRIGHT is an established English surname (meaning maker).,english,TRUE
+Iran,CLARKE,pre_hidden,21,english,CLARKE is an established English surname.,english,TRUE
+Italy,BUSCAGLIA,no_change,21,ethnic,BUSCAGLIA is a distinctly Italian surname.,ethnic,TRUE
+Germany,WALTERS,pre_hidden,21,ambiguous,WALTERS could be English or an anglicized version of German Walter.,english,TRUE
+Italy,HAWKINS,pre_hidden,21,english,HAWKINS is an established English surname.,english,TRUE
+Egypt,GEORGE,pre_hidden,21,english,GEORGE is an established English name.,english,TRUE
+Hungary,BIEDERMANN,no_change,21,ethnic,BIEDERMANN retains the German -mann ending and appears unanglicized.,ethnic,TRUE
+Hungary,RICHTER,pre_hidden,21,ethnic,RICHTER is a recognizable German/Hungarian surname (means judge).,english,FALSE
+Hungary,GAJARI,no_change,21,ethnic,GAJARI appears to be a Hungarian surname with non-English phonetics.,ethnic,TRUE
+Hungary,FOX,pre_hidden,21,english,FOX is a common English word and surname.,english,TRUE
+Poland,KANE,pre_hidden,21,english,KANE is an established English surname.,english,TRUE
+Egypt,BONAN,pre_hidden,21,ambiguous,BONAN lacks clear ethnic markers and origin is uncertain.,english,TRUE
+Netherlands,TUMELAIRE,no_change,21,ethnic,TUMELAIRE appears French or Dutch with non-English phonetics.,ethnic,TRUE
+Italy,HOWE,pre_hidden,21,english,HOWE is an established English surname.,english,TRUE
+Poland,SOBOTNIK,no_change,21,ethnic,SOBOTNIK is a Slavic surname with the -nik ending typical of Polish/Russian names.,ethnic,TRUE
+Netherlands,STEVENS,pre_hidden,21,english,STEVENS is an established English surname (possessive form).,english,TRUE
+Hungary,KISIDAY,no_change,21,ethnic,KISIDAY appears to be a Hungarian surname with non-English phonetics.,ethnic,TRUE
+Iran,REILLY,no_change,21,english,"REILLY is an Irish/English surname, anglicized in appearance.",ethnic,FALSE
+Germany,IHRCK,no_change,21,ethnic,IHRCK has non-English phonetics and appears to be a foreign surname.,ethnic,TRUE
+Italy,SCHNEIDER,pre_hidden,21,ethnic,SCHNEIDER is a distinctly German surname (means tailor) despite Italian origin attribution.,english,FALSE
+Germany,BOYD,pre_hidden,21,english,BOYD is a Scottish/English surname.,english,TRUE
+Greece,KONTOYANNIS,no_change,21,ethnic,KONTOYANNIS is clearly Greek with -yannis (Yannis/John) element.,ethnic,TRUE
+Austria,KATICH,no_change,21,ethnic,KATICH is a Slavic surname with the -ich ending.,ethnic,TRUE
+Germany,AMERIKANER,no_change,21,ethnic,"AMERIKANER is a German word meaning American, clearly non-anglicized.",ethnic,TRUE
+Japan,BUTLER,pre_hidden,21,english,BUTLER is an established English surname.,english,TRUE
+Netherlands,DEKRUYF,no_change,22,ethnic,Dutch 'De' prefix plus 'Kruyf' (cross) is characteristic Dutch form.,ethnic,TRUE
+Netherlands,FONTYN,pre_hidden,22,ambiguous,Could be Dutch or English; lacks distinctive markers.,english,TRUE
+Poland,SITO,no_change,22,ambiguous,Too short to determine; could be Polish or English.,ethnic,TRUE
+Austria,SCHLEIFER,no_change,22,ethnic,German suffix '-er' on 'schleif-' (grind) signals German origin.,ethnic,TRUE
+Japan,WRIGHT,pre_hidden,22,english,Wright is a common English occupational surname.,english,TRUE
+Russia,DONALD,pre_hidden,22,english,Donald is an established English/Scottish given name.,english,TRUE
+Netherlands,BEST,pre_hidden,22,ambiguous,Could be English or Dutch; sounds English but uncertain.,english,TRUE
+Poland,FILL,pre_hidden,22,ambiguous,Too short; could be Polish diminutive or English.,english,TRUE
+China,HOM,no_change,22,ambiguous,Too short; no clear markers for Chinese or English origin.,ethnic,TRUE
+Russia,POPP,no_change,22,ambiguous,Could be German-origin Popp or anglicized Russian.,ethnic,TRUE
+Russia,HURYN,no_change,22,ambiguous,Doesn't strongly signal Russian; could be anglicized.,ethnic,TRUE
+Japan,THOMAS,pre_hidden,22,english,Thomas is a classic English given name used as surname.,english,TRUE
+Iran,SHAHROUDI,no_change,22,ethnic,Shahroudi is distinctly Persian in form and meaning.,ethnic,TRUE
+Poland,RADKIEWICZ,no_change,22,ethnic,Polish '-wicz' patronymic suffix is unmistakably ethnic.,ethnic,TRUE
+Hungary,BILEK,no_change,22,ambiguous,Could be Hungarian or English; unclear without more context.,ethnic,TRUE
+Hungary,SZAKACS,no_change,22,ethnic,Szakács is Hungarian for 'cook'; clearly ethnic Hungarian.,ethnic,TRUE
+Austria,THALER,no_change,22,ethnic,German 'Thaler' (coin) is clearly German in origin.,ethnic,TRUE
+Greece,FERRIS,pre_hidden,22,ambiguous,Could be anglicized Greek (Phares) or English Ferris.,english,TRUE
+China,CUANG,no_change,22,ambiguous,Doesn't match standard Chinese romanization; unclear origin.,ethnic,TRUE
+Netherlands,COLE,pre_hidden,22,english,Cole is a standard English place/occupational name.,english,TRUE
+Greece,LEWIS,pre_hidden,22,english,Lewis is an established English surname.,english,TRUE
+Poland,RODEWALD,no_change,22,ambiguous,Germanic 'wald' ending present but mixed with other elements; unclear.,ethnic,TRUE
+Hungary,BOGI,no_change,22,ambiguous,Short form; could be Hungarian diminutive or English.,ethnic,TRUE
+Austria,BENNETT,pre_hidden,22,english,Bennett is a standard English patronymic surname.,english,TRUE
+Netherlands,SHEPPARD,pre_hidden,22,english,Sheppard is a common English occupational surname.,english,TRUE
+Hungary,GREEN,pre_hidden,22,english,Green is a standard English color/place-derived surname.,english,TRUE
+Italy,SPILLER,pre_hidden,22,english,Spiller is a standard English occupational surname.,english,TRUE
+Italy,NICOL,pre_hidden,22,ambiguous,Could be Italian Nicolò or English Nicol; unclear.,english,TRUE
+Netherlands,WEAVER,pre_hidden,22,english,Weaver is a classic English occupational surname.,english,TRUE
+Poland,SCHORE,pre_hidden,22,ambiguous,Could be Yiddish/German Jewish or Polish; unclear.,english,TRUE
+Greece,CONDARAS,no_change,22,ethnic,Greek '-as' ending on name root is distinctly ethnic.,ethnic,TRUE
+Hungary,KATIN,no_change,22,ambiguous,Could be Hungarian or other origin; unclear.,ethnic,TRUE
+Germany,CAGNASSO,no_change,22,ambiguous,Italian '-asso' ending but listed as German origin; unclear.,ethnic,TRUE
+Greece,BASSI,no_change,22,ambiguous,Could be Italian Bassi or other origin; sounds foreign but not distinctive.,ethnic,TRUE
+Egypt,MARSHALL,pre_hidden,22,english,Marshall is an English occupational/rank surname.,english,TRUE
+Iran,MURRAY,pre_hidden,22,english,Murray is a Scottish/English established surname.,english,TRUE
+Egypt,MEDJID,no_change,22,ethnic,Medjid is Arabic; clearly signals non-English origin.,ethnic,TRUE
+Greece,ROGERS,pre_hidden,22,english,Rogers is a standard English patronymic surname.,english,TRUE
+Austria,WOODWARD,pre_hidden,22,english,Woodward is a classic English occupational surname.,english,TRUE
+Greece,MACLEAN,pre_hidden,22,english,MacLean is Scottish/English established surname.,english,TRUE
+Austria,BLAIR,pre_hidden,22,english,Blair is Scottish/English established place name.,english,TRUE
+Italy,DIGIANFILIPP,no_change,22,ethnic,Italian 'di' prefix plus Gianfilippi is clearly ethnic Italian.,ethnic,TRUE
+Russia,GOLDENBERG,no_change,22,ethnic,Yiddish/German '-berg' ending signals Jewish/German origin.,ethnic,TRUE
+Japan,ANDO,no_change,22,ethnic,Ando (安藤) is a standard Japanese surname.,ethnic,TRUE
+Poland,DEMEL,no_change,22,ambiguous,Could be German/Slavic; lacks distinctive English markers.,ethnic,TRUE
+Greece,PAPAGEOURGIO,no_change,22,ethnic,Greek 'Papa-' prefix plus Georgios structure is distinctly ethnic.,ethnic,TRUE
+Russia,PETRUSAITIS,no_change,22,ethnic,Lithuanian '-aitis' suffix is unmistakably ethnic.,ethnic,TRUE
+Hungary,MATAS,no_change,22,ambiguous,Could be Hungarian or other origin; unclear.,ethnic,TRUE
+Italy,CANE,pre_hidden,22,ambiguous,Italian 'cane' (dog) or English Cane; could go either way.,english,TRUE
+Italy,MORPHY,pre_hidden,22,ambiguous,Could be Irish Murphy variant or English Morphy; unclear.,english,TRUE
+Germany,WAHRBURG,no_change,23,ethnic,"WAHRBURG is a German place name, clearly ethnic.",ethnic,TRUE
+Hungary,WILHELM,pre_hidden,23,ambiguous,WILHELM is German form of William; unclear if already changed or still ethnic.,english,TRUE
+Russia,SHEELA,no_change,23,ambiguous,Could be English Sheela or Russian transliteration.,ethnic,TRUE
+Japan,UEDA,no_change,23,ethnic,UEDA is clearly Japanese surname.,ethnic,TRUE
+Hungary,BUTTLER,pre_hidden,23,english,BUTTLER is standard English spelling.,english,TRUE
+Egypt,ALLEN,pre_hidden,23,english,ALLEN is a common English name.,english,TRUE
+Greece,ANTHONY,pre_hidden,23,english,"ANTHONY is standard English surname, very common in English-speaking world.",english,TRUE
+Japan,GOMI,no_change,23,ethnic,GOMI is Japanese.,ethnic,TRUE
+Japan,SUDA,no_change,23,ethnic,SUDA is Japanese.,ethnic,TRUE
+Russia,PAWELKO,no_change,23,ethnic,"PAWELKO has Slavic -ko suffix, clearly ethnic.",ethnic,TRUE
+Austria,WILSON,pre_hidden,23,english,WILSON is standard English patronymic surname.,english,TRUE
+Austria,ADAMS,pre_hidden,23,english,ADAMS is standard English patronymic surname.,english,TRUE
+Hungary,HOLZLER,no_change,23,ethnic,"HOLZLER has German -ler suffix and means 'forest,' clearly ethnic.",ethnic,TRUE
+Austria,NEWMAN,pre_hidden,23,english,NEWMAN is standard English surname.,english,TRUE
+Poland,PREIS,pre_hidden,23,ethnic,"PREIS is German/Yiddish meaning 'price,' clearly ethnic.",english,FALSE
+Germany,FLINT,pre_hidden,23,english,FLINT is English place name.,english,TRUE
+Hungary,FULLER,pre_hidden,23,english,FULLER is English occupational surname.,english,TRUE
+Greece,RAFTOPOULOS,no_change,23,ethnic,"RAFTOPOULOS has Greek -poulos suffix, clearly ethnic.",ethnic,TRUE
+Greece,ILIAKIS,no_change,23,ethnic,"ILIAKIS has Greek -akis suffix, clearly ethnic.",ethnic,TRUE
+Germany,STROHMENGER,no_change,23,ethnic,"STROHMENGER is German compound meaning straw merchant, clearly ethnic.",ethnic,TRUE
+Greece,TSIBIDAS,no_change,23,ethnic,TSIBIDAS is Greek surname.,ethnic,TRUE
+Italy,NEWMAN,pre_hidden,23,english,NEWMAN is standard English surname.,english,TRUE
+Austria,GREENWOOD,pre_hidden,23,english,GREENWOOD is English place name.,english,TRUE
+Poland,KLATCHKO,no_change,23,ethnic,"KLATCHKO has Slavic -ko suffix, clearly ethnic.",ethnic,TRUE
+Russia,BLANC,no_change,23,ambiguous,BLANC (white in French) is not clearly English nor obviously ethnic.,ethnic,TRUE
+Netherlands,SIMON,no_change,23,english,SIMON is standard English/biblical name.,ethnic,FALSE
+Netherlands,OVERDEVEST,no_change,23,ethnic,"OVERDEVEST is Dutch place name, clearly ethnic.",ethnic,TRUE
+Germany,FLEMING,pre_hidden,23,english,FLEMING is English surname with Flemish/place origin.,english,TRUE
+Iran,ROBINSON,pre_hidden,23,english,ROBINSON is standard English patronymic surname.,english,TRUE
+Austria,KORNFEIN,no_change,23,ethnic,"KORNFEIN is German/Yiddish meaning 'grain-fine,' clearly ethnic.",ethnic,TRUE
+China,DOW,pre_hidden,23,ambiguous,DOW could be English surname or Chinese transliteration.,english,TRUE
+Austria,GRANT,pre_hidden,23,english,GRANT is standard English surname.,english,TRUE
+Hungary,ARNOLD,pre_hidden,23,english,"ARNOLD is standard English surname, Germanic but fully anglicized.",english,TRUE
+Austria,KELLY,pre_hidden,23,english,"KELLY is standard English surname, Irish origin but widely anglicized.",english,TRUE
+Germany,RODEN,pre_hidden,23,ambiguous,RODEN could be English place name or German surname.,english,TRUE
+Austria,DACHS,no_change,23,ethnic,"DACHS is German meaning 'badger,' clearly ethnic.",ethnic,TRUE
+Greece,NORRIS,pre_hidden,23,english,NORRIS is standard English surname.,english,TRUE
+Greece,MASTERS,pre_hidden,23,english,MASTERS is standard English surname.,english,TRUE
+Austria,BUTLER,pre_hidden,23,english,BUTLER is English occupational surname.,english,TRUE
+Greece,ABOAV,no_change,23,ethnic,"ABOAV appears to be Greek or Arabic origin, clearly ethnic.",ethnic,TRUE
+Austria,BORNSTEIN,no_change,23,ethnic,"BORNSTEIN is German meaning 'born stone,' clearly ethnic.",ethnic,TRUE
+Italy,ULISSE,no_change,23,ethnic,"ULISSE is Italian (Ulysses), clearly ethnic.",ethnic,TRUE
+Egypt,SABBOUH,no_change,23,ethnic,"SABBOUH is Arabic, clearly ethnic.",ethnic,TRUE
+Italy,ROSS,pre_hidden,23,english,ROSS is Scottish/English surname.,english,TRUE
+Japan,TAWATA,no_change,23,ethnic,TAWATA is Japanese.,ethnic,TRUE
+Austria,ROSENKRANZ,no_change,23,ethnic,"ROSENKRANZ is German meaning 'rose wreath,' clearly ethnic.",ethnic,TRUE
+Italy,NICOTERA,no_change,23,ethnic,"NICOTERA is Italian, clearly ethnic.",ethnic,TRUE
+Hungary,HARY,pre_hidden,23,ambiguous,HARY could be English 'Harry' or Hungarian surname.,english,TRUE
+Russia,YASHPEH,no_change,23,ethnic,"YASHPEH is Russian/Yiddish, clearly ethnic.",ethnic,TRUE
+Greece,BERMEK,pre_hidden,23,ambiguous,"BERMEK doesn't follow Greek naming patterns, could be Turkish or already anglicized.",english,TRUE
