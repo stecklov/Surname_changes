@@ -1,0 +1,98 @@
+
+=== METHOD 1: Age at immigration ===
+N foreign-born in 1930 census: 5166965
+Arrived before age 17: 34.1%
+Arrived before age 18: 39.1%
+
+By origin:
+    origin       N pct_under17
+    <char>   <int>       <num>
+1:  Russia  605878        40.2
+2: Germany  822856        39.0
+3: Austria  197787        36.0
+4:   Italy 1037382        34.7
+5:  Greece  125872        32.4
+6: Hungary  137444        31.9
+7:  Poland  659791        29.4
+
+Implication: ~33% of immigrants arrived as children with parents.
+These families could have changed together (hidden changes).
+If ALL child immigrants' families changed, the true rate would
+be inflated by 1/(1-0.33) = 1.5x.
+
+
+=== METHOD 2: ROSS ratio estimator ===
+For known English destination names, compute:
+  ratio = N(same name, no mismatch) / N(same name, mismatch=TRUE)
+This gives pre-changers per observed changer.
+
+(a) Raw ratio (pooled across destination names):
+Origin        Obs_chg  Pre_chg    Ratio
+------------------------------------------ 
+Austria            63        4    0.063
+Germany           226      190    0.841
+Greece             75       38    0.507
+Hungary            79       16    0.203
+Italy              19        4    0.211
+Poland             63       39    0.619
+Russia             29       19    0.655
+
+Median ratio: 0.507
+Mean ratio:   0.443
+
+(b) Maternal-adjusted ratio (exclude pre-changers with English mother):
+    Removes likely non-ethnic families (e.g., Americans born in Germany)
+Origin        Obs_chg  Pre_adj Ratio_adj Ratio_raw
+------------------------------------------------------- 
+Austria            63        3    0.048    0.063
+Germany           226      121    0.535    0.841
+Greece             75       35    0.467    0.507
+Hungary            79       13    0.165    0.203
+Italy              19        2    0.105    0.211
+Poland             63       26    0.413    0.619
+Russia             29       11    0.379    0.655
+
+Adjusted median ratio: 0.379 (raw: 0.507)
+Adjusted mean ratio:   0.302 (raw: 0.443)
+
+
+=== METHOD 3: Maternal maiden name ===
+Among pre_hidden cases, what fraction have ethnic mothers?
+Ethnic mother + English son name = genuine hidden changer.
+English mother + English son name = possibly non-ethnic family.
+
+Origin       N_nochg  N_pre    Eng_mum%_nochg    Eng_mum%_pre
+-------------------------------------------------------------- 
+Austria         4319    159             15.0%           42.1%
+Greece         12371    218             10.6%           40.8%
+Russia         13545    494             14.7%           37.4%
+Italy          49766    177              3.1%           36.2%
+Germany        31915   1403             14.0%           31.4%
+Poland         28219    706             12.4%           25.5%
+Hungary         8835    144             11.7%           20.1%
+
+If pre_hidden cases with English mothers are actually non-ethnic,
+the true pre-hidden count is reduced. The excess of English mothers
+in pre_hidden vs. no_change is substantial (e.g., Austria 15%->42%,
+Italy 3%->36%), suggesting many pre_hidden are non-ethnic families.
+See adjusted bounds table below for corrected estimates.
+
+=== Adjusted pre-changer bounds ===
+
+Total English-changer rate under different assumptions:
+  Eng_chg     = observed English changers (father!=son, son English-classified)
+  Pre_raw     = raw pre-hidden (father==son, both English-classified)
+  Total_raw   = Eng_chg + Pre_raw (no maternal adjustment)
+  Conservative= Eng_chg + Pre adjusted assuming ALL English mothers are non-ethnic
+  Generous    = Eng_chg + Pre adjusted assuming only EXCESS above baseline are non-ethnic
+  1.5x        = simple Eng_chg * 1.5 multiplier used in main text
+
+Origin        Eng_chg  Pre_raw  Total_raw    Conservative   Generous     1.5x
+-------------------------------------------------------------------------------- 
+Austria          6.9%     2.9%       9.8%            8.6%       8.9%    10.4%
+Poland           5.4%     2.0%       7.4%            6.9%       7.1%     8.1%
+Russia           4.9%     2.8%       7.7%            6.7%       7.0%     7.4%
+Hungary          4.5%     1.3%       5.8%            5.5%       5.7%     6.8%
+Germany          3.7%     3.7%       7.4%            6.2%       6.7%     5.6%
+Greece           3.4%     1.4%       4.8%            4.2%       4.3%     5.1%
+Italy            0.6%     0.3%       0.9%            0.8%       0.8%     0.9%

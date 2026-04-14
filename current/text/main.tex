@@ -2,6 +2,9 @@
 \templatetype{pnasresearcharticle}
 
 \usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{aiorange}{RGB}{255,165,0}
+\newenvironment{ai_text}{\color{aiorange}}{}
 
 \begin{document}
 \title{From Brzezinski to Brzezinski: How 20th Century Immigrants Didn’t
@@ -56,6 +59,19 @@
 \thispagestyle{firststyle}
 \abscontent
 
+\makeatletter
+\noindent
+\colorbox{pnasblueback}{\parbox{\dimexpr\columnwidth-2\fboxsep}{%
+  \vskip4pt
+  \sffamily\fontsize{8}{10}\selectfont
+  \textbf{Significance Statement}\par\vskip2pt
+  \@significancestatement
+  \vskip4pt
+}}
+\global\let\@significancestatement\@undefined
+\makeatother
+\vskip10pt
+
 In the past, Marilyn Monroe was born Norma Jeane Mortenson, Kirk
 Douglas was born Issur Danielovitch, Howard Cosell was born Howard
 Cohen, and even Pat Benatar was born Patricia Mae Andrzejewski. Yet,
@@ -97,11 +113,11 @@ population-level unknown.\footnote{Journalistic and genealogical
 % Journalistic accounts point to ``Nineteenth century emigrants from Ireland to Britain and North America attempted to make their names appear as   white, Anglo-Saxon and protestant as possible to increase their social standing, reduce the possibility of 
 % racial prejudice and generally disguise their Irish roots in the days when 'No Irish Need Apply' was a familiar    notice in job adverts.'' (LLM hallucination?  "Fear Of Discrimination Saw Paddys And Biddys Decline." ScienceDaily, October 20, 2009. Durham University.         https://www.sciencedaily.com/releases/2009/10/091020203415.htm )
 
-We focus on immigrants from origins that were targeted by nativists
+We focus on immigrants from the largest non-English-speaking origin countries that were targeted by nativists
 and racial theorists of the early 20th century. Specifically, those
 from Eastern Europe, the Mediterranean, and East Asia.  All of these
 groups are seen as examples of assimilation over the course of the
-20th century, inspiring a whole genre of histories of the form ``how the
+20th century, inspiring a whole panoply of histories of the form ``how the
 ... became white'' \cite{ignatiev1995irish, brodkin1998whiteness, roediger2005working}.
 
 A large literature has documented the change in first names
@@ -124,7 +140,11 @@ Security (voting rolls, passports, driver's license).
 % nominally linked administrative data, increasingly used for economic,
 % social, and historical research.
 
-Asian and Middle Eastern immigrants had a history of legal exclusion
+The European immigrants in our study --- from Eastern Europe, the
+Mediterranean, and Germany --- faced nativist hostility and were
+classified as racially inferior by contemporary theorists, but were not
+subject to formal legal exclusion.  Asian and Middle Eastern immigrants
+had a history of legal exclusion
 and discrimination---at the center of the judicial record on
 citizenship and race---which gave them powerful incentives to obscure
 their origins through name changes. Yet because face-to-face contact
@@ -138,7 +158,7 @@ between assimilationist and ethnic-retention theories.  Our findings
 -- that the vast majority, even of those with the most
 foreign-sounding names, did not try to conceal their foreign origins
 -- are broadly supportive of the idea that most immigrants either did
-not feel the need to hide their foreign origins and did not see the
+not feel the need to hide their foreign origins or did not believe the
 gain from doing so to be worth it.
 
 % The ``uprooted'' immigrants in
@@ -157,6 +177,47 @@ gain from doing so to be worth it.
 % Our It also suggests that
 % the immigrant experience involves reinvention with out a complete
 % disconnection from one's own experience.  ] for conclusion
+
+\begin{ai_text}
+\subsection*{A Framework for Interpreting Surname Change}
+
+We organize our findings around a simple decision-theoretic framework
+in the identity-economics tradition of Akerlof and Kranton (2000),
+adapted to the surname choice.  A bearer of an ethnically marked
+surname chooses whether to change it by weighing the material gain
+from being read as unmarked against the identity cost of defecting
+from the co-ethnic community.  Formally, change occurs when
+$$
+w_1 p - w_0 \;>\; A B \delta + c,
+$$
+where $w_0$ and $w_1$ are the material payoffs (wages, occupational
+access, safety) to being read as marked and unmarked respectively,
+$p$ is the probability that the name change successfully delivers
+unmarked status given phenotype and other non-name signals, $A$
+weights identity utility against material utility, $B$ is the value
+of co-ethnic belonging (enclave labor market, marriage market, social
+insurance), $\delta$ is the fraction of belonging destroyed by
+changing, and $c$ is the direct cost of change.  The framework draws
+on Fryer and Levitt's (2004) treatment of passing probability in the
+context of distinctive names and on the formal models of ethnic
+identity choice developed by Shayo (2009) and Bisin, Patacchini,
+Verdier, and Zenou (2016).
+
+The framework yields four predictions that structure our empirical
+analysis.  First, surname change should be rare when $p$ is small,
+regardless of the size of $w_1 - w_0$---visible minorities cannot buy
+passing by changing their name alone.  Second, holding $p$ fixed,
+change rates should rise with the ambient cost of remaining marked (a
+fall in $w_0$), which may come from labor-market discrimination,
+exclusion from schools and public accommodations, or categorical
+racial threat.  Third, change should fall with the density and value
+of co-ethnic belonging $B$, predicting lower rates in thick immigrant
+enclaves and higher rates in small, dispersed populations.  Fourth,
+because $c$ captures the cost of formal change specifically, we
+expect a wedge between formal and informal alteration that is largest
+where legal access is weakest.  These predictions guide our
+interpretation of the patterns we document in the SS-5 records below.
+\end{ai_text}
 
 \subsection*{Challenges of measurement}
 
@@ -196,7 +257,7 @@ could have immigrated together and both changed their names.
 % observed changes by about 50 percent. (See methods)
 
 
-To better understand the kinds of changes that occur, we use language
+To better understand the kinds of changes that occur, we use automated language
 classification methods.  First, for those who change their surname, we
 distinguish between {\em ethnic} changes -- those that retain their
 recognizable foreign origin -- and {\em English} changes that hide
@@ -225,8 +286,8 @@ World War 1.
 
 \input{table1}
 
-Most easily recognizable ethnic surnames are kept from father to
-son. Table 1 shows several examples of common ethnic surnames
+Most foreign-born male Social Security applicants report the same
+surname for themselves as for their fathers. Table 1 shows several examples of common ethnic surnames
 (Papadopoulos, Caruso, Rosenberg, Kowalski, and Schmidt) reported as
 father's names in the Social Security applications and the names of
 the son at time of death. In all these examples, the overwhelming
@@ -256,7 +317,11 @@ shepherd). The common Chinese name Wang (often written with the
 character ... meaning ``ruler'' or ``king'') was retained as
 frequently by Chinese immigrants as Schmidt was by German immigrants.
 Finally, the most common Japanese surname, Tanaka, was -- as with most
-Japanese surnames -- never changed from father to son.
+Japanese surnames -- never changed from father to son. Among Japanese
+changers, 29.8 percent adopted the mother's maiden surname --- far
+higher than any other group (Germany 11.1\%, Austria 10.8\%, all others
+below 5 percent) --- likely reflecting the practice of \emph{muko-yōshi},
+in which a man marries into his wife's family and takes her surname.
 
 These examples of common ethnic names reveal (1) that change was rare,
 (2) that most changers were to other ethnic names rather than to
@@ -331,9 +396,9 @@ discrimination is not clearly associated with the level of
 de-ethnification.) Instead, changes seem to be driven by linguistic
 features (difficulty to spell); Most do not )]
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig_hiding_by_division.pdf}
+\includegraphics[width=\columnwidth]{../figures/usa_map_of_english_changing.pdf}
 \caption{Geography of ethnicity-hiding surname changes, 1936--1970.
   The map shows the percentage of immigrants whose surname changed to
   an English-sounding name, by Census division.  Rates are lowest in
@@ -341,7 +406,7 @@ features (difficulty to spell); Most do not )]
   largest (3--5\%) and highest in the South (10--11\%), where immigrants
   were fewer and the racial climate more restrictive.}
 \label{fig:usa_map}
-\end{figure*}
+\end{figure}
 
 Shifts to English-sounding names were rare nationwide, but rarest in
 the Northeast (see Figure~\ref{fig:usa_map}). Only 3.2\% of New England immigrants concealed the

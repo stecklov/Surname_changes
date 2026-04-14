@@ -1,6 +1,84 @@
 # Name Changes Project — TODO
 
-## Session 2026-04-08 (continued): Table 1, manuscript compilation, Figure 1
+## From Josh-Guy zoom call, 2026-04-13
+
+- [ ] Add "century" to first sentence of abstract (abstract mentions
+      "20th century" on lines 23/29 but the opening sentence on line
+      38–40 doesn't anchor the time period)
+- [x] Add Fryer discussion of identity theory / cost-benefit (now in
+      manuscript, lines ~183 ff.)
+- [ ] Get a reference on Black/white passing theory (Fryer & Levitt
+      cited for passing probability, but a standalone ref on racial
+      passing literature is still missing)
+- [ ] Insert legal background emphasizing ease of name changes (draft
+      written — see `name_change_law.md` auto-save in repo root; needs
+      to be recovered from Emacs and condensed for the manuscript)
+- [x] Try map (division map added in commit 57b546a, inserted as
+      Figure~\ref{fig:usa_map}; state-level map also generated)
+
+## Next steps (carried forward, updated 2026-04-14)
+
+### Guy's edits (2026-04-14)
+- [x] Incorporate Guy's April 14 .tex edits (7 changes reviewed, accepted/modified)
+- [x] Fix map figure to use correct version (usa_map_of_english_changing.pdf)
+- [x] Move significance statement to first page, remove duplicate at end
+- [x] Make table span both columns (table*) so it appears inline
+- [ ] Add framework cross-references to Results and Discussion
+      (see `framework_crossref_report.md` for specific locations)
+- [ ] Decide whether to keep or trim Prediction 4 (formal vs. informal
+      change) — not currently testable with the data
+- [ ] Respond to Guy's email comments: (1) theory placement, (2) European
+      transition paragraph, (3) Japanese comment as footnote?, (4) how Jews
+      are identified, (5) Guglielmo sentence strength
+
+### Manuscript text
+- [ ] Update text (lines ~218–238) to reference new Table 1
+      names/counts (Youssef, Wang, Tanaka) and remove "[extend examples]"
+      placeholder. Josh said he will do this himself.
+- [ ] Write text discussing Egypt, China, Japan results from Table 1
+      and Figure 1 (replace "[insert Asian and Middle Eastern]" on ~358).
+- [ ] China contrast case: high mismatch rate but almost all changes
+      to other Chinese surnames — worth highlighting in text.
+- [ ] Iran: discuss only at aggregate level (too few per surname for table).
+- [ ] Remove remaining editorial notes/brackets from manuscript
+      ("[make it easier to understand]" on ~126, etc.).
+- [ ] Remove "LLM hallucination?" note (~101) and verify the
+      ScienceDaily quote (Durham University, Oct 2009).
+
+### Analysis / supplements
+- [ ] Pre-changer adjustment for main results: uniform multiplier of
+      0.5 × English-changer rate. Total hiding = English changers × 1.5.
+- [ ] Supplementary materials: maternal maiden name validation of
+      pre-changers (scripts 10_mother_lname.R). Commit da954c5 added
+      maternal name classification — check how much of this is done.
+- [ ] LLM validation of n-gram classifier (scripts 8, 9): POC done
+      (89% agreement). Could expand to full dataset or incorporate as
+      supplementary robustness check.
+- [ ] Hebrew/Zionist name changes miscategorized as "English changers":
+      DJN holders changing to Hebrew names (SHALOM, GOREN, etc.) are
+      classified as ethnicity-hiding because no Hebrew training corpus
+      exists. Consider adding Hebrew corpus or flagging in text.
+- [ ] Consider adding mortality analysis (script 4) or ZIP3 analysis
+      (script 5) results to the paper.
+
+### Formatting / submission
+- [ ] Get 2025 PNAS template from Overleaf (current cls is v1.45 from
+      2019 — compiles but may differ from submission format).
+
+## Completed
+
+- [x] Build Table 1 with 8 illustrative surnames (2026-04-08)
+- [x] Make main.tex compilable with PNAS template (2026-04-08)
+- [x] Add Figure 1 stacked bar chart (2026-04-08)
+- [x] Fill in celebrity birth names in intro (2026-04-08)
+- [x] Add bibliography / wire up name_change.bib (commit 9bb4880)
+- [x] Integrate Guy's edits up to Results section (commit 4394be6)
+- [x] Unify category labels (commit 10a8310)
+- [x] Add division map to manuscript (commit 57b546a)
+- [x] Add maternal name classification (commit da954c5)
+- [x] Shorten BSI equation to fit column width (commit 7813a5b)
+
+## Session log: 2026-04-08
 
 ### What we did
 - Built Table 1 (`text/table1.tex`) with 8 illustrative surnames from
@@ -20,78 +98,14 @@
   Douglas, Cosell, Benatar, Brzezinski).
 - Fixed ~40 typos throughout manuscript.
 - Updated Stecklov affiliation to UBC.
-
-### Completed from previous next-steps
-- [x] Decide which names for Table 1 (chose 8 names, dropped Iran)
-- [x] Decide on table format (3-column: no change / retaining / hiding)
-- [x] Format as LaTeX table
-- [x] Year cutoffs match: table uses many_countries 1936–1970 data
-
-### Next steps
-- [ ] Update manuscript text (lines ~218–238) to reference new Table 1
-      names/counts (Youssef, Wang, Tanaka) and remove "[extend examples]"
-      placeholder. User said they will do this themselves.
-- [ ] Write text discussing Egypt, China, Japan results from Table 1
-      and Figure 1 (replace "[insert Asian and Middle Eastern]" on ~271).
-- [ ] China contrast case: high mismatch rate but almost all changes
-      to other Chinese surnames — worth highlighting in text.
-- [ ] Iran: discuss only at aggregate level (too few per surname for table).
-- [ ] Add bibliography (name_change.bib exists but not yet wired up).
-- [ ] Consider adding mortality analysis (script 4) or ZIP3 analysis
-      (script 5) results to the paper.
-- [ ] Hebrew/Zionist name changes miscategorized as "English changers":
-      DJN holders changing to Hebrew names (SHALOM, GOREN, SHAVIT,
-      TORIM, CARMELI, GIL) are classified as ethnicity-hiding because
-      no Hebrew training corpus exists. These are really a distinct
-      category. Consider adding Hebrew corpus or flagging in text.
-- [ ] Remove editorial notes/brackets from manuscript ([cite], [make it
-      easier to understand], etc.).
-- [ ] Remove "LLM hallucination?" note and verify the ScienceDaily quote.
-- [ ] Get 2025 PNAS template from Overleaf for final formatting (current
-      cls is v1.45 from 2019 — works but may differ from submission format).
-- [ ] Pre-changer adjustment for main results: use a uniform multiplier
-      of 0.5 × English-changer rate to estimate pre-changers for all
-      origins. Total hiding = English changers × 1.5. This is generous
-      (errs on the high side) and avoids origin-specific tuning.
-- [ ] Supplementary materials: maternal maiden name validation of
-      pre-changers. Show the bounds table (scripts 10_mother_lname.R)
-      demonstrating that 0.5 is reasonable for most origins, slightly
-      low for Germany (cognate/translation effect inflates pre-hidden),
-      slightly high for Hungary (linguistic distance means changes show
-      up as mismatches not pre-hidden). Iran/Egypt pre-hidden mostly
-      non-ethnic births. Main findings robust to any reasonable choice.
-- [ ] LLM validation of n-gram classifier (scripts 8, 9): POC done on
-      Table 1 names (89% agreement, 3-category scheme) and 1150
-      pre-hidden/no-change names. Could expand to full dataset or
-      incorporate as supplementary robustness check.
-
-## Session 2026-04-08: Illustrative examples table for many_countries
-
-### What we did
-- Found the original Table 1 (illustrative name change examples) at
-  `berkeley/selected_names_table.txt` — Papadopoulus, Caruso, Rosenberg,
-  Kowalski, Schmidt with retention rates and change categories.
-- Wrote `many_countries/example_names_table.R` to generate analogous
-  examples for all 12 countries in the many_countries analysis, including
-  the new origins: Iran, Egypt, Japan, China.
-- Ran it and reviewed results (full output in the R script's console output).
-- Pinpointed why PAPADOPOULOS N differs across pipelines:
-  **year cutoff** is the main driver (berkeley uses 1936–1960, many_countries
-  uses 1936–1970, code/bunmd_for_name_change_2.csv uses 1936–1990).
-  Secondary factor: many_countries maps "Turkey Greece" (bpl=43320) into Greece.
+- Wrote `many_countries/example_names_table.R` for all 12 countries.
+- Pinpointed why PAPADOPOULOS N differs across pipelines: year cutoff
+  is the main driver (berkeley 1936–1960 vs. many_countries 1936–1970).
 
 ### Key findings from example_names_table.R
-- **Iran**: Cell sizes too small for individual-name table (max N=4–5 per surname).
-  Must discuss at aggregate level only.
-- **Egypt**: Small but usable (N=6–22). IBRAHIM (59% retained), BOUTROS (71%),
-  GUIRGUIS (43%) — changers mostly go to other Arabic/Coptic names.
-  BOUTROS→PETERS and GUIRGUIS→GEORGE are translation examples.
-  Egyptian Jewish names (MIZRAHI 92%, HARARI 71%) also present.
-- **Japan**: Small cells (N=8–19) but very high retention. TANAKA 100%,
-  SAITO 100%, SATO 100%. Virtually zero Anglicization. When changes
-  occur, destinations are other Japanese names.
-- **China**: Best data among new countries (N up to 869). WONG 90%,
-  LEE 95%, CHAN 92%. Changers almost exclusively go to other Chinese
-  surnames. Near-zero ethnicity hiding. WANG→PRINCE (1 case) and
-  WANG→KOENIG (1 case — German for "king", possible translation of 王).
-- European origins match the original Table 1 patterns.
+- **Iran**: Cell sizes too small for individual-name table (max N=4–5).
+- **Egypt**: Small but usable (N=6–22). Translation examples:
+  BOUTROS→PETERS, GUIRGUIS→GEORGE.
+- **Japan**: Very high retention (TANAKA/SAITO/SATO all 100%).
+- **China**: Best data among new countries (N up to 869). Changers go
+  to other Chinese surnames. Near-zero ethnicity hiding.
