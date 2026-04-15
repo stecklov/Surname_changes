@@ -181,43 +181,56 @@ gain from doing so to be worth it.
 \begin{ai_text}
 \subsection*{A Framework for Interpreting Surname Change}
 
-We organize our findings around a simple decision-theoretic framework
-in the identity-economics tradition of Akerlof and Kranton (2000),
-adapted to the surname choice.  A bearer of an ethnically marked
-surname chooses whether to change it by weighing the material gain
-from being read as unmarked against the identity cost of defecting
-from the co-ethnic community.  Formally, change occurs when
-$$
-w_1 p - w_0 \;>\; A B \delta + c,
-$$
-where $w_0$ and $w_1$ are the material payoffs (wages, occupational
-access, safety) to being read as marked and unmarked respectively,
-$p$ is the probability that the name change successfully delivers
-unmarked status given phenotype and other non-name signals, $A$
-weights identity utility against material utility, $B$ is the value
-of co-ethnic belonging (enclave labor market, marriage market, social
-insurance), $\delta$ is the fraction of belonging destroyed by
-changing, and $c$ is the direct cost of change.  The framework draws
-on Fryer and Levitt's (2004) treatment of passing probability in the
-context of distinctive names and on the formal models of ethnic
-identity choice developed by Shayo (2009) and Bisin, Patacchini,
-Verdier, and Zenou (2016).
+A framework formalizing the decision to retain or change a last name
+is useful for interpreting the patterns we observe in the SS-5
+records. For this, we combine Goffman's ideas about ``marked'' and
+``unmarked'' social categories with Akerlov and Kranton's
+economics-inspired models of identity choice can be combined.  Our
+framework also draws on Fryer and Levitt's (2004) treatment of passing
+probability in the context of distinctive names for Black Americans
+and on the formal models of ethnic identity choice developed by Shayo
+(2009) and Bisin, Patacchini, Verdier, and Zenou (2016).
 
-The framework yields four predictions that structure our empirical
+We imagine that an immigrant with an an ethnically marked surname
+chooses whether to change it by weighing the material, psychological,
+and social costs and benefits.  Formally, change occurs when
+$$
+w_1 p - w_0 \;>\;  B \delta + c,
+$$
+where $w_0$ and $w_1$ are material payoffs (wages, occupational access,
+safety) to being read as marked and unmarked respectively, $p$ is the
+probability of ``passing'' as unmarked given appearance, accent, and other
+non-name signals, $B$ is the identity value of co-ethnic belonging,
+both the subjective psychological benefits and the objective (e.g.,
+network) effects, $\delta$ is the fraction of belonging destroyed by
+changing the last name, and $c$ is the transaction cost of change in
+terms of the time, energy, and expenses it takes to change one's name,
+net of the day-to-day challenges of retaining an ethnic name.  
+
+The framework yields several predictions that structure our empirical
 analysis.  First, surname change should be rare when $p$ is small,
-regardless of the size of $w_1 - w_0$---visible minorities cannot buy
-passing by changing their name alone.  Second, holding $p$ fixed,
-change rates should rise with the ambient cost of remaining marked (a
-fall in $w_0$), which may come from labor-market discrimination,
-exclusion from schools and public accommodations, or categorical
-racial threat.  Third, change should fall with the density and value
-of co-ethnic belonging $B$, predicting lower rates in thick immigrant
-enclaves and higher rates in small, dispersed populations.  Fourth,
-because $c$ captures the cost of formal change specifically, we
-expect a wedge between formal and informal alteration that is largest
-where legal access is weakest.  These predictions guide our
-interpretation of the patterns we document in the SS-5 records below.
-\end{ai_text}
+regardless of the size of $w_1 - w_0$--- because for visible
+minorities, changing a name does not allow them to ``pass.''.  Second,
+holding $p$ fixed, change rates should rise with the cost of remaining
+marked (a fall in $w_0$), which may come from labor-market
+discrimination, exclusion from schools, or categorical racial threat.
+Third, change should fall with the density and value of co-ethnic
+belonging $B$, predicting lower rates in thick immigrant enclaves and
+higher rates in small, dispersed populations.  Fourth, independent of
+their ethnic signa., name change rates should be higher for names that
+have high day-to-day transaction costs (e.g., long names or names one
+has to spell out repeatedly), lowering the net transaction cost $c$ of
+changing a name.
+
+The framework is meant to be explanatory, not predictive. For example,
+it doesn't tell us whether Japanese immigrants are expected to change
+their names less frequently than Polish immigrants. But if we observe
+lower change rates among the Japanese, the model shows that this could
+be because of lower $p$ (ability to pass as ``white'') rather than
+being evidence of different levels of labor market
+discrimination ($w_1 - w_0$).
+
+
 
 \subsection*{Challenges of measurement}
 
@@ -229,13 +242,14 @@ changes, because there is no reliable way to link individuals that
 does not rely on using names as keys.
 
 Historians studying name changes typically rely on official records of
-legal name changes \cite{fermaglich2018rosenberg}. However, a feature of American
-law is that legal name changes are not required and it is thought that
-the vast majority of name changes that did occur were not recorded
-\cite{fermaglich2018rosenberg, baker2021legalname}. Thus, studies of legal proceedings don't allow the
-measurement of name-change rates both because many changers did not go
-to court and because they lack information on all those who chose to
-keep their names.
+legal name changes \cite{fermaglich2018rosenberg}. However, a feature
+of American law is that legal name changes are not required and it is
+thought that the vast majority of name changes that did occur were not
+recorded \cite{fermaglich2018rosenberg, baker2021legalname}. Thus,
+studies of legal proceedings don't allow the measurement of
+name-change rates both because many changers did not go to court and
+because they lack information on all those who chose to keep their
+names.
 
 
 The key to measuring name change rates is to have a recording of every
@@ -257,15 +271,18 @@ could have immigrated together and both changed their names.
 % observed changes by about 50 percent. (See methods)
 
 
-To better understand the kinds of changes that occur, we use automated language
-classification methods.  First, for those who change their surname, we
-distinguish between {\em ethnic} changes -- those that retain their
-recognizable foreign origin -- and {\em English} changes that hide
-foreign origins. (Papadopoulos to Pappas would be an {\em ethnic}
-change, whereas Papadopoulos to Pope would be an {\em English}
-change.) Second, for matched father-son names, we use similar methods
-to determine the frequency of name changes that we don't observe
-directly. Details are given in the methods section.
+We use automated language classification methods to understand the
+kinds of changes that occur and to estimate the changes we don't
+observe because both father and son names changed together.  For those
+who change their surname, we distinguish between {\em ethnic} changes
+-- those that retain their recognizable foreign origin -- and {\em
+  English} changes that hide foreign origins. (Papadopoulos to Pappas
+would be an {\em ethnic} change, whereas Papadopoulos to Pope would be
+an {\em English} change.) Our approach uses a name-frequency methods
+for common names and n-gram methods for rare names.  For matched
+father-son names, we use similar methods to determine the frequency of
+name changes that we don't observe directly. Details are given in the
+methods section.
 
 \section*{Results}
 
@@ -276,125 +293,129 @@ by the nativist animosity and racial theories of genetic
 inferiority. We also include German immigrants (Germany and Austria),
 who were subject to anti-German hostility from the world wars.
 
-We chose these origins because they are non-English
-speaking and are among the most common immigrant origins for that
-time. Austria, Hungary, Poland and Russia have a large share of Jewish
-immigrants; Italy and Greece are included because Southern European
-immigrants were stigmatized in many racial typologies of the time;
-Germany is interesting because of anti-German sentiment beginning with
-World War 1.
+% We chose these origins because they are non-English
+% speaking and are among the most common immigrant origins for that
+% time. Austria, Hungary, Poland and Russia have a large share of Jewish
+% immigrants; Italy and Greece are included because Southern European
+% immigrants were stigmatized in many racial typologies of the time;
+% Germany is interesting because of anti-German sentiment beginning with
+% World War 1.
 
 \input{table1}
 
-Most foreign-born male Social Security applicants report the same
-surname for themselves as for their fathers. Table 1 shows several examples of common ethnic surnames
-(Papadopoulos, Caruso, Rosenberg, Kowalski, and Schmidt) reported as
-father's names in the Social Security applications and the names of
-the son at time of death. In all these examples, the overwhelming
-majority of individuals retained their ethnic names. Those changes
-that did occur were largely to other ethnic names (Pappas, Papas, and
-Parris) rather than entirely de-ethnicized (Patterson and
-Pope). Caruso, a name well known because of the opera singer and
-presumably relatively easy to spell, was only changed once to the
-de-ethnicized Carr.  Rosenberg, a name not only associated with
-Jews but also with the notoriety of convicted Russian spies Ethel and
-Julius Rosenberg, was rarely changed and more likely to be changed to
-a recognizably Jewish name (Rosen, Berg) rather than the de-ethnicized
-name (Ross, Roen). Among German immigrants, more than 90\% of Schmidts
-retained their last names, with only 2\% changing to Smith. Some
-surname changes were the adoption of maternal surnames such as
-Schmidt/Elsner and Schmidt/Grundgeiger; but neither of these changes
-appears motivated by hiding one's ethnic origin.  A feature of
-de-ethnicizing change is that, with the exception of Thongyoo, almost
-all of the examples tend to retain the first letter of the original
-name. Egyptian names changed frequently, but this appears to be the
-practice of taking a father's given name as the son's last name,
-rather than any attempt to conceal ethnic origins. The one name
-classified as an English-change (Maray) appears to be a mistake by
-our n-gram method. Although the name could reasonably be interpreted
-as English, it is more likely to be a translation of ... (Arabic for
-shepherd). The common Chinese name Wang (often written with the
-character ... meaning ``ruler'' or ``king'') was retained as
-frequently by Chinese immigrants as Schmidt was by German immigrants.
-Finally, the most common Japanese surname, Tanaka, was -- as with most
-Japanese surnames -- never changed from father to son. Among Japanese
-changers, 29.8 percent adopted the mother's maiden surname --- far
-higher than any other group (Germany 11.1\%, Austria 10.8\%, all others
-below 5 percent) --- likely reflecting the practice of \emph{muko-yōshi},
-in which a man marries into his wife's family and takes her surname.
+The general pattern in the SS-5 applications is that even the most
+ethnic-sounding names are usually retained -- and that when changes
+occur they only rarely mask ethnic origins.
 
-These examples of common ethnic names reveal (1) that change was rare,
-(2) that most changers were to other ethnic names rather than to
-English names, and (3) those who did change to English names did so in
-a way that retained a linguistic connection to their original name.
+Table 1 illustrates this by showing name retention for common last
+names, by national origin.  Those changes that did occur were largely
+to other ethnic names (Pappas, Papas, and Parris) rather than entirely
+de-ethnicized (Patterson and Pope). Caruso, a name well known because
+of the opera singer and presumably relatively easy to spell, was only
+changed once to the de-ethnicized Carr.  Rosenberg, a name 
+associated with Jews and notoriusly with convicted Russian
+spies Ethel and Julius Rosenberg, was rarely changed, and more likely
+to be changed to a recognizably Jewish name (Rosen, Berg) rather than
+the de-ethnicized name (Ross, Roen). Among German immigrants, more
+than 90\% of Schmidts retained their last names, with only 2\%
+changing to Smith. Some surname changes were the adoption of maternal
+surnames such as Schmidt/Elsner and Schmidt/Grundgeiger; but neither
+of these changes appears motivated by hiding one's ethnic origin.  A
+feature of de-ethnicizing change is that, with the exception of
+Thongyoo, almost all of the examples tend to retain the first letter
+of the original name.
+
+Egyptian names changed frequently, but this appears to be the practice
+of taking a father's given name as the son's last name, rather than
+any attempt to conceal ethnic origins. The one name classified as an
+English-change (Maray) appears to be a mistake by our n-gram
+method. Although the name could reasonably be interpreted as English,
+it is more likely to be a translation of ... (Arabic for
+shepherd).
+
+The common Chinese name Wang (often written with the character
+... meaning ``ruler'' or ``king'') was retained as frequently by
+Chinese immigrants as Schmidt was by German immigrants.  The most
+common Japanese surname, Tanaka, was -- as with most Japanese surnames
+-- never changed from father to son.\footnote{ Among Japanese
+  changers, 29.8 percent adopted the mother's maiden surname --- far
+  higher than any other group (Germany 11.1\%, Austria 10.8\%, all
+  others below 5 percent) --- likely reflecting the practice of
+  \emph{muko-yōshi}, in which a man marries into his wife's family and
+  takes her surname.}
+
+% The low rate of Asian surname changes,
+% surprising based on the linguistic distance from English, and enormity
+% of discrimination, is consistent with the low payoff to a name change
+% for visible minorities, for whom a name change was not enough to
+% ``pass'' as ethnically unmarked.
+
+TODO: insert a comment on our classificaiton procedure and how this plays out in the table 
+
+% These examples of common ethnic names reveal (1) that change was rare,
+% (2) that most changers were to other ethnic names rather than to
+% English names, and (3) those who did change to English names did so in
+% a way that retained a linguistic connection to their original name.
 
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{../figures/many_countries_bar.pdf}
 \caption{Last name changes among immigrants to the U.S., 1936--1970.
-  Countries are ordered by the rate of ethnicity-hiding surname
-  changes (red bars, shown at right).  The vertical black line marks
-  the raw father--son mismatch rate.  The large dark green bars show
-  that the vast majority of immigrants kept their ethnic surname
-  unchanged.}
+  Countries are ordered by the rate of de-ethnicizing surname
+  changes (red bars; adjusted rate shown at right).  The English-changer
+  rate is multiplied by 1.5$\times$ to account for estimated
+  pre-changers.  The large dark green bars show that the vast majority
+  of immigrants kept their ethnic surname unchanged.}
 \label{fig:bar}
 \end{figure*}
 
-
-\section*{josh's edits up to here}
-
-
-We now turn from examples to population-level estimates. The
-frequencies and type of name changes for the entire population of
-immigrants from the 12 origin countries are shown in
-Figure~\ref{fig:bar}.  The figure is ordered from the highest rates of
-ethnic name retention (Italy 98.9\%) to the lowest (Austria
-89.1\%). Retention is defined as reporting exactly the same (ethnic)
-name as one's father's or as reporting a changed name that is still
-classified as distinctively ethnic. The estimated fraction of
-immigrants who concealed their ethnic background is given by the sum
-of the two red bars, solid indicating surname changes to a name that
-is classified as ``English'' and shaded indicating reporting the
-identical name as one's father but one that is classified as
-``English.''
+We now turn from these specific examples to population-level
+estimates. The frequencies and type of name changes for the entire
+population of immigrants from the 11 origin countries are shown in
+Figure~\ref{fig:bar}.  The figure is ordered by the adjusted rate of
+de-ethnicizing surname changes (red bars).  Retention is defined
+broadly as either having an unchanged ethnic name or changing from one
+ethnically-recognizable name to another.  The estimated fraction of
+immigrants who concealed their ethnic background is given by the red
+bar, which inflates the observed English-changer rate by
+1.5$\times$ to account for pre-changers---individuals who report
+identical father and son surnames but whose names are classified as
+English.
 
 These results in Figure 1 are for the complete population of
-immigrants in the Social Security application files. This analysis
-also accounts for the potential undercounting of surname change
-induced by the reporting of a changed name for both father and
-son. This fuller analysis reveals a similar result for surname change
-as we saw in the selected examples: the most common behavior was for
-immigrants to retain their surnames; and those that changed their
-names more often than not did so to another ethnically recognizable
-name.
+immigrants in the Social Security application files. This fuller
+analysis reveals a similar result for surname change as we saw in the
+selected examples: the most common behavior was for immigrants to
+retain their surnames; and those that changed their names more often
+than not did so to another ethnically recognizable name.
 
-There are some differences between groups.  The highest retention is
-for Italian-born immigrants, with a retention rate of 98.9\%, this is
-even higher than for the less stigmatized group of immigrants born in
-the Netherlands (95.7\%). Greek immigrants were most likely to change
-the spelling of their surname, but most of these changes were still
+The highest retention is for Italian-born immigrants, with a retention
+rate of 99.1\%. Greek immigrants were most likely to change the
+spelling of their surname, but most of these changes were still
 recognizably Greek in origin. Jewish immigrants were a large share of
 immigrants from Hungary, Poland, Russia, and Austria. These origins
 tended to have higher rates of de-ethnicizing surname changes, but
 even among these origins, about 90\% of immigrants retained ethnic
-surnames.  German immigrants were unexceptional. [insert Asian and Middle Eastern]
+surnames.  German immigrants were---contrary to the expectations of
+anti-German public sentiment---unexceptional. The
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{../figures/many_countries_time_trend_bar.pdf}
-\caption{Name change categories over time, 1936--1970.  Left panel
-  shows unadjusted proportions; right panel adjusts for origin
-  composition, age at first application, and the share of
-  distinctively Jewish names (DJN) using a multinomial model.  The
-  decline in English changers over time is visible in both panels.}
-\label{fig:trend}
-\end{figure*}
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=\textwidth]{../figures/many_countries_time_trend_bar.pdf}
+% \caption{Name change categories over time, 1936--1970.  Left panel
+%   shows unadjusted proportions; right panel adjusts for origin
+%   composition, age at first application, and the share of
+%   distinctively Jewish names (DJN) using a multinomial model.  The
+%   decline in English changers over time is visible in both panels.}
+% \label{fig:trend}
+% \end{figure*}
 
-[For discussion (the rank on the racial hierarchy / degree of
-discrimination is not clearly associated with the level of
-de-ethnification.) Instead, changes seem to be driven by linguistic
-features (difficulty to spell); Most do not )]
+% [For discussion (the rank on the racial hierarchy / degree of
+% discrimination is not clearly associated with the level of
+% de-ethnification.) Instead, changes seem to be driven by linguistic
+% features (difficulty to spell); Most do not )]
+
 
 \begin{figure}[t]
 \centering
