@@ -27,8 +27,8 @@ tab[, pct_hiding_adj := pct_hiding_raw * 1.5]
 ## Non-changers = remainder
 tab[, pct_nonchangers := 100 - pct_retaining - pct_hiding_adj]
 
-## Sort by adjusted hiding rate (ascending for horizontal bars)
-tab <- tab[order(pct_hiding_adj)]
+## Sort by adjusted hiding rate (descending so highest retention is at top)
+tab <- tab[order(-pct_hiding_adj)]
 
 cat("\n=== Figure 1 data (1.5x adjusted) ===\n")
 cat(sprintf("%-14s %7s %12s %12s %12s\n",
