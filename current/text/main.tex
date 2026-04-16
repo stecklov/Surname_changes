@@ -3,6 +3,8 @@
 
 \usepackage{booktabs}
 \usepackage{xcolor}
+\definecolor{aiorange}{RGB}{255,165,0}
+\newenvironment{ai_text}{\color{aiorange}}{}
 
 \begin{document}
 \title{From Brzezinski to Brzezinski: How 20th Century Immigrants Didn’t
@@ -450,8 +452,62 @@ lessened motivations for hiding White ethnic origins.
 
 In order to better understand the role of individual-level and local
 context, we analyze names held by the foreign born and the children of
-immigrants in the 1930 Census.
+immigrants in the 1930 Census. Reports in the Census are spoken to an
+enumerator rather than written down by the respondent in the Social
+Security application, and so we are not measuring exactly the same
+``presentation of self'' \cite{goffman1959presentation}. However, the
+Census allows us to measure the ethnic and racial composition of the
+place in which the respondent lives as well as the respondent's
+occupational status.
 
+\begin{ai_text}
+Table~\ref{tab:regression} reports odds ratios from a logistic
+regression predicting whether a male household head from one of our 11
+origin groups holds an English-sounding surname in the 1930 Census.
+About 20\% of these men have names classified as English-sounding ---
+substantially higher than the 5\% rate of ethnicity-concealing changes
+observed in the SS-5 records. Part of this gap likely reflects
+enumerator transcription: census takers may have recorded anglicized
+versions of names that the respondent would have written differently
+on a form.
+
+\input{tab_logit}
+
+The strongest predictor of holding an English-sounding name is the
+local concentration of co-ethnics. Moving from the lowest to the
+highest percentile of county co-ethnic share reduces the odds of
+anglicization by 35\% (OR~=~0.65). This is consistent with the
+geographic pattern in Figure~\ref{fig:usa_map}: the immigrant-dense
+Northeast had the lowest rates of English-sounding names, while the
+South --- where immigrants were few and scattered --- had the highest.
+
+Generational differences are also evident. Second-generation men have
+29\% higher odds (OR~=~1.29) of holding an English-sounding name than
+first-generation immigrants, and the 1.5 generation is intermediate
+(OR~=~1.13). Urban residence is associated with modestly lower odds
+(OR~=~0.93), again likely reflecting the co-ethnic density of
+immigrant neighborhoods in cities.
+
+Occupation matters, but not in the way that a simple socioeconomic
+gradient would suggest. Workers in public-facing occupations ---
+sales, clerical, professional, and managerial roles --- have 8\%
+higher odds of anglicization (OR~=~1.08) than those in manual or
+agricultural work. When occupational income score is included
+alongside the public-facing indicator, the income effect disappears
+entirely (not shown), suggesting that the relevant dimension of
+occupation is social visibility rather than economic status.
+
+The county-level share of Black residents is negatively associated
+with English-sounding names (OR~=~0.91), conditional on state fixed
+effects. This is the opposite of what a ``racial threat'' hypothesis
+would predict. One interpretation is that in counties with a larger
+Black population, the white/non-white boundary was more salient than
+ethnic distinctions among whites, reducing the incentive to conceal
+European origins. The share of foreign-born residents in the county
+has no independent effect (OR~=~1.01), confirming that it is
+specifically co-ethnic concentration that matters rather than
+immigrant density in general.
+\end{ai_text}
 
 
 
