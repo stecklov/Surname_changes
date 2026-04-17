@@ -1,0 +1,155 @@
+1.  I will say the last time I read this today, I felt the intro – para
+    2 – 5 – sort of felt like the story got a bit lost. Para 1 is good
+    but then it feels like it gets technical too fast. I recall our pnas
+    went right to results. True they’re in our abstract. Anyhow, here’s
+    my suggestion:
+
+Current: para 1 ends with “…what it means to “become American”? Feels a
+bit weak? Also, paragraph 2 is dry rather than punching up with the
+results?
+
+Revise: add a new para 2:
+
+Our findings show that the Brzezinskis were always the rule, not the
+exception. Using Social Security application records that report
+parental names — newly available at the population level — we track
+surname transmission across generations for European, Middle Eastern,
+and Asian immigrants of the early to mid-20th century. More than 80
+percent of immigrants kept their surnames intact. Of those who changed,
+most made spelling simplifications that preserved the ethnic signal.
+Only about 5 percent of all immigrants adopted names that hid their
+foreign origins — and of those that did change most kept names that
+continued to connect them to their origins.
+
+2.  
+
+Current: Our approach here is to focus on immigrants from the largest
+non-English-speaking origin countries that were targeted by nativists
+and racial theorists of the early 20th century. Specifically, those from
+Eastern Europe, the Mediterranean, and East Asia. All of these groups
+are seen as examples of assimilation over the course of the 20th
+century, inspiring a series of histories of the form ``how the ...
+became White.''
+
+The European immigrants in our study --- from Eastern Europe, the
+Mediterranean, Germany --- faced nativist hostility and were classified
+as racially inferior by contemporary theorists, but were not subject to
+formal legal exclusion. Asian and Middle Eastern immigrants had a
+history of legal exclusion and discrimination---at the center of the
+judicial record on citizenship and race---which gave them powerful
+incentives to obscure their origins through name changes.
+
+3.  
+
+Revise (combined two paragraphs to reduce repetition): Our approach here
+is to focus on immigrants from the largest non-English-speaking origin
+countries that were targeted by nativists and racial theorists of the
+early 20th century. This includes immigrants from Eastern Europe, the
+Mediterranean, Germany who faced nativist hostility and were classified
+as racially inferior by contemporary theorists, but were not subject to
+formal legal exclusion. All of these groups are seen as examples of
+assimilation over the course of the 20th century, inspiring a series of
+histories of the form ``how the ... became White.'' Our study also
+includes Asian and Middle Eastern immigrants who had a history of legal
+exclusion and discrimination---at the center of the judicial record on
+citizenship and race---which gave them powerful incentives to obscure
+their origins through name changes.
+
+4.  
+
+Current: We use a simple framework to formalize…
+
+Revise: We employ a simple framework to formalize …
+
+5.  
+
+Current and Revise: I feel the attribution of the theory to Shayo, Bisin
+et al, might be going a bit far. Add them as references. End the
+sentence with “…formal models of ethnic identity choice.”
+
+6.  
+
+Current: However, concordance of names, (e.g., ``Smith'' for father and
+son) does not necessarily mean there was no name change, as father and
+son could have immigrated together and both changed their names.
+
+Revise: However, concordance of names, (e.g., ``Smith'' for father and
+son) does not necessarily mean there was no name change, as father and
+son could have immigrated together and both changed their names or an
+adult son may be reporting their father’s name in an American manner,
+regardless of whether the father also changed.
+
+7.  
+
+Current: The general pattern in the SS-5 applications is that even the
+most ethnic-sounding names are usually retained --- and that when
+changes occur they only rarely mask ethnic origins.
+
+Revise: The SS-5 applications clearly show that even the ….
+
+8.  
+
+Current: … , which illustrates retention and change for the selected
+common names, by national origin.
+
+Revise: …, which illustrates retention and change for selected common
+names, from several of our origin groups.
+
+9.  
+
+Current and Revise: where you first mention Scrabble scores in the
+regressions, we need to cite Biavaschi, Costanza, Corrado Giulietti, and
+Zahra Siddique. "The Economic Payoff of Name Americanization." Journal
+of Labor Economics (2017), Vol. 35, No. 1.
+
+10. 
+
+Current and Revise: discussion starts and mentions first names. We could
+easily verify this rather than just say it. Say show ENI of immigrants
+and their fathers FNAME.
+
+11. 
+
+Current: Another is that for Asians and for those that retained their
+accents,…
+
+Revise: Not sure what you mean? Retained their accents? You mean
+retained their ethnic distinctiveness more broadly? Dress, language,
+habits? Just accents???
+
+12. 
+
+Current and Revise: The discussion is really now good now! Only think
+that I felt missing in the last two paragraphs was that I expected to
+return to the colour line argument. That was along the lines of “it was
+enough to just not be black…”.
+
+13. 
+
+Current: Many surnames are rare or even unique.
+
+Revise: Complicating our use of the frequency distribution of names is
+that in contract to first names, many surnames are rare or even unique.
+
+🡪 here’s a good citation for this point: Tzioumis, Konstantinos.
+"Demographic aspects of first names." Scientific data 5, no. 1 (2018).
+
+14. 
+
+Current and Revise: Add keyword “Assimilation”
+
+15. 
+
+Current: Rate of de-ethnicizing surname in title of Figure 1.
+
+Revise: Rate of English changers of surnames.
+
+16. 
+
+Current; Abramitzky citation from 2020 AEA proceedings.
+
+Revise:  R. Abramitzky, L. Boustan, K. Eriksson, Do immigrants
+assimilate more slowly today than in the past? American Economic Review:
+Insights 2(1), 125–141 (2020).
+
+17. 

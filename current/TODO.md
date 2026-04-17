@@ -32,6 +32,11 @@
       are identified, (5) Guglielmo sentence strength
 
 ### Manuscript text
+- [ ] Create color-line tension in intro and resolve in conclusion.
+      Conclusion paragraph (\"Returning to the color line with which we
+      began...\") added 2026-04-17 per Guy #12, but currently references
+      a color-line setup that isn't yet in the intro. Either plant a
+      color-line sentence in the opening paras or reword the callback.
 - [ ] Update text (lines ~218–238) to reference new Table 1
       names/counts (Youssef, Wang, Tanaka) and remove "[extend examples]"
       placeholder. Josh said he will do this himself.
@@ -44,6 +49,13 @@
       ("[make it easier to understand]" on ~126, etc.).
 - [ ] Remove "LLM hallucination?" note (~101) and verify the
       ScienceDaily quote (Durham University, Oct 2009).
+
+### IPUMS extract
+- [ ] New extract adding CLASSWKR (class of worker: wage/salary vs.
+      self-employed). Test employer discrimination hypothesis: wage
+      workers at large firms had more incentive to anglicize because
+      name was screened by hiring managers. Jews etc. went into
+      self-employment partly to avoid this.
 
 ### Analysis / supplements
 - [ ] Pre-changer adjustment for main results: uniform multiplier of
