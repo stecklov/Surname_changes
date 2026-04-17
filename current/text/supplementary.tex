@@ -1,0 +1,204 @@
+\documentclass[9pt,twocolumn,twoside]{pnas-new}
+\templatetype{pnasresearcharticle}
+
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{aiorange}{RGB}{255,165,0}
+\newenvironment{ai_text}{\color{aiorange}}{}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\begin{document}
+
+\title{Supplementary Materials: From Brzezinski to Brzezinski}
+\author[a]{Joshua R. Goldstein}
+\author[b]{Guy Stecklov}
+\affil[a]{Department of Demography, University of California, Berkeley}
+\affil[b]{Department of Sociology, University of British Columbia}
+
+\section*{S1. Sample Construction in the BUNMD}
+
+The Berkeley Unified Numident Mortality Database \cite{breen2022bunmd}
+contains 49{,}337{,}827 SS-5 administrative records.  From this raw
+file we arrive at our analytic sample through the following steps:
+
+\begin{itemize}
+\item \textbf{Male applicants.} We restrict to men (N = 25{,}769{,}568),
+      who---unlike women---do not typically change surnames at marriage,
+      so a father--son surname mismatch is attributable to a name change
+      rather than to marital naming convention.
+\item \textbf{First application in 1936--1970.} We keep applicants whose
+      first SS-5 application was filed between 1936 and 1970 (N =
+      15{,}386{,}558), covering the period from the inception of the
+      Social Security program through the end of our main analysis
+      window.
+\item \textbf{Complete covariate information.} We require non-missing
+      birthplace, race, residence ZIP code, and parental-name fields,
+      with own surname and both parental surnames at least two
+      characters long (N = 10{,}979{,}458).
+\item \textbf{Foreign-born.} Using the IPUMS birthplace code (BPLD
+      $\ge$ 15{,}000), we restrict to the foreign-born (N = 596{,}280),
+      of whom 568{,}036 remain after small race-based drops (see
+      Table~\ref{tab:bunmd_counts}).
+\end{itemize}
+
+Table~\ref{tab:bunmd_counts} shows how the 568{,}036 foreign-born
+applicants are distributed across countries of birth.  The main
+analysis covers 11 non-English-speaking origins from Europe, the
+Middle East, and Asia (N = 195{,}368), chosen because they were the
+target of 20\textsuperscript{th}-century nativist and racial
+discourses and because each has enough distinctive naming material to
+support an origin-specific $n$-gram classifier.  The remaining
+372{,}668 foreign-born applicants fall into categories that would
+require different methods: Spanish-speaking origins (Mexico, Cuba,
+Philippines), majority-English origins (Canada, England, Ireland),
+small-$N$ European origins for which we did not build $n$-gram profiles
+(Portugal, Czechoslovakia, Netherlands), or multi-ethnic groupings
+(Yugoslavia).  Ireland is partially analyzed in the main text via
+Gaelic prefix drops (O${'}$, Mc, Mac).
+
+\input{../tables/tab_bunmd_counts}
+
+\section*{S2. Census-Based Analysis of Name Americanization}
+
+\subsection*{S2.1 Overview}
+
+To complement our main analysis of name changes using Social Security
+application records (SS-5), we analyze the stock of English-sounding
+surnames among immigrants in the 1930 Census.  The census analysis
+serves two purposes: (1) it provides an independent check on the
+cross-origin patterns found in the SS-5 data, and (2) it allows us to
+examine how individual and contextual characteristics predict having
+an Americanized surname, using covariates not available in the SS-5.
+
+\subsection*{S2.2 Data and Classification}
+
+We use a 5\% public-use sample of the 1930 Census from IPUMS, restricted
+to male household heads.  We identify immigrants from our 11 origin
+countries using birthplace codes and assign generation status:
+generation~1 (foreign-born, arrived after age~16), generation~1.5
+(foreign-born, arrived at age~16 or younger), and generation~2
+(native-born with a foreign-born father from one of our origin countries).
+After filtering, our analytic sample contains 215,134 individuals.
+
+We classify each person's surname using the same hybrid ENI
+(Ethnic Name Index) and $n$-gram method used in the main SS-5
+analysis.  The classification profiles---the frequency tables for the
+ENI and the $n$-gram language models---are built from SS-5 fathers'
+names, which represent pre-migration naming patterns uncontaminated by
+post-arrival name changes.  Each census surname is then classified as
+either ethnic-origin or English-sounding relative to the person's
+origin country.
+
+\subsection*{S2.3 Comparing Census and SS-5 Rates}
+
+The census classifies surnames in a cross-section without observing
+name changes directly.  This contrasts with the SS-5 analysis, where
+we observe both the applicant's own surname and their father's
+surname, allowing us to identify actual changers.  As a result, the
+census measure captures the \textit{stock} of English-sounding
+surnames at a point in time, while the SS-5 measure captures the
+\textit{flow} of name changes over the 1936--1970 application period.
+
+Table~S2 compares the two measures for generation~1 immigrants.  The
+share of English-sounding surnames in the 1930 Census is systematically
+higher than the share of English-changers in the SS-5 data, typically
+by a factor of 2--4.  For example, among German immigrants, 18.7\% of
+census surnames are classified as English-sounding compared to 5.5\%
+(adjusted) English-changers in the SS-5; among Russian immigrants, the
+figures are 28.3\% versus 7.3\%.
+
+Several factors contribute to the higher census rates.  First, the
+census captures individuals who changed their names before the SS-5
+application period began in 1936, including those who Americanized
+upon arrival in earlier decades.  Second, the census reflects a less
+formal enumeration context than Social Security registration, and
+two distinct mechanisms may contribute to the gap.
+
+One possibility is enumerator transcription bias: enumerators recorded
+names as they heard them, often rendering foreign pronunciations in
+English orthography---writing ``MILLER'' for M\"uller, ``SMITH'' for
+Schmidt, or ``ANDREWS'' for Andreas---without the immigrant intending
+any name change.  Among Greek immigrants, for example, the most common
+English-classified surnames include Andrews, Nichols, Stevens, and
+Gregory, which are plausibly enumerator renderings of Nikolaos,
+Andreas, Stephanos, and Gregorios.  Among German immigrants, MILLER,
+SMITH, FISHER, and BROWN dominate---phonetic equivalents of
+M\"uller, Schmidt, Fischer, and Braun.  If this mechanism predominates,
+the census--SS-5 gap reflects measurement error rather than true
+behavioral differences.
+
+A second possibility is informal Americanization: immigrants may have
+used anglicized names in everyday life while retaining their original
+names on legal documents.  Under this interpretation, the census
+captures the name an immigrant actually went by, while the SS-5
+captures only the legal name.  If this mechanism is important, then the
+SS-5 understates the true extent of name Americanization among
+immigrants, and the gap between the two sources reflects a genuine
+difference between informal daily practice and formal legal identity.
+
+We cannot fully distinguish these two mechanisms from the available
+data.  The truth likely involves some combination of both, and the
+relative contribution may vary across origin groups.
+
+Despite these level differences, the rank ordering across origins is
+broadly consistent between the two sources (Table~S2).  Italian and
+Japanese immigrants have the lowest rates in both datasets, while
+Russian immigrants have among the highest.  The correlation between
+the SS-5 adjusted English-changer rate and the census
+English-sounding rate across origins is $r = 0.40$.
+
+% TODO: Insert Table S2 here
+
+\subsection*{S2.4 Regression Analysis}
+
+We estimate linear probability models where the outcome is an
+indicator for having an English-sounding surname.  In terms of the
+formal framework, the covariates proxy for the key parameters: passing
+probability~$p$ (visible minority status, which prevents passing
+regardless of name), co-ethnic belonging~$B\delta$ (county-level
+co-ethnic population share), transaction costs~$c$ (proxied inversely
+by occupational status and English fluency), and the wage
+differential~$w_1 - w_0$ (proxied by generation and urban status).
+All models include state fixed effects and cluster standard errors at
+the county level.
+
+Table~S3 presents the results.  Several findings stand out.  First,
+county-level co-ethnic concentration has a strong negative association
+with name Americanization: a one-standard-deviation increase in
+co-ethnic share is associated with a 2.6 percentage point decrease in
+the probability of having an English-sounding name ($p < 0.001$),
+consistent with higher co-ethnic belonging~$B\delta$ reducing the
+incentive to change.
+
+Second, visible minority status (Chinese and Japanese origins) is
+associated with a 21.7 percentage point lower probability of having an
+English-sounding name ($p < 0.01$), consistent with the model's
+prediction that low passing probability~$p$ eliminates the returns to
+name changing regardless of other incentives.
+
+Third, second-generation immigrants are 4.4 percentage points more
+likely to have English-sounding names than first-generation immigrants
+($p < 0.001$), and generation~1.5 immigrants fall in between (+2.1
+percentage points).  This generational gradient is consistent with
+cumulative exposure to American labor markets increasing the expected
+returns to an American-sounding name.
+
+Fourth, years in the United States (among the foreign-born) show no
+significant association with name Americanization, suggesting that
+name changes occurred near the time of arrival rather than gradually
+over a career.
+
+Fifth, urban residence is associated with a 1.7 percentage point
+\textit{lower} probability of having an English-sounding name.  While
+this may seem counterintuitive, it is consistent with denser ethnic
+enclaves in cities providing stronger co-ethnic networks that raise
+the cost of severing ethnic ties through name changing.
+
+% TODO: Insert Table S3 (Models 1--5) here
+% TODO: Insert Table S4 (Models 6--7) here
+
+\bibliography{name_change}
+
+\end{document}
