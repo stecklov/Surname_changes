@@ -1,0 +1,120 @@
+# Replication package — *Name Changes*
+
+Goldstein & Stecklov. Reproduces every figure and table in the main text
+and Supplementary Information from raw inputs, using a single
+entrypoint script (`run_all.R`).
+
+## Directory layout
+
+```
+replication/
+├── run_all.R              Single entrypoint — sources all R scripts in order
+├── README.md              This file
+├── R/                     Curated R scripts (see "Pipeline" below)
+├── data/                  Raw inputs + pipeline-generated derived files
+├── figures/               Figures written by the pipeline + static SS-5 image
+├── tables/                LaTeX tables written by the pipeline
+└── text/                  Paper source (main.tex, supplementary.tex,
+                            table1.tex, bibliography, PNAS style files)
+```
+
+## Required data inputs
+
+Before running the pipeline, place the following files in `data/`:
+
+| File | Source |
+|---|---|
+| `data/bunmd_v2.csv` | Berkeley Unified Numident Mortality Database v2 (CenSoc). Request access at <https://censoc.berkeley.edu/> |
+| `data/oasdi_zip05_combined_new.csv` | SSA OASDI beneficiaries by ZIP (5-digit). Public SSA release, concatenated across years. Construction notes on request. |
+
+Two static inputs ship with the package and are already in place:
+
+| File | Description |
+|---|---|
+| `data/all_texts.csv` | Name-profile training corpus (England 1851 household-head surnames plus origin-specific corpora) |
+| `data/clean_language_profiles_to_source.Rdata` | Precomputed n-gram profile object (ASCII `dput`) |
+
+## Software requirements
+
+- **R ≥ 4.1** (tested on 4.4)
+- R packages (install via `install.packages(...)`):
+
+  ```
+  data.table   fixest   ggplot2   patchwork   textcat   usmap   sf   dplyr
+  ```
+
+  `sf` and `usmap` have system-level dependencies (GDAL, GEOS, PROJ) — on
+  macOS, `brew install gdal geos proj` before `install.packages("sf")`.
+
+- **LaTeX** (TeXLive 2022 or later) if you want to rebuild the paper PDFs.
+  The `.tex` sources use `float`, `booktabs`, `dcolumn`, `siunitx`, `natbib`,
+  and PNAS's custom bibliography style (included: `text/pnas-new.bst`).
+
+## How to run
+
+```
+cd replication
+Rscript run_all.R
+```
+
+The entrypoint checks that required inputs are present, then runs every
+pipeline stage in dependency order. End-to-end wall time is dominated by
+Stage A (n-gram classification of all foreign-born BUNMD fathers/sons) and
+Stage D (BUNMD regression on ~195k rows) — budget ~30–60 minutes on a
+modern laptop.
+
+To re-run only a subset, comment out the corresponding `run(...)` lines in
+`run_all.R`.
+
+## Pipeline
+
+| Stage | Script(s) | Output |
+|---|---|---|
+| A. Classification | `1_data_prep.R`, `2_process_many_names.R` | `data/many_countries_classified.csv` (+ profile db) |
+| B. Main figures | `3_figure.R`, `usa_map_of_english_changing.R` | `figures/many_countries_bar.pdf`, `figures/usa_map_of_english_changing.pdf` |
+| C. SI tables from classified | `10c_ross_ratio.R`, `10_mother_lname.R`, `7b_djn_aggregate_changes_for_paper.R`, `17_robustness.R` | `tables/tab_ross.tex`, `tables/tab_robustness_{multiplier,threshold}.tex` + console numbers for hand-coded tables |
+| D. BUNMD regression | `14_prepare_bunmd_regression.R`, `14b_bunmd_regressions.R`, `14c_bunmd_by_origin.R`, `14d_bunmd_regression_figure.R` | `tables/tab_bunmd_regression.tex`, `figures/fig_bunmd_regression_v2.pdf` |
+| E. BUNMD funnel | `15_bunmd_funnel_counts.R`, `15c_zip_missing_changers.R` | `tables/tab_bunmd_counts.tex`, `tables/tab_zip_missing_changers.tex` |
+
+## Rebuilding the paper PDFs
+
+After the pipeline finishes, all paper-consumed figures and tables live
+under `figures/` and `tables/`. From `replication/text/`:
+
+```
+pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
+pdflatex supplementary.tex && pdflatex supplementary.tex
+```
+
+The `.tex` sources reference figures/tables via relative paths
+(`../figures/...`, `../tables/...`).
+
+## Hand-coded tables (numbers confirmed by pipeline console output)
+
+Four SI tables are typeset in `supplementary.tex` with hand-entered
+numbers. The pipeline prints the corresponding values to the console so
+the reader can verify each cell:
+
+- `tab:bounds` — Method 3 maternal-adjusted bounds. Source: console
+  output of `10_mother_lname.R`.
+- `tab:overlap` — share of non-English surname profile dropped by
+  England-1851 overlap cleaning. Source: console output of
+  `2_process_many_names.R` ("Dropping England-1851 overlap from origin
+  profiles" block).
+- `tab:djn_by_origin` — DJN-father outcome breakdown by country of
+  birth. Source: console output of `7b_djn_aggregate_changes_for_paper.R`.
+- `tab:bunmd_by_origin` — BUNMD regression estimated separately within
+  each origin. Source: console / `data/bunmd_by_origin_summary.csv`
+  from `14c_bunmd_by_origin.R`.
+
+One SI table (`tab:djn_list`) is static (list of 36 DJN names, no data).
+
+## Known gap
+
+The inline statistic "34.1% of 5.2M foreign-born individuals arrived
+before age 17" in Supplementary Section S2.1 (Method 1) is not currently
+computed by any pipeline script. Its archival source is
+`soc_sci_hist_version/R/4_hidden_changes.R` in the parent repo, which
+reads a 1930 census file not included here. If strict reproducibility of
+that inline number is required, it can be ported to use an IPUMS extract
+(a version is already in `current/data/usa_00218.dat.gz`).

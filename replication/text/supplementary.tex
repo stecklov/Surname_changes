@@ -1,0 +1,572 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{dcolumn}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{setspace}
+
+\definecolor{aiorange}{RGB}{255,165,0}
+\newenvironment{ai_text}{\color{aiorange}}{}
+
+% Stubs for macros that were defined by the PNAS class but are needed
+% by the bibliography style (pnas-new.bst) we keep using here.
+\providecommand{\JournalTitle}[1]{\textit{#1}}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection.}{0.75em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.75em}{}
+
+\title{Supplementary Information for\\[4pt]
+  \textit{From Brzezinski to Brzezinski: How 20\textsuperscript{th}
+    Century Immigrants Didn't Have to Change their Last Names in Order
+    to Become American}}
+
+\author{Joshua R. Goldstein\thanks{Department of Demography, University
+    of California, Berkeley. Corresponding author:
+    \texttt{josh.goldstein@berkeley.edu}.}
+  \and Guy Stecklov\thanks{Department of Sociology, University of
+    British Columbia.}}
+
+\date{\today}
+
+\begin{document}
+
+\begin{titlepage}
+  \maketitle
+  \thispagestyle{empty}
+  \vfill
+  \begin{center}
+    \textbf{This PDF file includes:}\\[4pt]
+    Supplementary text (Sections S1--S7)\\[2pt]
+    (S1 BUNMD sample; S2 Unobserved changers; S3 Reference corpora;\\
+     S4 Distinctive Jewish Names; S5 Regression; S6 Robustness;\\
+     S7 Code and data availability)\\
+    Figure S1\\
+    Tables S1 to S11\\
+    References
+  \end{center}
+  \vfill
+\end{titlepage}
+
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+
+\section{Sample Construction in the BUNMD}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/example_ss5_devorkin.jpg}
+  \caption{Example SS-5 Application for a Social Security Account
+    Number, filed in 1952 by Sam Devorkin (b.\ 1890, Brestovich,
+    Poland).  The form records the applicant's own name, parents'
+    full names, and place of birth. Comparison of the applicant's
+    surname to the father's surname identifies name changes.}
+  \label{fig:example_ss5}
+\end{figure}
+
+The Berkeley Unified Numident Mortality Database \cite{breen2022bunmd}
+contains 49{,}337{,}827 SS-5 administrative records.  These records
+were transcribed by the Social Security Administration as part of
+their NUMIDENT database. Records of those who had died were released
+by the National Archives in electronic form. The BUNMD is an
+integrated version of all of these records.
+
+Figure \ref{fig:example_ss5} shows an example of an SS-5 form for Sam
+Devorkin, reproduced from the Berkshire Family History Society
+(\url{https://berksfhs.org/us-social-security-number-application-forms-ss-5/}).
+
+We obtain our analytic sample as follows:
+
+\begin{itemize}
+\item \textbf{Male applicants.} We restrict to men (N = 25{,}769{,}568),
+      who---unlike women---do not typically change surnames at marriage.
+    \item \textbf{First application in 1936--1970.} We keep applicants
+      whose first SS-5 application was filed between 1936 and 1970 (N
+      = 15{,}386{,}558), covering the period from the inception of the
+      Social Security program through the end of our main analysis
+      window. The count of records falls over time, because of the
+      requirement that released records are for the dead.
+\item \textbf{Complete covariate information.} We require non-missing
+      birthplace, race, residence ZIP code, and parental-name fields,
+      with own surname and both parental surnames at least two
+      characters long (N = 10{,}979{,}458). 
+\item \textbf{Foreign-born.} Using the IPUMS birthplace code (BPLD
+      $\ge$ 15{,}000), we restrict to the foreign-born (N = 596{,}280),
+      of whom 568{,}036 remain after small race-based drops (see
+      Table~\ref{tab:bunmd_counts}).
+\end{itemize}
+
+Table~\ref{tab:bunmd_counts} shows how the 568{,}036 foreign-born
+applicants are distributed across countries of birth.  The main
+analysis covers 11 non-English-speaking origins from Europe, the
+Middle East, and Asia (N = 195{,}368), chosen because they were the
+target of 20\textsuperscript{th}-century nativist and racial
+discourses and because each has enough distinctive naming material to
+support an origin-specific $n$-gram classifier.  The remaining
+372{,}668 foreign-born applicants fall into categories that would
+require different methods: Spanish-speaking origins (Mexico, Cuba,
+Philippines), majority-English origins (Canada, England, Ireland),
+small-$N$ European origins for which we did not build $n$-gram profiles
+(Portugal, Czechoslovakia, Netherlands), or multi-ethnic groupings
+(Yugoslavia).
+
+\input{../tables/tab_bunmd_counts}
+
+\subsection{Is the ZIP-residence filter selecting on name-changing?}
+\label{sec:zipcheck}
+
+The ZIP-residence requirement is the binding constraint in our
+funnel: it drops 27\% of n2 (4.16M of 15.4M male 1936--1970 SS-5
+records), compared with $<$1\% each for race, birthplace, socstate,
+or parent-name missingness.  If zip-missing applicants were
+disproportionately name-changers, our analytic sample would
+understate the true rate.  To check this, we replay the funnel
+without the ZIP filter and apply the same ENI$+n$-gram classifier
+(trained on the zip-present data) to the zip-missing records.
+
+Table~\ref{tab:zip_missing_changers} shows the result: across every
+origin except Italy (flat) and two small origins (Japan, where the
+difference is negligible), the zip-missing group has a
+\textit{lower} observed English-changer rate than the analytic
+sample.  Pooled across the 11 origins, 3.20\% of zip-present
+applicants are English-changers versus 2.72\% among zip-missing.
+The cross-origin ranking is preserved (Austria on top, Italy and
+Japan at the bottom).  Dropping zip-missing applicants therefore
+mildly \textit{inflates} our headline rates rather than
+suppressing them, so the ZIP filter is not masking hidden
+name-changers.
+
+\input{../tables/tab_zip_missing_changers}
+
+\section{Estimating Unobserved Changers}
+\label{sec:unobserved}
+
+Our main-text English-changer rate is built from observed father--son
+surname mismatches.  Some families, however, Americanized their
+surname before the son's Social Security application, so father and
+son report the same (already-changed) name.  We call these families
+\textit{unobserved changers}: they appear as non-changers in our data
+but are in fact part of the same Americanizing population we want to
+measure.  In the main text we inflate the observed English-changer
+rate by a uniform factor of $1.5\times$.  This section justifies that
+multiplier using three independent methods.
+
+\subsection{Method 1: age at immigration}
+
+If a father changed the family surname while his child was still in
+the household, the child would later report the changed name for both
+himself and his father.  Child immigrants are therefore the group
+whose changes we expect to be unobserved.  Let $c$ be the share of
+immigrants who arrived as children.  Under the two baseline
+assumptions that (i) every such child-immigrant change is unobserved
+and (ii) child- and adult-immigrant families change at the same rate,
+the observed changer rate equals $(1-c)$ times the true rate, so the
+multiplier is $1/(1-c)$.  In the 1930 census, 34.1\% of 5.2~million
+foreign-born individuals arrived before age~17 (range 29.4\% for
+Poland to 40.2\% for Russia), giving $1/(1-0.34)\approx 1.5\times$.
+
+This makes $1.5\times$ an upper bound.  Older child arrivals
+sometimes know and report their father's original surname, so some
+child-immigrant changes appear in the observed count.  More
+importantly, the 1930 census captures the pre-WWI mass-migration
+cohort, which skewed young at arrival; the 1936--1970 SS-5 window
+also includes later adult-dominated flows (1930s and postwar
+Jewish refugees, 1956 Hungarians, later Asian professional
+migration), so the relevant $c$ for the BUNMD window is below
+34\% and the implied multiplier correspondingly below $1.5$.
+
+\subsection{Method 2: the ROSS ratio}
+
+The age-at-immigration method gives a ceiling on how many immigrants
+\textit{could} be unobserved changers.  Our second method estimates
+directly how many actually are.  Consider a clearly English
+destination surname $s$ (e.g., \textsc{Ross}, \textsc{Davis}) that
+appears among immigrants from origin $i$.  Some individuals reporting
+$s$ are observed changers ($N^{\text{obs}}_i$: father $\neq$ son,
+son's name is $s$).  Others report $s$ for both themselves and their
+father ($N^{\text{unobs}}_i$): for surnames that virtually no
+origin-country family would have carried, these are almost certainly
+unobserved changers.  The ROSS ratio is $\text{RATIO}_i =
+N^{\text{unobs}}_i/N^{\text{obs}}_i$; a value of $0.5$ implies one
+unobserved changer for every two observed, i.e.\ a $1.5\times$
+multiplier.  We compiled origin-specific lists of 9--62 clearly
+English destination surnames from the most common observed
+Americanizations.  Some unobserved-changer candidates are not changers
+at all (e.g., Americans born abroad), so we apply a
+\textit{maternal filter} that drops candidates whose mother's maiden
+name is also classified as English.  After adjustment
+the ratios cluster below $0.5$ (median $0.38$, mean $0.30$), implying
+that for most origins the $1.5\times$ multiplier is if anything a
+slight overstatement (Table~\ref{tab:ross}).
+
+\input{../tables/tab_ross.tex}
+
+\subsection{Method 3: maternal maiden name validation}
+
+The ROSS ratio asks how many candidates remain after filtering on the
+mother's name.  Our third method turns this around and uses the
+mother's name as an independent check on whether the candidates are
+genuine.  If unobserved-changer candidates (father $=$ son, both
+English-classified) are truly ethnic families that changed their name,
+their mothers' maiden names should be ethnic at rates similar to
+non-changers.  If they are instead non-ethnic families (e.g.,
+American-born abroad), English-classified mothers will be greatly
+over-represented.  We find both: among non-changers, the rate of
+English-classified mothers ranges from 3.1\% (Italy) to 15.0\%
+(Austria); among unobserved-changer candidates it jumps to 20--42\%.
+Some candidates are clearly non-ethnic families, but the bulk are
+consistent with genuine unobserved changers.  Two bounds on the
+Americanization rate follow.  The \textit{conservative} bound removes
+every candidate with an English-classified mother; the
+\textit{generous} bound removes only the excess above the non-changer
+baseline, allowing for intermarriage.  Both bounds fall at or below
+the uniform $1.5\times$ adjustment (Table~\ref{tab:bounds}).
+
+\begin{table}[h]
+\centering
+\caption{Total Americanization rates under alternative unobserved-changer
+  assumptions, by origin.  ``Observed'' is the directly measured
+  English-changer rate; ``Conservative'' and ``Generous'' are the
+  maternal-adjusted bounds; ``$1.5\times$'' is the uniform multiplier
+  used in the main text.}
+\label{tab:bounds}
+\begin{tabular}{lrrrrr}
+\toprule
+Origin & Observed & Unobserved (raw) & Conservative & Generous & $1.5\times$ \\
+\midrule
+Austria &  6.9\% & 2.9\% &  8.6\% &  8.9\% & 10.4\% \\
+Poland  &  5.4\% & 2.0\% &  6.9\% &  7.1\% &  8.1\% \\
+Russia  &  4.9\% & 2.8\% &  6.7\% &  7.0\% &  7.4\% \\
+Hungary &  4.5\% & 1.3\% &  5.5\% &  5.7\% &  6.8\% \\
+Germany &  3.7\% & 3.7\% &  6.2\% &  6.7\% &  5.6\% \\
+Greece  &  3.4\% & 1.4\% &  4.2\% &  4.3\% &  5.1\% \\
+Italy   &  0.6\% & 0.3\% &  0.8\% &  0.8\% &  0.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Summary}
+
+The three methods converge: the age-at-immigration ceiling is
+$1.5\times$; the maternal-adjusted ROSS ratios correspond to
+multipliers mostly in the range $1.1\times$--$1.5\times$; the
+maternal-maiden-name bounds sit at or below the $1.5\times$
+adjustment.  For all origins except Germany---where non-ethnic
+contamination is largest---the uniform multiplier is conservative.
+The substantive conclusion is unaffected: under every adjustment,
+the vast majority of immigrants from every origin retained their
+ethnic last names.
+
+\section{Reference Corpora for the Name Classifier}
+\label{sec:corpora}
+
+Both the British Surname Index (BSI) and the $n$-gram classifier
+require a reference corpus of English-sounding surnames and, for each
+non-English origin, a corpus of ethnic surnames.  This section
+describes how those corpora were built and cleaned.
+
+\subsection{English reference: 1851 Great Britain census sample}
+
+For the English reference we use the surnames of household heads in
+the 1851 Great Britain 2\% national sample \cite{schurer2008british},
+accessed through IPUMS International.\footnote{We restrict to
+household heads to avoid duplication across family members.}  The
+natural alternative---fathers' surnames of BUNMD applicants born in
+England---is contaminated by Jewish, Polish, and Eastern European
+families who transited through England, carrying names like
+\textsc{Cohen} or \textsc{Kowalski} rather than \textsc{Smith}.  The
+1851 sample predates those migrations and captures surnames that
+native English families actually carried.  The resulting list contains
+82{,}095 surnames.
+
+\subsection{Non-English profiles: BUNMD fathers' surnames}
+
+For each of the 11 non-English origins, we build the reference
+profile from the surnames of immigrant applicants' \textit{fathers},
+restricted to applicants whose birthplace matches the origin of
+interest.  Fathers' names recorded on the son's SS-5 represent a
+pre-migration naming distribution---the names given in the old
+country, before any change that took place in the U.S.
+
+\subsection{Cleaning: removing English overlap}
+
+A substantial fraction of surnames in the raw origin-specific lists
+are common English surnames that appear either because of
+mis-coded birthplaces, already-changed immigrant families (the
+``unobserved changers'' of Section~\ref{sec:unobserved} who reported
+the English surname for both father and son), or genuine but rare
+historical overlap.  Without cleaning, surnames like
+\textsc{Smith}, \textsc{Miller}, or \textsc{Brown} would be present
+in both the English profile and in (say) the Hungarian or German
+profile, preventing the classifier from identifying a German-origin
+\textsc{Smith} as an Americanization.
+
+We therefore apply a uniform cleaning rule: from each non-English
+origin profile we drop every surname that also appears in the 1851
+England list.  The share removed varies by origin
+(Table~\ref{tab:overlap}) and tracks the prevalence of
+already-Americanized families back-reporting English surnames in
+the BUNMD (largest for Germany and Austria).
+
+\begin{table}[h]
+\centering
+\caption{Share of surnames dropped from each non-English profile
+  because they also appear in the 1851 England household-head list.}
+\label{tab:overlap}
+\begin{tabular}{lr}
+\toprule
+Origin & Share dropped \\
+\midrule
+Poland   & 4\% \\
+Russia   & 5\% \\
+Hungary  & 7\% \\
+Austria  & 10\% \\
+Germany  & 14\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The classifier is applied to BUNMD applicants using the cleaned profiles.
+
+\section{Distinctive Jewish Names}
+\label{sec:djn}
+
+The main text reports name-change outcomes for immigrants whose
+fathers held one of 36 Distinctive Jewish Names (DJN).  We use the
+list of \cite{chiswick2009rise}, drawing on Sheskin (1998) and
+Kohs (1942): these names are empirically concentrated among
+American Jews with a Jewish-identification rate above 90\%.
+
+Table~\ref{tab:djn_list} lists the 36 names.  An immigrant enters
+the DJN subsample if his \textit{father}'s surname matches one of
+these names; we classify the son's reported surname relative to the
+father's using the same ENI$+n$-gram procedure as the main analysis.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{36 Distinctive Jewish Names (DJN), sorted alphabetically.
+Source: \cite{chiswick2009rise}.}
+\label{tab:djn_list}
+\begin{tabular}{llll}
+\toprule
+BERMAN & FRIEDMAN & KATZ       & ROSENTHAL   \\
+CAPLAN & GOLDBERG & KOHN       & RUBIN       \\
+COHEN  & GOLDMAN  & LEVIN      & SCHWARTZ    \\
+EPSTEIN & GOLDSTEIN & LEVINE   & SHAPIRO     \\
+FELDMAN & GOODMAN & LEVINSON   & SIEGEL      \\
+FREEDMAN & GREENBERG & LEVY    & SILVERMAN   \\
+        & GROSS    & LIEBERMAN & STERN       \\
+        & GROSSMAN & ROSEN     & WEINSTEIN   \\
+        & JACOBS   & ROSENBERG & WEISS       \\
+        & JAFFE    &           &             \\
+        & KAHN     &           &             \\
+        & KAPLAN   &           &             \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The main-text passage reports, for the $N = 2{,}326$ DJN-father
+applicants, that 88.3\% retained the father's surname, 5.2\% changed
+to another ethnic (non-English) surname, and 6.4\% changed to an
+English-sounding surname.  Table~\ref{tab:djn_by_origin} gives the
+breakdown by BUNMD-recorded country of birth.  Over three quarters of
+DJN-father applicants were born in Poland, Germany, or Russia---the
+origin mix expected for a pre-1924 European Jewish diaspora.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Outcome breakdown for immigrants with a DJN father, by
+country of birth. ``Retain'' includes a small number of father--son
+pairs where the son's surname happens to overlap with the English
+name distribution but the surname itself is unchanged (e.g.,
+GOODMAN$\to$GOODMAN); these are father-name retainers, not covert
+changers. Rows below $N = 20$ (Netherlands, Italy, Iran, Japan) are
+omitted from the table but are included in the pooled total.}
+\label{tab:djn_by_origin}
+\begin{tabular}{lrrrr}
+\toprule
+Country of birth & $N$ & \% retain & \% ethnic change & \% English change \\
+\midrule
+Poland   & 844 & 91.1 &  4.0 &  4.9 \\
+Germany  & 577 & 88.6 &  4.3 &  7.1 \\
+Russia   & 409 & 88.5 &  5.9 &  5.6 \\
+Hungary  & 258 & 84.9 &  9.3 &  5.8 \\
+Austria  & 134 & 79.1 &  5.2 & 15.7 \\
+Egypt    &  39 & 92.3 &  7.7 &  0.0 \\
+Greece   &  31 & 87.1 &  0.0 & 12.9 \\
+\midrule
+Pooled total & 2{,}326 & 88.3 & 5.2 & 6.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two caveats. First, immigrants who changed \textit{to} a Hebrew or
+Zionist surname (SHALOM, GOREN, etc.) may be classified as
+English-changers since our classifier has no Hebrew reference
+corpus; these cases appear to be few. Second, the DJN list is
+deliberately restrictive and excludes surnames common in the
+broader Eastern European population (e.g., MILLER, FISCHER,
+KAUFMAN), so the subsample under-counts Jewish immigrants and
+biases our Jewish-specific estimates conservatively.
+
+\section{Regression Analysis of English-Changing}
+\label{sec:regression}
+
+The main text reports a dot-and-whisker figure (Figure~3 of the
+main text) summarizing correlates of English-surname changing among
+first-generation male immigrants in the BUNMD.  This section gives (i) the full coefficient table
+underlying that figure, and (ii) the same specification re-fit
+separately within each of the 11 origins, as a heterogeneity check.
+
+\subsection{Specification}
+
+The outcome is an indicator $y_{iz} = 1$ if immigrant $i$ in
+zip-3 area $z$ is an English-changer: father--son surname mismatch
+with the son's surname classified as English-sounding by the ENI
+and $n$-gram procedure of Section~\ref{sec:corpora}.  Immigrants
+whose father--son pair is identical but whose shared surname is
+English-looking (pre-hidden in the main text; see
+Section~\ref{sec:unobserved}) are dropped from this analysis so the
+outcome captures observed change only.
+
+We estimate a linear probability model,
+\begin{equation*}
+y_{iz}
+ \; = \;
+ \alpha_{d(z)}
+ + \beta_1 \,\text{Origin}_i
+ + \beta_2 \,\text{Cohort}_i
+ + \beta_3 \,\text{Age}_i
+ + \gamma \,\mathbf{x}_{iz}
+ + \varepsilon_{iz},
+\end{equation*}
+with census-division fixed effects $\alpha_{d(z)}$, origin and
+cohort (5-year SS-5 application bin) dummies, age at first
+application in decades, and three framework-mapped covariates in
+$\mathbf{x}_{iz}$:
+\begin{itemize}
+\item \textit{Scrabble score} of the father's surname (proxy for
+  transaction cost $c$ of carrying a phonetically foreign name,
+  following \cite{biavaschi2017americanization});
+\item \textit{Own-origin zip-3 share} (within-origin percentile rank
+  of the co-ethnic share in the applicant's late-life zip-3; proxy
+  for the identity-belonging parameter $B\delta$);
+\item \textit{Zip benefit} (2005 OASDI retirement benefit by zip-5,
+  pooled percentile rank; proxy for the wage-passing return
+  $w_1 p - w_0$).
+\end{itemize}
+Standard errors are clustered at the zip-3 level.  The reference
+origin is Italy (the largest and lowest-changing origin) and the
+reference cohort is 1936--40.
+
+\subsection{Full-model estimates}
+
+Table~\ref{tab:bunmd_regression} reports the full coefficient
+vector.  Higher zip-benefit and higher Scrabble score predict more
+English-changing, while a denser co-ethnic enclave predicts less.
+Japan and China show English-change probabilities flat or near
+zero relative to Italy, consistent with visible-minority status
+suppressing the return to passing.
+
+\input{../tables/tab_bunmd_regression.tex}
+
+\subsection{Heterogeneity by origin}
+
+As a heterogeneity check, we re-estimate the three framework-mapped
+covariates separately within each origin, absorbing cohort and
+census division as fixed effects
+(Table~\ref{tab:bunmd_by_origin}).  Signs are broadly consistent
+across European origins: positive age and zip-benefit effects,
+negative own-share effect.  For Japan and China the zip-benefit
+point estimate is near zero, consistent with low passing probability
+dampening the return to English-changing.
+
+\input{../tables/tab_bunmd_by_origin.tex}
+
+\section{Robustness of the English-Changer Rate}
+\label{sec:robustness}
+
+The main-text English-changer rate reported in Figure~1 depends on
+two analyst choices: (i) the multiplier used to inflate the
+observed changer rate into a total-changer rate (Section~S2),
+and (ii) the ENI threshold used to classify a son's surname as
+English.  This section shows how cross-origin rankings and levels
+move as we vary each choice.
+
+\subsection{Sensitivity to the unobserved-changer multiplier}
+
+Table~\ref{tab:robustness_multiplier} reports the English-changer
+rate under alternative multipliers $1.0\times$ (no unobserved-changer
+adjustment), $2.0\times$, and $2.5\times$.  The cross-origin
+\textit{ranking} is essentially invariant: Austria, Russia, Poland,
+and Hungary remain at the top; Italy, China, and Japan at the
+bottom.  Even at $2.5\times$, English-changer shares stay below
+20\% for every origin except Austria.
+
+\input{../tables/tab_robustness_multiplier.tex}
+
+\subsection{Sensitivity to the ENI classification threshold}
+
+The ENI assigns each surname a value in $[0,1]$ equal to the share
+of its occurrences in the 1851 reference corpus relative to the
+pooled (English~$+$ origin) total.  The main analysis classifies a
+surname as English when the ENI exceeds 0.5.
+Table~\ref{tab:robustness_threshold} reports the adjusted
+($1.5\times$) rate under the permissive threshold 0.25 and the
+stricter 0.75.  Absolute levels shift by at most one percentage
+point across the range (e.g., Austria: 10.9\% at 0.25, 10.8\% at
+0.5, 10.3\% at 0.75), reflecting that most ENI values sit at the
+extremes of $[0,1]$.
+
+\input{../tables/tab_robustness_threshold.tex}
+
+\section{Code and Data Availability}
+\label{sec:availability}
+
+The analysis code for this paper---including the name classifier,
+regression pipeline, and the scripts that generate every figure and
+table in the main text and the Supplementary Information---is
+available at
+\texttt{https://github.com/josh-goldstein/name\_changes} (link to
+be finalized on acceptance).
+
+Two primary data sources underlie the analysis.  The
+\textit{Berkeley Unified Numident Mortality Database} (BUNMD)
+\cite{breen2022bunmd} is distributed by CenSoc at
+\texttt{https://censoc.berkeley.edu/}; researchers can apply for
+access.  The BUNMD contains individual-level Social Security
+Numident records, including SS-5 application fields (applicant's
+surname, father's surname, mother's maiden name, birthplace, and
+race) for deceased persons.  The \textit{Integrated Public Use
+Microdata Series (IPUMS)} 1930 U.S. census 5\% sample and the
+1851 Great Britain 2\% national sample
+\cite{schurer2008british} are distributed by IPUMS USA
+(\texttt{https://usa.ipums.org}) and IPUMS International
+(\texttt{https://international.ipums.org}) respectively, and
+require a no-cost research account.
+
+All derived data files used by our scripts---n-gram profiles, ENI
+vectors, cleaned father--son pair files, and the regression-ready
+datasets---are generated deterministically by the code in the
+repository and therefore do not need to be redistributed separately.
+Running the full pipeline on a current BUNMD extract and an IPUMS
+download reproduces the figures and tables in this paper.
+
+\bibliographystyle{pnas-new}
+\bibliography{name_change}
+
+\end{document}
