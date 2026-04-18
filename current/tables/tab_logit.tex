@@ -1,0 +1,32 @@
+
+\begin{table}[htbp]
+   \caption{\label{tab:logit} Determinants of English-Sounding Surnames: Odds Ratios}
+   \bigskip
+   \centering
+   \begin{tabular}{lcc}
+      \toprule
+      & Odds ratio & 95\% CI\\
+      \midrule
+      County co-ethnic share (pctl)            & 0.65$^{***}$ & [0.56, 0.74]\\
+      Gen 1.5                                  & 1.13$^{***}$ & [1.11, 1.16]\\
+      Gen 2                                    & 1.29$^{***}$ & [1.23, 1.36]\\
+      Urban                                    & 0.93$^{***}$ & [0.89, 0.96]\\
+      County \% Black (pctl)                   & 0.91$^{**}$ & [0.84, 0.98]\\
+      County \% foreign-born (pctl)            & 1.01 & [0.88, 1.16]\\
+      Public-facing occ.                       & 1.08$^{***}$ & [1.04, 1.13]\\
+       \\
+      Observations                             & \multicolumn{2}{c}{215,134}\\
+       \\
+      State fixed effects & \multicolumn{2}{c}{$\checkmark$}\\
+      Origin fixed effects & \multicolumn{2}{c}{$\checkmark$}\\
+      \bottomrule
+   \end{tabular}
+   
+   \par \raggedright
+   Logistic regression. Outcome: indicator for English-sounding surname.\\
+   Sample: male household heads from 11 immigrant origins.\\
+   All share variables are within-sample percentile ranks (0--1).\\
+   Standard errors clustered by state.\\
+   * $p<0.1$, ** $p<0.05$, *** $p<0.01$.
+\end{table}
+

@@ -1,0 +1,9 @@
+metric,N
+n2_male_app_36_70,15386558
+n2_missing_father,14724
+n2_missing_mother,14110
+n2_missing_any_parent,20398
+pass_all_other_filters,10987165
+lost_ONLY_to_missing_parents,7707
+lost_to_parents_foreign_born,1104
+lost_to_parents_11_origins,509

@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\begin{document}
+
+% \begin{table*}[t]
+% \centering
+% \caption{Examples of immigrant surname retention and change}
+% \label{tab:examples}
+% \small
+% \begin{tabular}{lll}
+%   Greece & Papadopoulos: & {\bf Papdopoulos}(41),  {\em Pappas} (10), {\em Papas} (2), {\em Papado} (1),  Patterson  (1) Pope,  (1), Paris (1) \\
+% Italy & Caruso: & {\bf Caruso} (97),  Carr (1) \\
+%   Poland & Rosenberg & {\bf Rosenberg} (41),  {\em Rosen} (3) {\em Rozenberg} (1), {\em Berg} (1), {\em Enoch} (1), Rose  (1),  Roen (1), Oster (1) \\
+% \end{tabular}
+% \end{table*}
+
+% \footnotesize
+% \begin{description}
+% \item[Greece] \underline{Papdopoulos} (41),  {\em Pappas} (10), {\em Papas} (2), {\em Papado} (1),  Patterson  (1) Pope  (1), Paris (1) 
+% \item[Italy]  Caruso:  {\bf Caruso} (97),  Carr (1) 
+% \item[Poland] Rosenberg  {\bf Rosenberg} (41),  {\em Rosen} (3) {\em Rozenberg} (1), {\em Berg} (1), {\em Enoch} (1), Rose  (1),  Roen (1), Oster (1) 
+% \end{description}
+
+
+
+% % \begin{description}[
+% %     style=multiline,
+% %     leftmargin=5em,
+% %     font=\normalfont\bfseries
+% %   ]
+% \begin{description}[style=multiline,
+%   leftmargin=5em,
+%   font=\normalfont\scshape]
+% \item[Greece] \textbf{Papadopoulos} (41),
+%         \textit{Pappas} (10), \textit{Papas} (2), \textit{Papado} (1),
+%         Patterson (1), Pope (1), Paris (1)
+
+%   \item[Italy:]  \textbf{Caruso} (97), Carr (1)
+
+%   \item[Poland:] \textbf{Rosenberg} (41),
+%         \textit{Rosen} (3), \textit{Rozenberg} (1),
+%         \textit{Berg} (1), \textit{Enoch} (1),
+%         Rose (1), Roen (1), Oster (1)
+%       \end{description}
+
+
+%       \newcommand{\stats}[3]{%
+%   \par\nopagebreak\hfill
+%   \small\textsf{retained #1\% · ethnic #2\% · anglicized #3\%}%
+% }
+
+% \begin{description}[style=multiline, leftmargin=5em, font=\normalfont\scshape]
+%   \item[Greece] \textbf{Papadopoulos} (41), \textit{Pappas} (10),
+%         \textit{Papas} (2), \textit{Papado} (1),
+%         Patterson (1), Pope (1), Paris (1)%
+%         \stats{72}{23}{5}
+
+%   \item[Italy] \textbf{Caruso} (97), Carr (1)%
+%         \stats{99}{0}{1}
+
+%   \item[Poland] \textbf{Rosenberg} (41), \textit{Rosen} (3),
+%         \textit{Rozenberg} (1), \textit{Berg} (1), \textit{Enoch} (1),
+%         Rose (1), Roen (1), Oster (1)%
+%         \stats{82}{12}{6}
+%       \end{description}
+
+
+
+% \noindent
+% \begin{minipage}[t]{0.62\textwidth}
+%   \begin{description}[style=multiline, leftmargin=5em, font=\normalfont\scshape]
+%     \item[Greece] \textbf{Papadopoulos} (41), \textit{Pappas} (10),
+%           \textit{Papas} (2), \textit{Papado} (1),
+%           Patterson (1), Pope (1), Paris (1)
+
+%     \item[Italy] \textbf{Caruso} (97), Carr (1)
+
+%     \item[Poland] \textbf{Rosenberg} (41), \textit{Rosen} (3),
+%           \textit{Rozenberg} (1), \textit{Berg} (1), \textit{Enoch} (1),
+%           Rose (1), Roen (1), Oster (1)
+%   \end{description}
+% \end{minipage}%
+% \hfill
+% \begin{minipage}[t]{0.35\textwidth}
+%   \small
+%   \begin{tabular}{@{}l r r r@{}}
+%     \textsc{origin} & \textsc{ret.} & \textsc{eth.} & \textsc{ang.} \\
+%     \hline
+%     Greece & 72\% & 23\% & 5\% \\
+%     Italy  & 99\% &  0\% & 1\% \\
+%     Poland & 82\% & 12\% & 6\% \\
+%   \end{tabular}
+% \end{minipage}      
+
+
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{} >{\scshape}l L r r r @{}}
+  \toprule
+  origin & \multicolumn{1}{c}{\normalfont\textsc{surname variants}}
+         & \textsc{No} & \textsc{Ethnic} & \textsc{English} \\
+         &  & \textsc{change}& \textsc{change} & \textsc{change} \\
+  \midrule
+  Greece & \textbf{Papadopoulos} (41), \textit{Pappas} (10),
+           \textit{Papas} (2), \textit{Papado} (1),
+           Patterson (1), Pope (1), Paris (1)
+         & 72\% & 23\% &  5\% \\[0.5em]
+  Italy  & \textbf{Caruso} (97), Carr (1)
+         & 99\% &  0\% &  1\% \\[0.5em]
+  Poland & \textbf{Rosenberg} (41), \textit{Rosen} (3),
+           \textit{Rozenberg} (1), \textit{Berg} (1), \textit{Enoch} (1),
+           Rose (1), Roen (1), Oster (1)
+         & 82\% & 12\% &  6\% \\
+  \bottomrule
+\end{tabularx}
+
+\end{document}
+
+% What each key does:
+
+% style=multiline — if a name block wraps, the continuation lines align with the first line of text (not under the label)
+% leftmargin=5em — reserves a 5em column on the left for labels; all text starts at this position. Bump it up if "Poland:" is close to the edge or if you add a longer country later
+% font=\normalfont\bfseries — makes all labels bold consistently, so you don't need to wrap each one in \textbf{}
+
+% If you'd rather keep a bullet and have Greece as a label, you can prepend one inside the label:
+% latex\item[$\bullet$~Greece:] ...
+% But honestly, with everything lined up in a column, the label itself reads as the marker and a bullet becomes redundant.
+
+\end{document}
+
+\usepackage{enumitem}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Greece:} \textbf{Papadopoulos} (41),
+        \textit{Pappas} (10), \textit{Papas} (2), \textit{Papado} (1),
+        Patterson (1), Pope (1), Paris (1)
+
+  \item \textbf{Italy:} \textbf{Caruso} (97), Carr (1)
+
+  \item \textbf{Poland:} \textbf{Rosenberg} (41),
+        \textit{Rosen} (3), \textit{Rozenberg} (1),
+        \textit{Berg} (1), \textit{Enoch} (1),
+        Rose (1), Roen (1), Oster (1)
+\end{itemize}
+
+
+
+There are a few bugs in the `description` environment — it looks like table syntax (`&`, `\\`) crept in from the tabular above:
+
+1. **Italy item** has a stray `Caruso: &` before `{\bf Caruso}` and a trailing `\\`
+2. **Poland item** has a stray `Rosenberg &` before `{\bf Rosenberg}` and a trailing `\\`
+3. **Greece item** uses `\underline` for the retained name while the table uses `{\bf ...}` — probably want consistency
+4. Minor: `Pope,  (1)` in the table has a misplaced comma
+
+Here's the corrected `description` block:
+
+```latex
+\begin{description}
+  \item[Greece] {\bf Papadopoulos} (41), {\em Pappas} (10), {\em Papas} (2), {\em Papado} (1), Patterson (1), Pope (1), Paris (1)
+  \item[Italy] {\bf Caruso} (97), Carr (1)
+  \item[Poland] {\bf Rosenberg} (41), {\em Rosen} (3), {\em Rozenberg} (1), {\em Berg} (1), {\em Enoch} (1), Rose (1), Roen (1), Oster (1)
+\end{description}
+```
+
+Changes made:
+- Removed all `&` and `\\` (those are tabular-only)
+- Switched Greece from `\underline` to `{\bf ...}` to match the table
+- Fixed `Pope,  (1)` → `Pope (1)`
+- Added missing comma after `{\em Rosen} (3)` in Poland
+
+Want me to also fix the table (the `Pope,  (1)` comma) or make any other adjustments?

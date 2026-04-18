@@ -78,7 +78,26 @@ for (org in classify_origins) {
     if (length(father_names) > 10000) father_names <- sample(father_names, 10000)
     profile_texts[[org]] <- paste(father_names, collapse = " ")
 }
+
+## Remove surnames appearing in the 1851 England reference corpus from each
+## non-English origin profile (remove_english_overlap rule from archive).
+eng_token_set <- unique(eng_names)
+cat("\n=== Dropping England-1851 overlap from origin profiles ===\n")
+for (org in classify_origins) {
+    toks  <- strsplit(profile_texts[[org]], " ", fixed = TRUE)[[1]]
+    n0    <- length(toks)
+    toks  <- toks[!(toks %in% eng_token_set)]
+    n1    <- length(toks)
+    profile_texts[[org]] <- paste(toks, collapse = " ")
+    cat(sprintf("  %-14s  dropped %6d / %6d  (%4.1f%%)\n",
+                org, n0 - n1, n0, 100 * (n0 - n1) / max(n0, 1)))
+}
+
 full_db <- textcat_profile_db(unlist(profile_texts))
+
+## Save profiles for reuse by census classification (12b)
+saveRDS(full_db, "data/ngram_profile_db.rds")
+cat("Saved n-gram profile DB: data/ngram_profile_db.rds\n")
 
 ## ============================================================
 ## -- ENI + n-gram for each origin
@@ -92,10 +111,16 @@ dt[, eni := NA_real_]
 dt[, eni_origin_hat := NA_character_]
 dt[, origin_hat := NA_character_]
 
+eni_vectors <- list()  ## collect for reuse by census scripts
+
 for (org in classify_origins) {
     cat(" ", org, "\n")
 
-    ## ENI: frequency-based
+    ## ENI: frequency-based. NOTE: overlap cleaning is NOT applied here,
+    ## unlike the n-gram profiles above. The ENI's whole purpose is to
+    ## compute p_eng / (p_eng + p_origin) for each surname; dropping
+    ## overlap names would force the ratio to be 0 or 1 and degrade the
+    ## classifier to a binary "is the name in the 1851 list" indicator.
     org_father_names <- dt[origin == org, .(lname = father_lname)]
     org_father_names <- org_father_names[!is.na(lname)]
     org_father_names[, origin := org]
@@ -108,6 +133,7 @@ for (org in classify_origins) {
     eni_vec <- ptt[, "TRUE"] / (ptt[, "TRUE"] + ptt[, "FALSE"])
     eni_vec <- eni_vec[N_eni >= 5]  # min cell size = 5
 
+    eni_vectors[[org]] <- eni_vec
     dt[origin == org, eni := eni_vec[lname]]
 
     ## ENI classification (threshold 0.5)
@@ -117,6 +143,10 @@ for (org in classify_origins) {
     this_db <- full_db[c("england_1851", org)]
     dt[origin == org, origin_hat := textcat(lname, p = this_db)]
 }
+
+## Save ENI vectors for reuse by census classification (12b)
+saveRDS(eni_vectors, "data/eni_vectors.rds")
+cat("Saved ENI vectors: data/eni_vectors.rds\n")
 
 ## ============================================================
 ## -- Hybrid classification
@@ -143,7 +173,8 @@ dt[, mother_origin_hat := NA_character_]
 for (org in classify_origins) {
     cat("  ", org, "\n")
 
-    ## ENI: reuse same frequency pools as for son's name
+    ## ENI: reuse same frequency pools as for son's name (no overlap
+    ## cleaning — see note in the son's ENI loop above).
     org_father_names <- dt[origin == org, .(lname = father_lname)]
     org_father_names <- org_father_names[!is.na(lname)]
     org_father_names[, origin := org]

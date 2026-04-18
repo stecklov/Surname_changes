@@ -1,0 +1,21 @@
+1. Robustness
+-- change 1.5 multiplier: 1.0, 1.5, 2.0, 2.5
+-- change BNI threshoold: 0.25, 0.5, .75
+
+2. Invisible changer methodology
+-- look at old report
+
+3. British census details (cleaning)
+-- how did i remove names? what exactly did I do?
+
+4. Full regression model
+-- easy
+-- separate model for each country ...
+
+
+5. BUNMD representitivity of foreign immigrants (list of N's by country)
+
+6. DJN list
+
+7.* Full code repo.
+

@@ -1,0 +1,35 @@
+
+\begin{table}[htbp]
+   \caption{\label{tab:main} Determinants of English-Sounding Surnames in the 1930 Census}
+   \bigskip
+   \centering
+   \begin{tabular}{lc}
+      \toprule
+                                     & English-sounding name\\  
+      \midrule 
+      County co-ethnic share (pctl)  & -0.07$^{***}$ (0.01)\\
+      Gen 1.5                        & 0.02$^{***}$ (0.002)\\
+      Gen 2                          & 0.04$^{***}$ (0.004)\\
+      Urban                          & -0.01$^{***}$ (0.003)\\
+      County \% Black (pctl)         & -0.01$^{*}$ (0.008)\\
+      County \% foreign-born (pctl)  & 0.0002 (0.01)\\
+      Public-facing occ.             & 0.01$^{***}$ (0.004)\\
+       \\
+      Mean dep. var.                 & 0.20253\\  
+      R$^2$                          & 0.03484\\  
+      Observations                   & 215,134\\  
+       \\
+      State fixed effects            & $\checkmark$\\   
+      Origin fixed effects           & $\checkmark$\\   
+      \bottomrule
+   \end{tabular}
+   
+   \par \raggedright 
+   Linear probability model. Outcome: indicator for English-sounding surname.\\
+   Sample: male household heads from 11 immigrant origins.\\
+   All share variables are within-sample percentile ranks (0--1).\\
+   Standard errors clustered by state in parentheses.\\
+   * $p<0.1$, ** $p<0.05$, *** $p<0.01$.
+\end{table}
+
+

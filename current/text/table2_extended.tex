@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\begin{document}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash\small}p{0.62\textwidth}}
+\newcolumntype{P}{>{\raggedleft\arraybackslash\small}p{2em}}
+
+\setlength{\tabcolsep}{4pt}
+
+\noindent
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\scshape}l L P @{} P @{} P @{}}
+  \toprule
+  origin & \multicolumn{1}{c}{\normalfont\textsc{surname variants}}
+         & \multicolumn{3}{c}{\normalfont\textsc{percentage}} \\
+         & \multicolumn{1}{c}{\footnotesize\normalfont
+           (\textbf{No change}, \textit{Ethnic change}, English change)}
+         & & & \\
+  \midrule
+  Greece      & \textbf{Papadopoulos}~(41), \textit{Pappas}~(10), \textit{Papas}~(2), \textit{Papado}~(1), Patterson~(1), Pope~(1), Parris~(1)
+          & \textbf{72} & \textit{23} & 5 \\[0.5em]
+  Italy       & \textbf{Caruso}~(97), Carr~(1)
+          & \textbf{99} & \textit{0} & 1 \\[0.5em]
+  Poland      & \textbf{Kowalski}~(58), \textit{Kowal}~(1), Kay~(1)
+          & \textbf{97} & \textit{2} & 2 \\[0.5em]
+  Poland      & \textbf{Rosenberg}~(41), \textit{Rosen}~(3), \textit{Rozenberg}~(1), \textit{Berg}~(1), \textit{Enoch}~(1), Oster~(1), Roen~(1), Ross~(1), Rose~(1)
+          & \textbf{80} & \textit{12} & 8 \\[0.5em]
+  Germany     & \textbf{Schmidt}~(174), \textit{Rubarth}~(1), \textit{Hoffman}~(1), \textit{Bintz}~(1), \textit{Elsner}~(1), \textit{Grundgeiger}~(1), Smith~(5), Stevens~(1), Thongyoo~(1), Baxter~(1)
+          & \textbf{93} & \textit{3} & 4 \\[0.5em]
+  Austria     & \textbf{Schwarz}~(16), \textit{Schwartz}~(4), Sheldon~(1), Stevens~(1), Hayward~(1), Scott~(1), Blake~(1)
+          & \textbf{64} & \textit{16} & 20 \\[0.5em]
+  Hungary     & \textbf{Szabo}~(126), \textit{Pogany}~(1), \textit{Pikacs}~(1), \textit{Sarkadiszabo}~(1), \textit{Sabo}~(1), \textit{Kekessy}~(1), Taylor~(4)
+          & \textbf{93} & \textit{4} & 3 \\[0.5em]
+  Russia      & \textbf{Cohen}~(24), \textit{Kagan}~(1), \textit{Koren}~(1), \textit{Kogan}~(1), \textit{Begun}~(1), Carlin~(1), Corwin~(1)
+          & \textbf{80} & \textit{13} & 7 \\[0.5em]
+  Egypt       & \textbf{Youssef}~(7), \textit{Sawiris}~(1), \textit{Eliahou}~(1), \textit{Effat}~(1), \textit{Farag}~(1), \textit{Ayoub}~(1), Maray~(1)
+          & \textbf{54} & \textit{38} & 8 \\[0.5em]
+  China       & \textbf{Wang}~(133), \textit{Wong}~(6), \textit{Yee}~(1), \textit{Lai}~(1), \textit{Koenig}~(1), Prince~(1)
+          & \textbf{93} & \textit{6} & 1 \\[0.5em]
+  Japan       & \textbf{Tanaka}~(19)
+          & \textbf{100} & \textit{0} & 0 \\[0.5em]
+  Iran        & \textbf{Ebrahimi}~(3), \textit{Fardis}~(1)
+          & \textbf{75} & \textit{25} & 0 \\
+  \bottomrule
+\end{tabular*}
+
+\vspace{6pt}
+\noindent\footnotesize
+\textit{Note:} One example father surname per origin country, picked
+for being frequent and recognizably ethnic.  Counts in parentheses
+are the number of sons recorded with each surname variant.
+\textbf{Bold} marks the father's surname (ethnic keepers);
+\textit{italics} mark ethnicity-retaining changes (shortenings,
+transliterations, or maternal surnames); plain text marks
+de-ethnicizing English changes.  The same typography keys the three
+percentage columns; rows sum to 100\%.
+
+\end{document}
+

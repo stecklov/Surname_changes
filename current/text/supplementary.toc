@@ -1,0 +1,20 @@
+\contentsline {section}{\numberline {S1}Sample Construction in the BUNMD}{3}{section.1}%
+\contentsline {subsection}{\numberline {S1.1}Is the ZIP-residence filter selecting on name-changing?}{4}{subsection.1.1}%
+\contentsline {section}{\numberline {S2}Estimating Unobserved Changers}{6}{section.2}%
+\contentsline {subsection}{\numberline {S2.1}Method 1: age at immigration}{6}{subsection.2.1}%
+\contentsline {subsection}{\numberline {S2.2}Method 2: the ROSS ratio}{6}{subsection.2.2}%
+\contentsline {subsection}{\numberline {S2.3}Method 3: maternal maiden name validation}{6}{subsection.2.3}%
+\contentsline {subsection}{\numberline {S2.4}Summary}{7}{subsection.2.4}%
+\contentsline {section}{\numberline {S3}Reference Corpora for the Name Classifier}{8}{section.3}%
+\contentsline {subsection}{\numberline {S3.1}English reference: 1851 Great Britain census sample}{8}{subsection.3.1}%
+\contentsline {subsection}{\numberline {S3.2}Non-English profiles: BUNMD fathers' surnames}{8}{subsection.3.2}%
+\contentsline {subsection}{\numberline {S3.3}Cleaning: removing English overlap}{8}{subsection.3.3}%
+\contentsline {section}{\numberline {S4}Distinctive Jewish Names}{9}{section.4}%
+\contentsline {section}{\numberline {S5}Regression Analysis of English-Changing}{10}{section.5}%
+\contentsline {subsection}{\numberline {S5.1}Specification}{10}{subsection.5.1}%
+\contentsline {subsection}{\numberline {S5.2}Full-model estimates}{10}{subsection.5.2}%
+\contentsline {subsection}{\numberline {S5.3}Heterogeneity by origin}{11}{subsection.5.3}%
+\contentsline {section}{\numberline {S6}Robustness of the English-Changer Rate}{12}{section.6}%
+\contentsline {subsection}{\numberline {S6.1}Sensitivity to the unobserved-changer multiplier}{12}{subsection.6.1}%
+\contentsline {subsection}{\numberline {S6.2}Sensitivity to the ENI classification threshold}{13}{subsection.6.2}%
+\contentsline {section}{\numberline {S7}Code and Data Availability}{14}{section.7}%

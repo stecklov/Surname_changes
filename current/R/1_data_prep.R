@@ -11,7 +11,8 @@ bunmd_head <- fread("~/Data/bunmd/bunmd_v2/bunmd_v2.csv",
                     nrows = 1000)
 
 
-myvars <- c("zip_residence", "lname", "fname",
+myvars <- c("ssn",
+            "zip_residence", "lname", "fname",
             "byear",
             "socstate",
             "sex",
