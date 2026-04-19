@@ -25,7 +25,7 @@ Before running the pipeline, place the following files in `data/`:
 | File | Source |
 |---|---|
 | `data/bunmd_v2.csv` | Berkeley Unified Numident Mortality Database v2 (CenSoc). Request access at <https://censoc.berkeley.edu/> |
-| `data/oasdi_zip05_combined_new.csv` | SSA OASDI beneficiaries by ZIP (5-digit). Public SSA release, concatenated across years. Construction notes on request. |
+| `data/oasdi_zip05_combined_new.csv` | SSA OASDI beneficiaries by ZIP (5-digit). Built from the SSA public release "OASDI Beneficiaries by State and ZIP Code, 2005" (<https://www.ssa.gov/policy/docs/statcomps/oasdi_zip/2005/>). Run `Rscript R/build_oasdi.R` once to fetch and assemble it; see the script header for details. |
 | *(IPUMS 1930 5% extract)* | Fetched automatically by `R/10b_age_at_immigration.R` via the IPUMS API. Requires a free IPUMS account and `IPUMS_API_KEY` in the environment (generate at <https://account.ipums.org/api_keys>, then add `IPUMS_API_KEY=...` to `~/.Renviron`). If you already have a compatible extract (any `data/usa_*.xml` + `.dat.gz` with variables `AGE`, `BPL`, `YRSUSA1`, `PERWT`), drop it under `data/` and the API call is skipped. |
 
 Two static inputs ship with the package and are already in place:

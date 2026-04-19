@@ -6,6 +6,7 @@
 # User-supplied external inputs (symlinks in dev; paths in README)
 data/bunmd_v2.csv
 data/oasdi_zip05_combined_new.csv
+data/oasdi_raw_2005/
 data/usa_00218.xml
 data/usa_00218.dat.gz
 
