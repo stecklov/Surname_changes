@@ -12,6 +12,11 @@
 ##   data/bunmd_v2.csv                      (CenSoc BUNMD v2)
 ##   data/oasdi_zip05_combined_new.csv      (SSA OASDI benefits by ZIP)
 ##
+## IPUMS USA 1930 5% is fetched on demand by R/10b_age_at_immigration.R
+## via the IPUMS API (requires IPUMS_API_KEY in the environment). If you
+## already have a 1930 5% extract containing AGE, BPL, YRSUSA1, PERWT,
+## place the .xml + .dat.gz under data/ and the API fetch is skipped.
+##
 ## Included with the package:
 ##   data/all_texts.csv                          (name-profile training corpus)
 ##   data/clean_language_profiles_to_source.Rdata
@@ -74,8 +79,11 @@ run("usa_map_of_english_changing.R")
 ## Console output supplies numbers for the hand-coded SI tables:
 ##         tab:bounds        (10_mother_lname.R)
 ##         tab:djn_by_origin (7b_djn_aggregate_changes_for_paper.R)
+## Also writes data/age_at_immigration.csv and prints the 33.6% figure
+## cited inline in Supplementary S2.1 Method 1 (10b_age_at_immigration.R).
 run("10c_ross_ratio.R")
 run("10_mother_lname.R")
+run("10b_age_at_immigration.R")
 run("7b_djn_aggregate_changes_for_paper.R")
 run("17_robustness.R")
 

@@ -6,6 +6,8 @@
 # User-supplied external inputs (symlinks in dev; paths in README)
 data/bunmd_v2.csv
 data/oasdi_zip05_combined_new.csv
+data/usa_00218.xml
+data/usa_00218.dat.gz
 
 # Pipeline-generated data derivatives
 data/bunmd_foreign.csv
@@ -19,6 +21,7 @@ data/many_countries_classified.csv
 data/ngram_profile_db.rds
 data/ross_ratios.csv
 data/zip_missing_changers.csv
+data/age_at_immigration.csv
 
 # Pipeline-generated figures
 figures/fig_bunmd_regression.pdf

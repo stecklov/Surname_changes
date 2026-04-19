@@ -173,9 +173,13 @@ immigrants who arrived as children.  Under the two baseline
 assumptions that (i) every such child-immigrant change is unobserved
 and (ii) child- and adult-immigrant families change at the same rate,
 the observed changer rate equals $(1-c)$ times the true rate, so the
-multiplier is $1/(1-c)$.  In the 1930 census, 34.1\% of 5.2~million
-foreign-born individuals arrived before age~17 (range 29.4\% for
-Poland to 40.2\% for Russia), giving $1/(1-0.34)\approx 1.5\times$.
+multiplier is $1/(1-c)$.  We define ``arrived as a child'' as age at
+immigration $<16$, matching the Immigration Act of 1907's threshold
+for unaccompanied-minor admission at Ellis Island.  In the IPUMS
+1930 5\% sample, 33.6\% of the 14.5~million foreign-born residents
+with a reported year of arrival were under 16 when they arrived
+(range across the 11 analysis origins: 25.7\% Greece to 38.1\%
+Russia), giving $1/(1-0.336)\approx 1.5\times$.
 
 This makes $1.5\times$ an upper bound.  Older child arrivals
 sometimes know and report their father's original surname, so some
@@ -185,7 +189,7 @@ cohort, which skewed young at arrival; the 1936--1970 SS-5 window
 also includes later adult-dominated flows (1930s and postwar
 Jewish refugees, 1956 Hungarians, later Asian professional
 migration), so the relevant $c$ for the BUNMD window is below
-34\% and the implied multiplier correspondingly below $1.5$.
+33.6\% and the implied multiplier correspondingly below $1.5$.
 
 \subsection{Method 2: the ROSS ratio}
 

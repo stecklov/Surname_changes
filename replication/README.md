@@ -26,6 +26,7 @@ Before running the pipeline, place the following files in `data/`:
 |---|---|
 | `data/bunmd_v2.csv` | Berkeley Unified Numident Mortality Database v2 (CenSoc). Request access at <https://censoc.berkeley.edu/> |
 | `data/oasdi_zip05_combined_new.csv` | SSA OASDI beneficiaries by ZIP (5-digit). Public SSA release, concatenated across years. Construction notes on request. |
+| *(IPUMS 1930 5% extract)* | Fetched automatically by `R/10b_age_at_immigration.R` via the IPUMS API. Requires a free IPUMS account and `IPUMS_API_KEY` in the environment (generate at <https://account.ipums.org/api_keys>, then add `IPUMS_API_KEY=...` to `~/.Renviron`). If you already have a compatible extract (any `data/usa_*.xml` + `.dat.gz` with variables `AGE`, `BPL`, `YRSUSA1`, `PERWT`), drop it under `data/` and the API call is skipped. |
 
 Two static inputs ship with the package and are already in place:
 
@@ -40,7 +41,7 @@ Two static inputs ship with the package and are already in place:
 - R packages (install via `install.packages(...)`):
 
   ```
-  data.table   fixest   ggplot2   patchwork   textcat   usmap   sf   dplyr
+  data.table   fixest   ggplot2   patchwork   textcat   usmap   sf   dplyr   ipumsr
   ```
 
   `sf` and `usmap` have system-level dependencies (GDAL, GEOS, PROJ) — on
@@ -72,7 +73,7 @@ To re-run only a subset, comment out the corresponding `run(...)` lines in
 |---|---|---|
 | A. Classification | `1_data_prep.R`, `2_process_many_names.R` | `data/many_countries_classified.csv` (+ profile db) |
 | B. Main figures | `3_figure.R`, `usa_map_of_english_changing.R` | `figures/many_countries_bar.pdf`, `figures/usa_map_of_english_changing.pdf` |
-| C. SI tables from classified | `10c_ross_ratio.R`, `10_mother_lname.R`, `7b_djn_aggregate_changes_for_paper.R`, `17_robustness.R` | `tables/tab_ross.tex`, `tables/tab_robustness_{multiplier,threshold}.tex` + console numbers for hand-coded tables |
+| C. SI tables from classified | `10c_ross_ratio.R`, `10_mother_lname.R`, `10b_age_at_immigration.R`, `7b_djn_aggregate_changes_for_paper.R`, `17_robustness.R` | `tables/tab_ross.tex`, `tables/tab_robustness_{multiplier,threshold}.tex`, `data/age_at_immigration.csv` + console numbers for hand-coded tables and the S2.1 Method 1 inline stat |
 | D. BUNMD regression | `14_prepare_bunmd_regression.R`, `14b_bunmd_regressions.R`, `14c_bunmd_by_origin.R`, `14d_bunmd_regression_figure.R` | `tables/tab_bunmd_regression.tex`, `figures/fig_bunmd_regression_v2.pdf` |
 | E. BUNMD funnel | `15_bunmd_funnel_counts.R`, `15c_zip_missing_changers.R` | `tables/tab_bunmd_counts.tex`, `tables/tab_zip_missing_changers.tex` |
 
@@ -117,13 +118,3 @@ Inlined in `supplementary.tex`:
   birth. Source: console output of `7b_djn_aggregate_changes_for_paper.R`.
 
 One SI table (`tab:djn_list`) is static (list of 36 DJN names, no data).
-
-## Known gap
-
-The inline statistic "34.1% of 5.2M foreign-born individuals arrived
-before age 17" in Supplementary Section S2.1 (Method 1) is not currently
-computed by any pipeline script. Its archival source is
-`soc_sci_hist_version/R/4_hidden_changes.R` in the parent repo, which
-reads a 1930 census file not included here. If strict reproducibility of
-that inline number is required, it can be ported to use an IPUMS extract
-(a version is already in `current/data/usa_00218.dat.gz`).
