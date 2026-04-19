@@ -91,10 +91,22 @@ The `.tex` sources reference figures/tables via relative paths
 
 ## Hand-coded tables (numbers confirmed by pipeline console output)
 
-Four SI tables are typeset in `supplementary.tex` with hand-entered
-numbers. The pipeline prints the corresponding values to the console so
-the reader can verify each cell:
+Several SI tables are typeset with hand-entered numbers rather than
+auto-generated. Two of these ship as prebuilt `.tex` files under
+`tables/` (so the PDF compile finds them); the other three are inlined
+directly in `supplementary.tex`. In every case the pipeline prints the
+corresponding values to the console so a reader can verify each cell.
 
+Prebuilt hand-coded `.tex` files shipped with the package:
+- `tables/tab_bunmd_by_origin.tex` — BUNMD regression estimated
+  separately within each origin. Verify against console /
+  `data/bunmd_by_origin_summary.csv` from `14c_bunmd_by_origin.R`.
+- `tables/tab_zip_missing_changers.tex` — English-changer rates among
+  ZIP-missing records. Verify against console "Wide comparison" block
+  from `15c_zip_missing_changers.R` (which also writes
+  `data/zip_missing_changers.csv`).
+
+Inlined in `supplementary.tex`:
 - `tab:bounds` — Method 3 maternal-adjusted bounds. Source: console
   output of `10_mother_lname.R`.
 - `tab:overlap` — share of non-English surname profile dropped by
@@ -103,9 +115,6 @@ the reader can verify each cell:
   profiles" block).
 - `tab:djn_by_origin` — DJN-father outcome breakdown by country of
   birth. Source: console output of `7b_djn_aggregate_changes_for_paper.R`.
-- `tab:bunmd_by_origin` — BUNMD regression estimated separately within
-  each origin. Source: console / `data/bunmd_by_origin_summary.csv`
-  from `14c_bunmd_by_origin.R`.
 
 One SI table (`tab:djn_list`) is static (list of 36 DJN names, no data).
 
