@@ -63,9 +63,21 @@
 - [ ] Supplementary materials: maternal maiden name validation of
       pre-changers (scripts 10_mother_lname.R). Commit da954c5 added
       maternal name classification — check how much of this is done.
+- [x] Held-out validation of n-gram classifier (2026-04-20):
+      R/19_ngram_validation.R does 90/10 name-level split, rebuilds
+      profiles on 90%, classifies held-out 10%. Writes three tables:
+      tab_classification_methods (BSI vs n-gram split), tab_validation
+      (per-origin alpha/beta, w_BSI-weighted hybrid error, Rogan-Gladen-
+      corrected share both as % of changers and % of all pairs), and
+      tab_misclass_examples (illustrative misclassified surnames). Now
+      its own top-level SI section S4 (before DJN). Hybrid-weighted
+      correction narrows share vs observed by only ~1 pp in %-of-all-
+      pairs units (e.g., Austria 7.2% obs → 5.1% corr; Germany 3.8%
+      obs → 2.8% corr); cross-origin ranking is preserved.
 - [ ] LLM validation of n-gram classifier (scripts 8, 9): POC done
-      (89% agreement). Could expand to full dataset or incorporate as
-      supplementary robustness check.
+      (89% agreement). Now superseded by held-out validation for
+      classifier accuracy; LLM scripts still useful for validating
+      the change-type taxonomy rather than the classifier itself.
 - [ ] Hebrew/Zionist name changes miscategorized as "English changers":
       DJN holders changing to Hebrew names (SHALOM, GOREN, etc.) are
       classified as ethnicity-hiding because no Hebrew training corpus

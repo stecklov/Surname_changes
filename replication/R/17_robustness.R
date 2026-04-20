@@ -98,7 +98,7 @@ print(mult_wide)
 ## Write LaTeX
 lines <- c(
     "\\begin{table}[H]",
-    "\\caption{\\label{tab:robustness_multiplier} Robustness of the English-changer rate to the unobserved-changer multiplier. Entries are \\% of first-generation male immigrants classified as English-changers (ENI threshold 0.5), multiplied by the adjustment factor at the top of each column. The main text uses $1.5\\times$.}",
+    "\\caption{\\label{tab:robustness_multiplier} Robustness of the English-changer rate to the unobserved-changer multiplier. Entries are \\% of first-generation male immigrants classified as English-changers (BSI threshold 0.5), multiplied by the adjustment factor at the top of each column. The main text uses $1.5\\times$.}",
     "\\bigskip",
     "\\centering",
     "\\begin{tabular}{l r r r r r}",
@@ -149,7 +149,7 @@ print(thr_wide)
 ## Write LaTeX
 lines <- c(
     "\\begin{table}[H]",
-    "\\caption{\\label{tab:robustness_threshold} Robustness of the adjusted English-changer rate ($1.5\\times$) to the ENI classification threshold. A lower threshold (0.25) is more permissive in labelling a name as English; a higher threshold (0.75) is stricter. The main text uses 0.5.}",
+    "\\caption{\\label{tab:robustness_threshold} Robustness of the adjusted English-changer rate ($1.5\\times$) to the BSI classification threshold. A lower threshold (0.25) is more permissive in labelling a name as English; a higher threshold (0.75) is stricter. The main text uses 0.5.}",
     "\\bigskip",
     "\\centering",
     "\\begin{tabular}{l r r r r}",

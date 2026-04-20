@@ -47,12 +47,12 @@
   \vfill
   \begin{center}
     \textbf{This PDF file includes:}\\[4pt]
-    Supplementary text (Sections S1--S7)\\[2pt]
+    Supplementary text (Sections S1--S8)\\[2pt]
     (S1 BUNMD sample; S2 Unobserved changers; S3 Reference corpora;\\
-     S4 Distinctive Jewish Names; S5 Regression; S6 Robustness;\\
-     S7 Code and data availability)\\
+     S4 Classifier validation; S5 Distinctive Jewish Names;\\
+     S6 Regression; S7 Robustness; S8 Code and data availability)\\
     Figure S1\\
-    Tables S1 to S11\\
+    Tables S1 to S14\\
     References
   \end{center}
   \vfill
@@ -133,7 +133,7 @@ records), compared with $<$1\% each for race, birthplace, socstate,
 or parent-name missingness.  If zip-missing applicants were
 disproportionately name-changers, our analytic sample would
 understate the true rate.  To check this, we replay the funnel
-without the ZIP filter and apply the same ENI$+n$-gram classifier
+without the ZIP filter and apply the same BSI$+n$-gram classifier
 (trained on the zip-present data) to the zip-missing records.
 
 Table~\ref{tab:zip_missing_changers} shows the result: across every
@@ -344,6 +344,109 @@ Germany  & 14\% \\
 
 The classifier is applied to BUNMD applicants using the cleaned profiles.
 
+\section{Classifier Validation}
+\label{sec:validation}
+
+The hybrid classifier assigns each son's surname to either the origin
+or to England, and the English-changer rate reported in the main text
+depends on the accuracy of that assignment.  This section quantifies
+how accurate the classifier is, and how much its errors shift the
+headline rate.
+
+\subsection{How surnames are classified: BSI vs.\ $n$-gram}
+
+The hybrid has two branches.  The \textit{British Surname Index} (BSI)
+is a frequency-based lookup: for each surname with at least five
+pooled occurrences in the 1851 English reference corpus plus the
+origin corpus, BSI returns $p_{\text{English}} /
+(p_{\text{English}} + p_{\text{origin}})$.  Surnames with fewer
+than five pooled occurrences---the long tail of rare names---fall
+through to an $n$-gram classifier trained on character-level
+language profiles.  We use ``BSI'' rather than ``ENI'' throughout to
+avoid confusion with the Black Name Index (BNI) of
+\cite{fryer2004black}, which is constructed analogously but for a
+different population.
+
+Table~\ref{tab:classification_methods} reports the BSI/$n$-gram split
+by origin, restricted to mismatched changers (the population whose
+son-surname classification drives the English-changer rate).  The
+BSI covers a larger share of individuals than of unique names,
+because common surnames are repeated many times.  For Chinese
+changers the BSI handles 91\% of individuals (though only 49\% of
+unique names); for long-tail origins such as Greece, Russia, Japan,
+and Iran, the BSI handles fewer than 18\% of individuals and the
+$n$-gram branch does nearly all of the work.  Because the BSI
+operates on observed population frequencies in a large reference
+corpus, its classifications are essentially ground-truth; the bulk
+of the misclassification risk lies in the $n$-gram branch.
+
+\input{../tables/tab_classification_methods.tex}
+
+\subsection{Held-out validation}
+
+We evaluate the $n$-gram branch by name-level hold-out: for each
+origin we randomly split the unique surnames in the reference
+corpus into 90\% training and 10\% test; we rebuild the $n$-gram
+profile on the training names (with the same English-overlap
+cleaning as the production pipeline); and we classify each held-out
+name.  Repeating this ten times yields stable estimates of the two
+error rates we care about:
+
+\begin{itemize}
+\item $\alpha$: the rate at which a truly origin surname is labelled
+  English (false-positive for English-changing),
+\item $\beta$: the rate at which a truly English surname is labelled
+  origin (false-negative).
+\end{itemize}
+
+\noindent Because the BSI is defined only for names with five or
+more pooled occurrences---so a held-out unique name is almost never
+on the BSI path---these held-out errors describe the $n$-gram
+branch.  To convert them to \textit{hybrid} error rates we multiply
+by the share of production classifications that actually take the
+$n$-gram branch, $1 - w_{\text{BSI}}$, treating the BSI branch as
+essentially exact:
+\[
+    \alpha_{\text{hybrid}} = (1 - w_{\text{BSI}})\,\alpha,
+    \qquad
+    \beta_{\text{hybrid}}  = (1 - w_{\text{BSI}})\,\beta.
+\]
+We then apply the standard \cite{rogan-gladen-1978} correction to
+the observed English-changer share $\hat p$:
+\[
+    p_{\text{corr}} = \frac{\hat p - \alpha_{\text{hybrid}}}
+                           {1 - \alpha_{\text{hybrid}} - \beta_{\text{hybrid}}}.
+\]
+
+Table~\ref{tab:validation} reports $\alpha$, $\beta$, and
+$w_{\text{BSI}}$ by origin; then the observed and corrected
+English-changer shares both as a percentage of changers
+($p_{\text{obs}}$, $p_{\text{corr}}$) and as a percentage of all
+father--son pairs (that is, multiplied by the origin-specific
+father--son mismatch rate, which is what Figure~1 reports).  The
+cross-origin picture is preserved: Austria, Poland, and Russia
+remain at the top of the ranking; China and Japan at the bottom.
+Corrected total English-changer rates are typically within one
+percentage point of the observed rate, and the cross-origin spread
+(Austria highest, China and Japan lowest) is unchanged.
+
+\input{../tables/tab_validation.tex}
+
+\subsection{Illustrative misclassifications}
+
+Table~\ref{tab:misclass_examples} shows a handful of surnames that
+the $n$-gram branch misclassifies on the held-out test set.  The
+left column contains truly-origin names labelled as English (the
+$\alpha$ errors that drive the false-positive rate for
+English-changing); the right column contains truly-English names
+labelled as the origin.  Many of the false-positive surnames are
+short, generic, or occur in multiple European languages (e.g.,
+\textsc{BAX}, \textsc{RES}, \textsc{PINT}); the false-negatives are
+often rare English surnames whose character trigrams overlap with
+the origin's naming conventions.
+
+\input{../tables/tab_misclass_examples.tex}
+
 \section{Distinctive Jewish Names}
 \label{sec:djn}
 
@@ -356,7 +459,7 @@ American Jews with a Jewish-identification rate above 90\%.
 Table~\ref{tab:djn_list} lists the 36 names.  An immigrant enters
 the DJN subsample if his \textit{father}'s surname matches one of
 these names; we classify the son's reported surname relative to the
-father's using the same ENI$+n$-gram procedure as the main analysis.
+father's using the same BSI$+n$-gram procedure as the main analysis.
 
 \begin{table}[!htbp]
 \centering
@@ -440,7 +543,7 @@ separately within each of the 11 origins, as a heterogeneity check.
 
 The outcome is an indicator $y_{iz} = 1$ if immigrant $i$ in
 zip-3 area $z$ is an English-changer: father--son surname mismatch
-with the son's surname classified as English-sounding by the ENI
+with the son's surname classified as English-sounding by the BSI
 and $n$-gram procedure of Section~\ref{sec:corpora}.  Immigrants
 whose father--son pair is identical but whose shared surname is
 English-looking (pre-hidden in the main text; see
@@ -507,7 +610,7 @@ dampening the return to English-changing.
 The main-text English-changer rate reported in Figure~1 depends on
 two analyst choices: (i) the multiplier used to inflate the
 observed changer rate into a total-changer rate (Section~S2),
-and (ii) the ENI threshold used to classify a son's surname as
+and (ii) the BSI threshold used to classify a son's surname as
 English.  This section shows how cross-origin rankings and levels
 move as we vary each choice.
 
@@ -523,17 +626,17 @@ bottom.  Even at $2.5\times$, English-changer shares stay below
 
 \input{../tables/tab_robustness_multiplier.tex}
 
-\subsection{Sensitivity to the ENI classification threshold}
+\subsection{Sensitivity to the BSI classification threshold}
 
-The ENI assigns each surname a value in $[0,1]$ equal to the share
+The BSI assigns each surname a value in $[0,1]$ equal to the share
 of its occurrences in the 1851 reference corpus relative to the
 pooled (English~$+$ origin) total.  The main analysis classifies a
-surname as English when the ENI exceeds 0.5.
+surname as English when the BSI exceeds 0.5.
 Table~\ref{tab:robustness_threshold} reports the adjusted
 ($1.5\times$) rate under the permissive threshold 0.25 and the
 stricter 0.75.  Absolute levels shift by at most one percentage
 point across the range (e.g., Austria: 10.9\% at 0.25, 10.8\% at
-0.5, 10.3\% at 0.75), reflecting that most ENI values sit at the
+0.5, 10.3\% at 0.75), reflecting that most BSI values sit at the
 extremes of $[0,1]$.
 
 \input{../tables/tab_robustness_threshold.tex}
@@ -563,7 +666,7 @@ Microdata Series (IPUMS)} 1930 U.S. census 5\% sample and the
 (\texttt{https://international.ipums.org}) respectively, and
 require a no-cost research account.
 
-All derived data files used by our scripts---n-gram profiles, ENI
+All derived data files used by our scripts---n-gram profiles, BSI
 vectors, cleaned father--son pair files, and the regression-ready
 datasets---are generated deterministically by the code in the
 repository and therefore do not need to be redistributed separately.
