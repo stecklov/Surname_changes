@@ -41,7 +41,7 @@ Two static inputs ship with the package and are already in place:
 - R packages (install via `install.packages(...)`):
 
   ```
-  data.table   fixest   ggplot2   patchwork   textcat   usmap   sf   dplyr   ipumsr
+  data.table   fixest   ggplot2   patchwork   textcat   usmap   sf   dplyr   ipumsr   rvest   xml2
   ```
 
   `sf` and `usmap` have system-level dependencies (GDAL, GEOS, PROJ) — on

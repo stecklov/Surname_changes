@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this replication package, please cite the paper."
+title: "Replication package: Name changes among 20th-century U.S. immigrants"
+authors:
+  - family-names: Goldstein
+    given-names: Joshua R.
+    affiliation: University of California, Berkeley
+    email: josh.goldstein@berkeley.edu
+  - family-names: Stecklov
+    given-names: Guy
+    affiliation: University of British Columbia
+    email: guy.stecklov@ubc.ca
+type: software
+license: MIT
+preferred-citation:
+  type: article
+  title: "Name changes among 20th-century U.S. immigrants"
+  authors:
+    - family-names: Goldstein
+      given-names: Joshua R.
+    - family-names: Stecklov
+      given-names: Guy
+  year: 2026
+  notes: "Submitted to PNAS."

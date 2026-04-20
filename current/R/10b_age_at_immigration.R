@@ -22,7 +22,14 @@
 library(data.table)
 library(ipumsr)
 
-REQUIRED_VARS <- c("AGE", "BPL", "YRSUSA1", "PERWT")
+## We need AGE, BPL, PERWT plus a way to derive year-of-immigration.
+## IPUMS serves two equivalent variables: YRIMMIG (year of immigration,
+## directly asked in 1930) and YRSUSA1 (years in the US = YEAR - YRIMMIG).
+## The API only lets us request YRIMMIG for the 1930 sample; legacy
+## extracts often have YRSUSA1 pre-computed.  Accept either and compute
+## years-since-immigration downstream.
+REQUEST_VARS <- c("AGE", "BPL", "YRIMMIG", "PERWT")
+CORE_VARS    <- c("AGE", "BPL", "PERWT")
 
 ## ---- locate (or fetch) the IPUMS 1930 5% extract ----
 find_usable_extract <- function() {
@@ -33,7 +40,9 @@ find_usable_extract <- function() {
         ddi <- tryCatch(read_ipums_ddi(xml), error = function(e) NULL)
         if (is.null(ddi)) next
         vars <- ddi$var_info$var_name
-        if (all(REQUIRED_VARS %in% vars)) return(xml)
+        if (all(CORE_VARS %in% vars) &&
+            ("YRIMMIG" %in% vars || "YRSUSA1" %in% vars))
+            return(xml)
     }
     NA_character_
 }
@@ -49,10 +58,11 @@ if (is.na(ddi_path)) {
              "and put IPUMS_API_KEY=... in ~/.Renviron (or set via ",
              "set_ipums_api_key()). Then re-run.")
     }
-    ext <- define_extract_usa(
+    ext <- define_extract_micro(
+        collection  = "usa",
         description = "Name changes replication: 1930 age at immigration",
-        samples     = "us1930c",
-        variables   = REQUIRED_VARS
+        samples     = "us1930b",
+        variables   = REQUEST_VARS
     )
     ext <- submit_extract(ext)
     cat(sprintf("Submitted IPUMS extract %s; waiting for it to complete...\n",
@@ -67,6 +77,12 @@ ddi    <- read_ipums_ddi(ddi_path)
 census <- as.data.table(read_ipums_micro(ddi, verbose = FALSE))
 cat(sprintf("Loaded 1930 5%% extract (%s): %d rows\n",
             basename(ddi_path), nrow(census)))
+
+## Harmonise: ensure a YRSUSA1 column exists.
+if (!"YRSUSA1" %in% names(census)) {
+    census[, YRSUSA1 := YEAR - YRIMMIG]
+    census[YRIMMIG == 0, YRSUSA1 := 0]   # IPUMS codes "N/A" as 0
+}
 
 ## Foreign-born: BPL >= 100 in IPUMS coding, YRSUSA1 > 0 gives a valid
 ## year of arrival. We do NOT filter on NATIVITY (which would exclude
