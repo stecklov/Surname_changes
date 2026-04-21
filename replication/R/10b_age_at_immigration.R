@@ -88,6 +88,14 @@ if (!"YRSUSA1" %in% names(census)) {
 ## year of arrival. We do NOT filter on NATIVITY (which would exclude
 ## naturalized foreign-born); the SI claim is about all foreign-born
 ## who arrived in the U.S. as children.
+##
+## We deliberately do NOT condition on age-in-1930 or sex.  The target
+## quantity c is a property of the age-at-arrival distribution of the
+## immigrant population, not conditional on who is observed at any
+## particular census date.  A "must be an adult in 1930" filter would
+## mechanically drop currently-young child arrivals while keeping
+## currently-young adult arrivals (impossible -- an adult who arrived
+## last year is still an adult), biasing the child-arrival share down.
 fb <- census[BPL >= 100 & YRSUSA1 > 0]
 fb[, age_immig := AGE - YRSUSA1]
 fb <- fb[age_immig >= 0 & age_immig <= 80]  # drop impossible values

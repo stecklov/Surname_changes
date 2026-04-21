@@ -32,11 +32,11 @@
       are identified, (5) Guglielmo sentence strength
 
 ### Manuscript text
-- [ ] Create color-line tension in intro and resolve in conclusion.
-      Conclusion paragraph (\"Returning to the color line with which we
-      began...\") added 2026-04-17 per Guy #12, but currently references
-      a color-line setup that isn't yet in the intro. Either plant a
-      color-line sentence in the opening paras or reword the callback.
+- [x] Create color-line tension in intro and resolve in conclusion.
+      Resolved 2026-04-20: intro line 158-159 already has
+      "Black/white color line... 'white on arrival'" setup; Discussion
+      callback paragraph ("Returning to the color line...") removed
+      during Guy em-dash pass — the remaining intro seed is enough.
 - [ ] Update text (lines ~218–238) to reference new Table 1
       names/counts (Youssef, Wang, Tanaka) and remove "[extend examples]"
       placeholder. Josh said he will do this himself.
@@ -49,6 +49,11 @@
       ("[make it easier to understand]" on ~126, etc.).
 - [ ] Remove "LLM hallucination?" note (~101) and verify the
       ScienceDaily quote (Durham University, Oct 2009).
+- [ ] Consider adding a few sentences in intro contrasting first vs.
+      last names — their different functions (given vs. inherited),
+      what each signifies (individual choice vs. family/lineage), and
+      the fact that past research has focused on first names. Would
+      motivate why studying last names specifically is informative.
 
 ### IPUMS extract
 - [ ] New extract adding CLASSWKR (class of worker: wage/salary vs.
@@ -60,6 +65,15 @@
 ### Analysis / supplements
 - [ ] Pre-changer adjustment for main results: uniform multiplier of
       0.5 × English-changer rate. Total hiding = English changers × 1.5.
+- [ ] Expand SI S2.1 Method 1 prose to acknowledge two additional
+      unobserved-change pathways beyond age-at-immigration (see NOTE
+      TO JOSH block in supplementary.tex near Method 1): (a) applicant
+      harmonises his report of father's surname to match his own even
+      when the father never emigrated / never changed it, to avoid
+      form inconsistency; (b) bureaucratic/transcription consistency
+      by clerks, schools, employers, or the SSA itself. Both add on
+      top of the age-at-immigration channel and push the true
+      multiplier above what Method 1 alone implies.
 - [ ] Supplementary materials: maternal maiden name validation of
       pre-changers (scripts 10_mother_lname.R). Commit da954c5 added
       maternal name classification — check how much of this is done.
@@ -88,6 +102,11 @@
 ### Formatting / submission
 - [ ] Get 2025 PNAS template from Overleaf (current cls is v1.45 from
       2019 — compiles but may differ from submission format).
+- [ ] Rename "origin" → "ethnic" throughout supplementary text (and
+      anywhere else reader-facing). "Origin" was shorthand for "ethnic
+      origin" from code; in the paper "ethnic" is clearer. Do this at
+      the end so it doesn't churn while we're still editing. Code
+      variables and column names can stay as "origin".
 
 ## Completed
 

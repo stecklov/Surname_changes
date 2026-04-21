@@ -191,6 +191,27 @@ Jewish refugees, 1956 Hungarians, later Asian professional
 migration), so the relevant $c$ for the BUNMD window is below
 33.6\% and the implied multiplier correspondingly below $1.5$.
 
+%% NOTE TO JOSH (SI_REF_TO_CHECK): the age-at-immigration channel is
+%% only one pathway to unobserved changes.  Two others worth adding
+%% here before submission:
+%%   (1) The applicant may harmonise his report of his father's
+%%       surname to match his own --- even if the father never
+%%       emigrated or never changed his name --- simply to avoid
+%%       inconsistency on the form (or because he was told, when
+%%       registering for school or work, to use a single surname for
+%%       the family).  This produces an unobserved change with no
+%%       in-household child present.
+%%   (2) Bureaucratic/transcription consistency: clerks, employers,
+%%       schools, and the Social Security office itself may
+%%       standardise a father's surname on an applicant's form to
+%%       match the applicant's (or to match a common transliteration),
+%%       producing an artefactual agreement that looks like no change.
+%% Both pathways add on top of the age-at-immigration channel, so
+%% incorporating them would push the true multiplier above what
+%% Method 1 alone implies.  Ross-ratio (Method 2) and the upper
+%% bound in Method 3 partially capture these, but prose acknowledgement
+%% here would help.
+
 \subsection{Method 2: the ROSS ratio}
 
 The age-at-immigration method gives a ceiling on how many immigrants
@@ -347,25 +368,26 @@ The classifier is applied to BUNMD applicants using the cleaned profiles.
 \section{Classifier Validation}
 \label{sec:validation}
 
-The hybrid classifier assigns each son's surname to either the origin
-or to England, and the English-changer rate reported in the main text
-depends on the accuracy of that assignment.  This section quantifies
-how accurate the classifier is, and how much its errors shift the
-headline rate.
+Our classifier assigns applicants whose surnames do not match their
+father's surnames to be either ethnic-changers or English-changers.
+The English-changer rate reported in the main text depends on the
+accuracy of that assignment.  This section quantifies classifier
+accuracy and shows how inaccuracy affects our main results.
 
 \subsection{How surnames are classified: BSI vs.\ $n$-gram}
 
-The hybrid has two branches.  The \textit{British Surname Index} (BSI)
-is a frequency-based lookup: for each surname with at least five
-pooled occurrences in the 1851 English reference corpus plus the
-origin corpus, BSI returns $p_{\text{English}} /
-(p_{\text{English}} + p_{\text{origin}})$.  Surnames with fewer
-than five pooled occurrences---the long tail of rare names---fall
-through to an $n$-gram classifier trained on character-level
-language profiles.  We use ``BSI'' rather than ``ENI'' throughout to
-avoid confusion with the Black Name Index (BNI) of
-\cite{fryer2004black}, which is constructed analogously but for a
-different population.
+The classification approach has two branches.  The \textit{British
+  Surname Index} (BSI) is a frequency-based lookup: for each surname
+with at least five pooled occurrences in the 1851 English reference
+corpus plus the origin corpus, BSI returns
+$p_{\text{English}} / (p_{\text{English}} + p_{\text{origin}})$.
+Surnames with fewer than five pooled occurrences---the long tail of
+rare names---fall through to an $n$-gram classifier trained on
+character-level language profiles.
+% We use ``BSI'' rather than ``ENI''
+% throughout to avoid confusion with the Black Name Index (BNI) of
+% \cite{fryer2004black}, which is constructed analogously but for a
+% different population.
 
 Table~\ref{tab:classification_methods} reports the BSI/$n$-gram split
 by origin, restricted to mismatched changers (the population whose
@@ -377,35 +399,31 @@ unique names); for long-tail origins such as Greece, Russia, Japan,
 and Iran, the BSI handles fewer than 18\% of individuals and the
 $n$-gram branch does nearly all of the work.  Because the BSI
 operates on observed population frequencies in a large reference
-corpus, its classifications are essentially ground-truth; the bulk
-of the misclassification risk lies in the $n$-gram branch.
+corpus, we treat its classifications as being ground-truth, with 
+misclassification risk coming from $n$-gram classification.
 
 \input{../tables/tab_classification_methods.tex}
 
 \subsection{Held-out validation}
 
-We evaluate the $n$-gram branch by name-level hold-out: for each
-origin we randomly split the unique surnames in the reference
-corpus into 90\% training and 10\% test; we rebuild the $n$-gram
-profile on the training names (with the same English-overlap
-cleaning as the production pipeline); and we classify each held-out
-name.  Repeating this ten times yields stable estimates of the two
-error rates we care about:
+We evaluate the $n$-gram classification by name-level hold-out.  We
+split the unique surnames in the England-1851 reference corpus into
+90\% training and 10\% test, and likewise split each origin's
+reference corpus.  We rebuild the $n$-gram profiles on the training
+names and classify each held-out name against the retrained
+profiles, yielding:
 
 \begin{itemize}
-\item $\alpha$: the rate at which a truly origin surname is labelled
+\item $\alpha$: the rate at which a truly-origin surname is labelled
   English (false-positive for English-changing),
-\item $\beta$: the rate at which a truly English surname is labelled
+\item $\beta$: the rate at which a truly-English surname is labelled
   origin (false-negative).
 \end{itemize}
 
-\noindent Because the BSI is defined only for names with five or
-more pooled occurrences---so a held-out unique name is almost never
-on the BSI path---these held-out errors describe the $n$-gram
-branch.  To convert them to \textit{hybrid} error rates we multiply
-by the share of production classifications that actually take the
-$n$-gram branch, $1 - w_{\text{BSI}}$, treating the BSI branch as
-essentially exact:
+\noindent To convert $n$-gram error rates to error rates for the
+combined $n$-gram/BSI classifier we multiply by the share of production
+classifications that use $n$-grams,
+$1 - w_{\text{BSI}}$, treating the BSI branch as exact:
 \[
     \alpha_{\text{hybrid}} = (1 - w_{\text{BSI}})\,\alpha,
     \qquad
@@ -423,12 +441,12 @@ $w_{\text{BSI}}$ by origin; then the observed and corrected
 English-changer shares both as a percentage of changers
 ($p_{\text{obs}}$, $p_{\text{corr}}$) and as a percentage of all
 father--son pairs (that is, multiplied by the origin-specific
-father--son mismatch rate, which is what Figure~1 reports).  The
-cross-origin picture is preserved: Austria, Poland, and Russia
-remain at the top of the ranking; China and Japan at the bottom.
-Corrected total English-changer rates are typically within one
-percentage point of the observed rate, and the cross-origin spread
-(Austria highest, China and Japan lowest) is unchanged.
+father--son mismatch rate, which is what Figure~1 reports).  We see
+that adjustment for misclassification lowers the population levels of
+English-changers for every origin group, making the estimates reported
+in the main paper conservative in the sense that they likely overstate
+the rate of English-changes. (Note: misclassification error is
+separate from the unobserved changer adjustment.)
 
 \input{../tables/tab_validation.tex}
 
