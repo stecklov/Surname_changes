@@ -21,7 +21,18 @@
 \affil[b]{Department of Sociology, University of British Columbia}
 \leadauthor{Goldstein}
 
-\significancestatement{Surname changes have long been considered integral to immigrant assimilation into the American mainstream and an obstacle for longitudinal research on immigrants. Using a novel source -- Social Security applications from 1936 to 1970 -- we produce the first population-level estimates of immigrant surname change across 11 national-origin groups from Europe, the Middle East, and Asia. Name change was rare. Those who did change mostly simplified spelling (Papadopoulos $\to$ Pappas), with only about 5\% concealing their ethnic origins (Papadopoulos $\to$ Pope). These findings challenge the widespread belief that immigrants disguised their foreign origins to ``become White'' and open a path to linking immigrant generations across historical records.}
+\significancestatement{Surname changes have long been considered
+  integral to immigrant assimilation into the American mainstream and
+  an obstacle for longitudinal research on immigrants. Using a novel
+  source -- Social Security applications from 1936 to 1970 -- we
+  produce the first population-level estimates of immigrant surname
+  change across 11 national-origin groups from Europe, the Middle
+  East, and Asia. Name change was rare. Those who did change mostly
+  simplified spelling (Papadopoulos $\to$ Pappas), with only about 5\%
+  concealing their ethnic origins (Papadopoulos $\to$ Pope). These
+  findings challenge the widespread belief that immigrants disguised
+  their foreign origins to ``become White'' and open a path to linking
+  immigrant generations across historical records.}
 
 
 \keywords{ethnicity $|$ immigration $|$ name changes $|$
@@ -333,7 +344,7 @@ English name.
   Countries are ordered by the rate of English changers of surnames
   (red bars; adjusted rate shown at right).  The English-changer
   rate is multiplied by 1.5$\times$ to account for estimated
-  pre-changers (see Section~\ref{sec:unobserved}).
+  pre-changers (see Section~\ref*{sec:unobserved}).
   The large dark green bars show that the vast majority
   of immigrants kept their ethnic surname unchanged.}
 \label{fig:bar}
@@ -347,7 +358,7 @@ Figure~\ref{fig:bar}.  The estimated fraction of immigrants who
 concealed their ethnic background is given by the red bar. This
 includes observed name changes to English names, where fathers and
 sons differ, and our estimate of same-named fathers and sons who are
-likely to have both changed their name (see Section~\ref{sec:unobserved}).
+likely to have both changed their name (see Section~\ref*{sec:unobserved}).
 The dark green non-changers
 are the fraction of sons who report a matching ethnic last name. Light
 green ethnic changers are sons with ethnic names that differ from
@@ -403,7 +414,7 @@ most common in the Deep South, where the rate exceeded 10\%.
   bars 95\% CIs.  Linear probability model with census-division fixed
   effects; standard errors clustered by zip3; additional controls for
   time period and age of applicant.  Full coefficient table and
-  origin-specific estimates in Section~\ref{sec:regression}.
+  origin-specific estimates in Section~\ref*{sec:regression}.
 }
 \label{fig:bunmd_regression}
 \end{figure*}
@@ -412,7 +423,7 @@ most common in the Deep South, where the rate exceeded 10\%.
 
 The multivariate individual and community-level predictors of changing
 to an English-sounding name are shown in
-(Figure~\ref{fig:bunmd_regression}). The average retirement benefits
+Figure~\ref{fig:bunmd_regression}. The average retirement benefits
 of the zipcode (zipben) in which applicants live late in life proxies
 for earning potential. Ethnic networks is measured by the share of
 same-ethnic applicants living in the 3-digit zipcode area, roughly
@@ -434,7 +445,7 @@ challenges of having a foreign name) raises the English-change rate
 by roughly 1.5 percentage points across the interquartile range. The
 low English-name change rates for Asian immigrants from Japan and
 China persist even after controlling for these other factors
-(see Section~\ref{sec:regression} for the full coefficient table and origin-specific
+(see Section~\ref*{sec:regression} for the full coefficient table and origin-specific
 heterogeneity estimates).
 
 Finally, we briefly explore the name-changes among Jews, for whom
@@ -450,7 +461,7 @@ their origins. The literature is correct in identifying Jews as among
 the most frequent surname changers, but misses the modal behavior --
 that even among immigrants with the most distinctive Jewish names, the
 vast majority chose to keep rather than change their surnames (see
-Section~\ref{sec:djn} for the DJN list and the per-origin breakdown).
+Section~\ref*{sec:djn} for the DJN list and the per-origin breakdown).
 
 \section*{Discussion}
 
@@ -525,7 +536,7 @@ to the next.
 
 \section*{Materials and Methods}
 
-All data is publicly available. (See Section~\ref{sec:availability} for the code
+All data is publicly available. (See Section~\ref*{sec:availability} for the code
 repository and data-access details).
 
 \subsection*{Data}
@@ -542,13 +553,13 @@ Greece, China, Hungary, Austria, Egypt, Japan, and Iran), chosen for
 their mix of European, Middle Eastern, and Asian origins subject to
 20\textsuperscript{th}-century nativist and racial discourses, and for
 having enough distinctive names to support origin-specific $n$-gram
-classifiers.  Table~\ref{tab:bunmd_counts} in the Supplementary Information gives the full
-sample selection process and per-origin counts.  Section~\ref{sec:zipcheck} checks that the
+classifiers.  Table~\ref*{tab:bunmd_counts} in the Supplementary Information gives the full
+sample selection process and per-origin counts.  Section~\ref*{sec:zipcheck} checks that the
 ZIP-residence filter does not bias the English-changer rate.
 
-The universe of ``English'' names is based on household heads in then
-2 percent sample of the 1851 British census
-\cite{ipums2025integrated}. See Section~\ref{sec:lists} for detail.
+The universe of ``English'' names is based on household heads in the 2
+percent sample of the 1851 British census
+\cite{ipums2025integrated}. See Section~\ref*{sec:lists} for detail.
 
 
 
@@ -601,8 +612,8 @@ classification of unknown names, with letter combinations serving as
 an indicator of familiarity or unfamiliarity -- and possibly of a
 particular national or ethnic origin.  Details of the reference
 lists (including the English-overlap cleaning step) are in
-Section~\ref{sec:lists}; held-out validation of the $n$-gram branch and a
-misclassification correction are in Section~\ref{sec:validation}.
+Section~\ref*{sec:lists}; held-out validation of the $n$-gram branch and a
+misclassification correction are in Section~\ref*{sec:validation}.
 
 
 \subsection*{Adjusting for unobserved changes}
@@ -623,7 +634,7 @@ arrived with their parents and changed their name simultaneously);
 (ii) a ratio method, which compares the ratio of unchanged English
 names (e.g., ROSS-ROSS) to the frequency of that same name as a target
 for English-changers (ethnic $\to$ ROSS). Details of the unobserved-changer
-adjustment are in Section~\ref{sec:unobserved}; Section~\ref{sec:robustness} reports robustness of the
+adjustment are in Section~\ref*{sec:unobserved}; Section~\ref*{sec:robustness} reports robustness of the
 rate to both the multiplier and the BSI classification threshold.
 
 
