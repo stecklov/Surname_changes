@@ -1,24 +1,22 @@
-\contentsline {section}{\numberline {S1}Sample Construction in the BUNMD}{4}{section.1}%
-\contentsline {subsection}{\numberline {S1.1}Is the ZIP-residence filter selecting on name-changing?}{5}{subsection.1.1}%
-\contentsline {section}{\numberline {S2}Estimating Unobserved Changers}{7}{section.2}%
-\contentsline {subsection}{\numberline {S2.1}Method 1: age at immigration}{7}{subsection.2.1}%
-\contentsline {subsection}{\numberline {S2.2}Method 2: the ROSS ratio}{7}{subsection.2.2}%
-\contentsline {subsection}{\numberline {S2.3}Method 3: maternal maiden name validation}{8}{subsection.2.3}%
-\contentsline {subsection}{\numberline {S2.4}Summary}{8}{subsection.2.4}%
-\contentsline {section}{\numberline {S3}Reference Corpora for the Name Classifier}{9}{section.3}%
-\contentsline {subsection}{\numberline {S3.1}English reference: 1851 Great Britain census sample}{9}{subsection.3.1}%
-\contentsline {subsection}{\numberline {S3.2}Non-English profiles: BUNMD fathers' surnames}{9}{subsection.3.2}%
-\contentsline {subsection}{\numberline {S3.3}Cleaning: removing English overlap}{9}{subsection.3.3}%
-\contentsline {section}{\numberline {S4}Classifier Validation}{9}{section.4}%
-\contentsline {subsection}{\numberline {S4.1}How surnames are classified: BSI vs.\ $n$-gram}{10}{subsection.4.1}%
-\contentsline {subsection}{\numberline {S4.2}Held-out validation}{11}{subsection.4.2}%
-\contentsline {subsection}{\numberline {S4.3}Illustrative misclassifications}{12}{subsection.4.3}%
-\contentsline {section}{\numberline {S5}Distinctive Jewish Names}{13}{section.5}%
-\contentsline {section}{\numberline {S6}Regression Analysis of English-Changing}{14}{section.6}%
-\contentsline {subsection}{\numberline {S6.1}Specification}{14}{subsection.6.1}%
-\contentsline {subsection}{\numberline {S6.2}Full-model estimates}{15}{subsection.6.2}%
-\contentsline {subsection}{\numberline {S6.3}Heterogeneity by origin}{16}{subsection.6.3}%
-\contentsline {section}{\numberline {S7}Robustness of the English-Changer Rate}{17}{section.7}%
-\contentsline {subsection}{\numberline {S7.1}Sensitivity to the unobserved-changer multiplier}{17}{subsection.7.1}%
-\contentsline {subsection}{\numberline {S7.2}Sensitivity to the BSI classification threshold}{18}{subsection.7.2}%
-\contentsline {section}{\numberline {S8}Code and Data Availability}{19}{section.8}%
+\contentsline {section}{\numberline {S1}Sample Construction in the BUNMD}{3}{section.1}%
+\contentsline {subsection}{\numberline {S1.1}Sample selectivity}{4}{subsection.1.1}%
+\contentsline {section}{\numberline {S2}Estimating Unobserved Changers}{6}{section.2}%
+\contentsline {subsection}{\numberline {S2.1}Method 1: age at immigration}{6}{subsection.2.1}%
+\contentsline {subsection}{\numberline {S2.2}Method 2: the ROSS ratio}{6}{subsection.2.2}%
+\contentsline {section}{\numberline {S3}Reference Lists for the Name Classifier}{7}{section.3}%
+\contentsline {subsection}{\numberline {S3.1}English reference: 1851 Great Britain census sample}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {S3.2}Non-English lists: BUNMD fathers' surnames}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {S3.3}Cleaning: removing English overlap}{7}{subsection.3.3}%
+\contentsline {section}{\numberline {S4}Classifier Validation}{8}{section.4}%
+\contentsline {subsection}{\numberline {S4.1}How surnames are classified: BSI vs.\ $n$-gram}{8}{subsection.4.1}%
+\contentsline {subsection}{\numberline {S4.2}Held-out validation}{9}{subsection.4.2}%
+\contentsline {subsection}{\numberline {S4.3}Illustrative misclassifications}{10}{subsection.4.3}%
+\contentsline {section}{\numberline {S5}Distinctive Jewish Names}{11}{section.5}%
+\contentsline {section}{\numberline {S6}Regression Analysis of English-Changing}{12}{section.6}%
+\contentsline {subsection}{\numberline {S6.1}Specification}{12}{subsection.6.1}%
+\contentsline {subsection}{\numberline {S6.2}Full-model estimates}{13}{subsection.6.2}%
+\contentsline {subsection}{\numberline {S6.3}Heterogeneity by origin}{14}{subsection.6.3}%
+\contentsline {section}{\numberline {S7}Robustness of the English-Changer Rate}{15}{section.7}%
+\contentsline {subsection}{\numberline {S7.1}Sensitivity to the unobserved-changer multiplier}{15}{subsection.7.1}%
+\contentsline {subsection}{\numberline {S7.2}Sensitivity to the BSI classification threshold}{16}{subsection.7.2}%
+\contentsline {section}{\numberline {S8}Code and Data Availability}{17}{section.8}%

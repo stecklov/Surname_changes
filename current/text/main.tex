@@ -10,6 +10,8 @@
 \usepackage{xr}
 \externaldocument{supplementary}
 
+\graphicspath{{./figures/}{../figures/}}
+
 \begin{document}
 \title{From Brzezinski to Brzezinski: How 20th Century Immigrants Didn’t
   Have to Change their Last Names in Order to Become American}
@@ -29,8 +31,8 @@ did change their names. Studying 11 national origin groups from
 Europe, the Middle East, and Asia, we find that surname change
 was rare, with immigrants tending to keep even the most distinctive
 ethnic names.  Those who did change their last names were much more
-likely to simplify spelling (Papadopoulos --> Pappas) than try to
-conceal their ethnic origins (Papadopoulos --> Pope). These
+likely to simplify spelling (Papadopoulos $\to$ Pappas) than try to
+conceal their ethnic origins (Papadopoulos $\to$ Pope). These
 results call into question the need (and/or efficacy) of immigrants
 hiding their foreign origins in order to ``become White'' and suggest
 that it may be more possible than thought to use census and other
@@ -486,7 +488,7 @@ retained the paternal surname, 12\% made an ethnic change, and only
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/many_countries_bar.pdf}
+\includegraphics[width=\textwidth]{many_countries_bar.pdf}
 \caption{Last name changes among immigrants to the U.S., 1936--1970.
   Countries are ordered by the rate of English changers of surnames
   (red bars; adjusted rate shown at right).  The English-changer
@@ -529,7 +531,7 @@ Jews.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/usa_map_of_english_changing.pdf}
+\includegraphics[width=\columnwidth]{usa_map_of_english_changing.pdf}
 \caption{Geography of ethnicity-hiding surname changes, 1936--1970.
   The map shows the percentage of immigrants whose surname changed to
   an English-sounding name, by Census division.  Rates are lowest in
@@ -550,7 +552,7 @@ most common in the Deep South, where the rate exceeded 10\%.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_bunmd_regression_v2.pdf}
+\includegraphics[width=\textwidth]{fig_bunmd_regression_v2.pdf}
 \caption{Correlates of English-surname changing among male immigrants
   in the BUNMD (1936--1970 SS-5 applications).  (A) Origin effects
   relative to Italy, sorted within the European group; Asian origins
@@ -681,11 +683,12 @@ to the next.
 
 
 
-\paragraph{Data and Methods}
+\section*{Materials and Methods}
 
-Replicability code is available at ... (see Section~\ref{sec:availability} for the code
+All data is publicly available. (See Section~\ref{sec:availability} for the code
 repository and data-access details).
 
+\subsection*{Data}
 
 Sons' and fathers' names are recorded in Social Security Applications
 (SS-5), available in the Berkeley Unified Numident Mortality database
@@ -700,8 +703,16 @@ their mix of European, Middle Eastern, and Asian origins subject to
 20\textsuperscript{th}-century nativist and racial discourses, and for
 having enough distinctive names to support origin-specific $n$-gram
 classifiers.  Table~\ref{tab:bunmd_counts} in the Supplementary Information gives the full
-sample funnel and per-origin counts.  Section~\ref{sec:zipcheck} checks that the
+sample selection process and per-origin counts.  Section~\ref{sec:zipcheck} checks that the
 ZIP-residence filter does not bias the English-changer rate.
+
+The universe of ``English'' names is based on household heads in then
+2 percent sample of the 1851 British census
+\cite{ipums2025integrated}. See \Section~\ref{sec:lists} for detail.
+
+
+
+\subsection*{Name classification}
 
 We use a combination of methods that allow us to classify both common
 and rare surnames.
@@ -754,7 +765,7 @@ Section~\ref{sec:lists}; held-out validation of the $n$-gram branch and a
 misclassification correction are in Section~\ref{sec:validation}.
 
 
-\subsection*{Classification}
+\subsection*{Adjusting for unobserved changes}
 
 Our classification of name changes is done in two stages. Initially,
 we group sons' surnames into 4 groups, according to (a) whether
@@ -771,7 +782,7 @@ immigrants who arrive before age 16 (and are thus likely to have
 arrived with their parents and changed their name simultaneously);
 (ii) a ratio method, which compares the ratio of unchanged English
 names (e.g., ROSS-ROSS) to the frequency of that same name as a target
-for English-changers (ethnic-->ROSS). Details of the unobserved-changer
+for English-changers (ethnic $\to$ ROSS). Details of the unobserved-changer
 adjustment are in Section~\ref{sec:unobserved}; Section~\ref{sec:robustness} reports robustness of the
 rate to both the multiplier and the BSI classification threshold.
 
