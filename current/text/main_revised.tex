@@ -1,0 +1,675 @@
+\documentclass[9pt,twocolumn,twoside,final]{pnas-new}
+\templatetype{pnasresearcharticle}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\definecolor{aiorange}{RGB}{255,165,0}
+\newenvironment{ai_text}{\color{aiorange}}{}
+% Revision markup: new material for resubmission shown in purple.
+\newcommand{\rev}[1]{\textcolor{purple}{#1}}
+
+\usepackage{xr}
+\externaldocument{supplementary_revised}
+
+\graphicspath{{./figures/}{../figures/}}
+
+\begin{document}
+\title{From Brzezinski to Brzezinski: How 20th Century Immigrants Didn’t
+  Have to Change their Last Names in Order to Become American}
+\author[a]{Joshua R. Goldstein}
+\author[b]{Guy Stecklov}
+\affil[a]{Department of Demography, University of California, Berkeley}
+\affil[b]{Department of Sociology, University of British Columbia}
+\leadauthor{Goldstein}
+
+\significancestatement{Surname changes have long been considered
+  integral to immigrant assimilation into the American mainstream and
+  an obstacle for longitudinal research on immigrants. Using a novel
+  source -- Social Security applications from 1936 to 1970 -- we
+  produce the first population-level estimates of immigrant surname
+  change across 11 national-origin groups from Europe, the Middle
+  East, and Asia. Name change was rare. Those who did change mostly
+  simplified spelling (Papadopoulos $\to$ Pappas), with only about 5\%
+  concealing their ethnic origins (Papadopoulos $\to$ Pope). These
+  findings challenge the widespread belief that immigrants disguised
+  their foreign origins to ``become White'' and open a path to linking
+  immigrant generations across historical records.}
+
+
+\keywords{ethnicity $|$ immigration $|$ name changes $|$
+  assimilation $|$ administrative data $|$ language classification}
+
+\begin{abstract}
+  Reports of parents' names in Social Security Application records
+  allow us to quantify for the first time at a population level the
+  extent and nature of historical last name changes by immigrants.
+  Our analysis of European, Middle Eastern, and Asian immigrants of
+  the early to mid-20th century finds that more than 80 percent kept
+  their last names. Computational linguistic analysis shows that most
+  name changes preserved ethnic signal, leaving only about 5 percent
+  of all immigrants trying to disguise their foreign origins. Of
+  these, Jewish immigrants had the highest rate of ethnicity-concealing
+  last name changes; Italian, Japanese, and Chinese immigrants all had
+  the lowest. Our proposed framework explains the variation: name
+  changes were rarest where ethnic community networks were densest and
+  where passing as unmarked was least credible -- as among visibly
+  non-white immigrants. Our findings challenge the dominant
+  assimilationist narrative that immigrants in this era had to shed
+  their foreign identities to enter the American mainstream.
+  ``Becoming white'' by adopting an English surname was not a large
+  part of historical immigrant experience. Rather, the overwhelming
+  majority of immigrants chose to openly preserve their ethnic origins
+  -- a finding that also suggests nominal record linkage of historical
+  immigrant populations is more feasible than previously assumed.
+\end{abstract}
+
+\dates{This manuscript was compiled on \today}
+
+\maketitle
+\thispagestyle{firststyle}
+\abscontent
+
+\makeatletter
+\noindent
+\colorbox{pnasblueback}{\parbox{\dimexpr\columnwidth-2\fboxsep}{%
+  \vskip4pt
+  \sffamily\fontsize{8}{10}\selectfont
+  \textbf{Significance Statement}\par\vskip2pt
+  \@significancestatement
+  \vskip4pt
+}}
+\global\let\@significancestatement\@undefined
+\makeatother
+\vskip10pt
+
+In the past, Marilyn Monroe was born Norma Jeane Mortenson, Kirk
+Douglas was born Issur Danielovitch, and Howard Cosell was born as
+Howard Cohen. But by the time of the Carter presidency, Zbigniew
+Brzezinski rose to become National Security Advisor without changing
+his name, and today his daughter, Mika Brzezinski, hosts TV news.
+Has there been a fundamental change in what it means to ``become
+American''? Or have surname changes at a population level never really
+been as common as popularly perceived?
+
+In this paper, we produce the first population-level estimates of
+immigrant name changes. We take advantage of newly available Social
+Security application records that report parental names
+\cite{breen2022bunmd}, tracking father-to-son surname transmission
+across generations for European, Middle Eastern, and Asian immigrants
+of the early to mid-20th century. We find that more than 80 percent of
+immigrants kept their surnames intact. Of those who changed, we use
+methods from computational linguistics \cite{cavnar1994ngram} to
+distinguish between orthographic simplifications preserving ethnic
+signal (about 15 percent of immigrants) and the rare cases (only about
+5 percent) who adopted English-sounding names that hid their foreign
+origins.
+
+Our findings of infrequent change run counter to most of the
+literature.  Famously, H.L. Mencken referred to the ``wholesale
+anglicization of surnames,'' pointing out, ``That Smith, Brown and
+Miller remain in first, second and third places among the surnames of
+New York is surely no sound evidence of Anglo-Saxon
+survival.''\cite{mencken1919american} Numerous journalistic,
+genealogical, and linguistic studies explore surname changes, with
+Irish \cite{smith2009irish}, Greek \cite{alatis1955greek}, Polish
+\cite{brzezinski1963polish}, and Italian \cite{fucilla1943italian}
+surnames receiving particular attention, but these studies are all
+case studies of name changes that occurred, and ignore the
+population-level preservation of distinctive ethnic names.  The most
+comprehensive study of surname changes to date uses New York City
+court archives of largely-Jewish name change petitions
+\cite{fermaglich2018rosenberg}, but this design also ignores
+those who kept their names.
+
+Our study focuses on immigrants from non-English-speaking origin
+countries whose integration into American society was contested in the
+early 20th century: the ``new'' immigrants from Eastern Europe and the
+Mediterranean who were seen as racial ``inferiors'' by nativist racial
+theory \cite{grant1916passing, jacobson1998whiteness}, the Germans
+and Austrians who faced hostility during the two World Wars
+\cite{fouka2019backlash}, and Middle Eastern and Asian immigrants
+whose legal membership in American society was contested \cite{haneylopez1996white,ngai1999architecture}. The
+assimilation of the European groups has inspired a series of histories
+of the form ``how the ... became White'' \cite{ignatiev1995irish,
+  brodkin1998whiteness, roediger2005working}.\footnote{We leave Spanish-speaking
+  immigrants out of the current study because different methods would
+  be needed to account for their distinct surname practice of
+  combining paternal and maternal last names. We also omit
+  African-origin immigrants -- who at this time were largely entering
+  via the Caribbean and came without a single linguistic marker of
+  their identity due to the mixed language origin of this region.}
+
+
+% legal . Immigrants from Eastern Europe and the Mediterranean
+% were the primary targets of nativist racial theory, with Jews, Slavs,
+% Italians, and Greeks all classified as racially inferior by
+% contemporary theorists \cite{grant1916passing, jacobson1998whiteness},
+% but not subject to formal legal exclusion
+% \cite{ngai1999architecture}.  The gradual assimilation of these
+% European groups has inspired a series of histories of the form ``how
+% the ... became White'' \cite{ignatiev1995irish, brodkin1998whiteness,
+%   roediger2005working}. Germans faced anti-German hostility during the
+% two World Wars \cite{fouka2019backlash}.  Asian and Middle Eastern
+% immigrants faced a long history of racism and legal exclusion
+% \cite{haneylopez1996white}, which gave them powerful incentives to
+% obscure their origins through name changes.
+
+Our study has three primary motivations. The first is to contribute to
+the historical debate over the extent to which European immigrants had
+to hide their origins in order to join the American mainstream
+\cite{gordon1964assimilation, alba2003remaking} and the competing
+narrative that they could retain their ethnic identity
+\cite{glazer1963melting} because, in the context of the Black/white
+color line, they were ``white on arrival'' \cite{guglielmo2003white}.
+This debate also has implications for the ``ethnic revival'' of the
+1970s \cite{novak1972unmeltable, waters1990ethnic}. Second, we aim to
+understand the various competing psychological and social factors that
+led immigrants to keep their names even in the face of hostility,
+allowing for variation in the ability of immigrants to hide their
+foreign origins and the psychological motivations of immigrants torn
+between past attachments and future hopes.  Finally, our estimates of
+surname change rates provide a benchmark for assessing whether the
+historical record-linkage revolution \cite{abramitzky2022streets} can be reliably
+extended to immigrant populations.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection*{A Framework for Interpreting Surname Change}
+
+We formalize the decision to retain or change a last name to help
+sort out the various competing considerations.  Our approach combines
+Goffman's ideas about ``marked'' and ``unmarked'' social categories
+with Akerlof and Kranton's economics-inspired models of identity
+choice.\footnote{Our framework also
+draws on Fryer and Levitt's \cite{fryer2004black} treatment of passing
+probability in the context of distinctive names for Black Americans
+and on formal models of ethnic identity choice
+\cite{shayo2009ethnicidentity, bisin2016bend}.}
+
+We imagine that an immigrant with an ethnically marked surname
+chooses whether to change it by weighing the material, psychological,
+and social costs and benefits.  Formally, change occurs when
+$$
+w_1 p - w_0 \;>\;  B \delta + c,
+$$
+where $w_0$ and $w_1$ are material payoffs (wages, occupational
+access, safety) to being read as marked and unmarked respectively, $p$
+is the probability of a surname change allowing ``passing'' as
+unmarked given appearance, accent, and other non-name signals, $B$ is
+the identity value of co-ethnic belonging, including both the
+subjective psychological benefits and the objective (e.g., network)
+effects, $\delta$ is the fraction of belonging lost by changing the
+last name, and $c$ is the net transaction cost in terms of time and
+energy of changing a surname, minus the inconvenience of retaining it.
+
+The framework yields several predictions that structure our empirical
+analysis.  (1) Surname change should be rare when $p$ is small,
+regardless of the size of $w_1 - w_0$, because for visible minorities,
+changing a name does not allow them to ``pass.''  (2) Holding $p$
+fixed, change rates should rise with the cost of remaining marked (a
+fall in $w_0$ or a rise in $w_1$), which may come from group-targeted
+labor-market discrimination or variation in individual earnings
+potential.  (3) Identity change rates should fall with the density and
+value of co-ethnic belonging $B$. All other things equal, surname
+change rates should be lower in immigrant neighborhoods and higher in
+small, dispersed populations.  (4) Independent of their ethnic signal,
+name change rates should be higher for names that have high day-to-day
+transaction costs (e.g., long names or names one has to spell out
+repeatedly), lowering the net transaction cost $c$ of changing a
+name.
+
+
+\subsection*{Challenges of measurement}
+
+The mass digitalization of census manuscripts has produced a new era
+of quantitative historical research, with the ability to track
+individuals over time using nominal record linkage \cite{ipums2025integrated}.  But censuses
+themselves cannot be used to study name changes because there is no
+reliable way to link individuals that does not use names as at least
+one of the matching criteria.
+
+Historians studying name changes usually rely on official records of
+legal name changes \cite{fermaglich2018rosenberg}. However, a feature
+of American law is that legal proceedings are not required for name changes -- and it is
+thought that the vast majority of name changes that did occur were not
+recorded \cite{fermaglich2018rosenberg, baker2021legalname}.\footnote{Contrary to popular belief, immigration officials did not change immigrant names at ports of entry \cite{fermaglich2018rosenberg}.} Thus,
+studies of legal proceedings do not allow population-level measurement of
+name-change rates: both because many changers did not go to court, and
+because all those who kept their names are left out.
+
+The key to measuring name change rates is thus to have a recording of
+every person's original name and changed name in a single common
+source that does not itself rely on record linkage. Here we
+take advantage of a unique, large scale data source: Social
+Security application records (see Data and Methods). These
+applications required reporting of birth place
+(allowing measurement of immigrant status), own first and last name
+and the first and last name of both parents.
+
+For men, who do not typically change their last name with marriage,
+immigrants reporting different last names for themselves and for their
+father is evidence of a name change. However, concordance of names
+(e.g., ``Smith'' for father and son) does not necessarily mean there
+was no name change, as father and son could have immigrated together
+and both changed their names, or an adult son may be reporting his
+father's name in an Americanized manner, regardless of whether the
+father also changed.
+
+% We
+% estimate the rate of such ``invisible changes'' to inflate the
+% observed changes by about 50 percent. (See methods)
+
+We use automated language classification methods to understand the
+kinds of changes we do observe and to estimate the changes we do not
+observe when father and son names changed together.  For those who
+change their surname, we distinguish between {\em ethnic} changes --
+those that retain their recognizable foreign origin -- and {\em
+  English} changes that hide foreign origins. (Papadopoulos $\to$ Pappas
+would be an {\em ethnic} change, whereas Papadopoulos $\to$ Pope would be
+an {\em English} change.) Our approach uses name-frequency methods
+for common names and n-gram methods for rare names to distinguish
+English-sounding names from Ethnic-sounding names. For matched
+father-son names, we use similar methods to estimate the share of 
+name changes that we do not observe directly. Details are given in the
+methods section.
+
+\section*{Results}
+
+\subsection*{Retention of ethnically distinctive names}
+
+\input{table1_extended}
+
+The general pattern in the SS-5 applications is that even the most
+ethnic-sounding names are usually retained.  When changes occur, they
+only rarely mask ethnic origins.
+
+Before turning to population estimates, we begin with
+Table~\ref{tab:examples}, which illustrates retention and change for
+selected common names from each ethnic origin.  For Poland, we show
+examples of Slavic (Kowalski) and Jewish (Rosenberg) surnames.  Most
+changes were to other ethnic names (e.g., Pappas, Papas, and Parris)
+rather than entirely de-ethnicized (e.g., Patterson and Pope).  Even
+Rosenberg -- a Jewish name made notorious by the Soviet-spy conviction
+of Ethel and Julius Rosenberg -- was rarely changed, and when it was,
+more often to a recognizably Jewish name like Rosen or Berg than to an
+English name like Ross.  Changes usually retain some element of
+father's name: a first letter, a syllable or a translation.  Seemingly
+unrelated ethnic changes are sometimes because applicants carry their
+mother's name (Elsner, Grundgeiger, Pikacs; marked $\ddagger$ in the
+table).  Different naming traditions mean that some groups (e.g.,
+Egypt) have applicants who sometimes report their father's first name
+as their own last name (marked $\S$).  Across all examples, we see
+that the vast majority of applicants kept the name of their father: on
+average across the twelve origin rows, 83\% of sons retained the
+paternal surname, 12\% made an ethnic change, and only 5\% adopted an
+English name.
+
+
+
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{many_countries_bar.pdf}
+\caption{Last name changes among immigrants to the U.S., 1936--1970.
+  Countries are ordered by the rate of English changers of surnames
+  (red bars; adjusted rate shown at right).  The English-changer
+  rate is multiplied by 1.5$\times$ to account for estimated
+  pre-changers (see Section~\ref*{sec:unobserved}).
+  The large dark green bars show that the vast majority
+  of immigrants kept their ethnic surname unchanged.}
+\label{fig:bar}
+\end{figure*}
+
+\subsection*{Population-level rates across 11 origins}
+
+The frequencies and types of name changes for the entire population of
+immigrants from the 11 origin countries are shown in
+Figure~\ref{fig:bar}.  The estimated fraction of immigrants who
+concealed their ethnic background is given by the red bar. This
+includes observed name changes to English names, where fathers and
+sons differ, and our estimate of same-named fathers and sons who are
+likely to have both changed their name (see Section~\ref*{sec:unobserved}).
+The dark green non-changers
+are the fraction of sons who report a matching ethnic last name. Light
+green ethnic changers are sons with ethnic names that differ from
+their fathers.
+
+The lowest rates of ethnically-concealing surname changes are for
+Italian, Chinese, and Japanese immigrants. The highest are for
+Hungary, Russia, Poland and Austria. Greece, Germany, Egypt and Iran
+are all intermediate.
+
+The pattern of name changes that retain their ethnic valence
+(``ethnic-changers'') is quite different from English-name
+changes. China and Greece have the lowest rate of identical names for
+father and son, because ethnic-changes are so frequent. Both languages
+involve originally non-Roman writing systems, which we suspect is part of
+the instability.
+
+The highest rates of ethnically-concealing changes (Hungary, Russia,
+Poland, and Austria) are all for origins with a large fraction of
+Jews.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{usa_map_of_english_changing.pdf}
+\caption{Geography of ethnicity-hiding surname changes, 1936--1970.
+  The map shows the percentage of immigrants whose surname changed to
+  an English-sounding name, by Census division.  Rates are lowest in
+  the Northeast gateway regions where co-ethnic communities were
+  largest (3--5\%) and highest in the South (10--11\%), where immigrants
+  were fewer and the racial climate more restrictive.}
+\label{fig:usa_map}
+\end{figure}
+
+\subsection*{Geography}
+
+Shifts to English-sounding names were rare nationwide, but rarest in
+the Northeast (see Figure~\ref{fig:usa_map}), including New York
+City. Only 3.2\% of New England immigrants concealed the foreign
+origin of their names, and just 4.6\% of those in the Mid-Atlantic
+states of New York, New Jersey, and Pennsylvania. Such changes were
+most common in the Deep South, where the rate exceeded 10\%.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_bunmd_regression_v2.pdf}
+\caption{Correlates of English-surname changing among male immigrants
+  in the BUNMD (1936--1970 SS-5 applications).  (A) Origin effects
+  relative to Italy, sorted within the European group; Asian origins
+  (low $p$) shown in red.  (B) Interquartile-range effects for the
+  three framework-mapped covariates: Scrabble score of father's
+  surname ($c$), own-origin share of zip3 ($B$), and zip-level
+  retirement benefit ($w_1 p - w_0$). Thick bars are 50\% CIs, thin
+  bars 95\% CIs.  Linear probability model with census-division fixed
+  effects; standard errors clustered by zip3; additional controls for
+  time period and age of applicant.  Full coefficient table and
+  origin-specific estimates in Section~\ref*{sec:regression}.
+}
+\label{fig:bunmd_regression}
+\end{figure*}
+
+\subsection*{Individual and community-level correlates}
+
+The multivariate individual and community-level predictors of changing
+to an English-sounding name are shown in
+Figure~\ref{fig:bunmd_regression}. The average retirement benefits
+of the zipcode (zipben) in which applicants live late in life proxies
+for earning potential. Ethnic networks is measured by the share of
+same-ethnic applicants living in the 3-digit zipcode area, roughly
+similar in size to U.S. counties. We express both zipben and co-ethnic
+share as their percentile value compared to other geographies, with 0
+being the bottom of the scale and 1.0 being the top. Japan and China
+serve as examples of visible minorities.
+
+The average English-change rate is 3.3 percent for this
+sample.\footnote{This low average results from the heavy
+  representation of Italians, who are a low-changing group.} Changing
+from the lower to the upper ends of the inter-quartile range is
+associated with an increase in the English-change rate by about 1
+percentage point. In the opposite direction, living among more co-ethnics is 
+associated with a lower English-name change. A higher
+Scrabble score for the father's surname
+\cite{biavaschi2017americanization} (our proxy for day-to-day
+challenges of having a foreign name) raises the English-change rate
+by roughly 1.5 percentage points across the interquartile range. The
+low English-name change rates for Asian immigrants from Japan and
+China persist even after controlling for these other factors
+(see Section~\ref*{sec:regression} for the full coefficient table and origin-specific
+heterogeneity estimates).
+
+Finally, we briefly explore the name-changes among Jews, for whom
+hiding ethnic origins is thought to have been perhaps most common
+\cite{fermaglich2018rosenberg}. We restrict ourselves to changes for
+immigrants who report their fathers as having one of 36 Distinctive
+Jewish Names \cite{chiswick2009rise} -- names such as Shapiro,
+Goldstein, or Cohen, which are nearly exclusively held by Jews
+($N = 2{,}326$). We find that even in this most-marked group 88.3\%
+retain their name, 5.2\% change to a different ethnically recognizable
+name, and only 6.4\% change to an English-sounding name that hides
+their origins. The literature is correct in identifying Jews as among
+the most frequent surname changers, but misses the modal behavior --
+that even among immigrants with the most distinctive Jewish names, the
+vast majority chose to keep rather than change their surnames (see
+Section~\ref*{sec:djn} for the DJN list and the per-origin breakdown).
+
+\section*{Discussion}
+
+For immigrants, becoming American in the 20th century did not consist
+of hiding ethnic origins. Even Jews, the most frequently cited group
+for last name changes, ended up overwhelmingly keeping their marked
+names.  For all groups, changes to English-sounding surnames were the
+rare exception, not the rule. Becoming American was a question of
+showing allegiance \cite{goldstein2016patrick} while
+acknowledging foreign origins: adopting or being given an ``American''
+first name and retaining an ethnic surname was the most common
+behavior for entering the American mainstream.
+
+Why did immigrants keep their names? One explanation -- due to
+Guglielmo -- is that Europeans, at least, were ``white on arrival.''
+That is, despite the abundant rhetoric decrying immigrants as
+inferior, being on the white-side of the American color line was what
+mattered. Another is that for Asians and others who remained
+distinctive through appearance, accent, dress, or language, changing
+their surname was not enough to disguise their foreign origins. A
+third reason is that there were costs to changing one's identity, both
+in personal, psychological terms and in terms of the benefits of
+embeddedness in ethnic social networks.
+
+The formal model of identity choice provides an accounting for these
+factors, which our empirical results largely support (even if not
+providing causal identification).  The regression correlates in
+Figure~\ref{fig:bunmd_regression} line up with the four predictions of
+our framework: (i) a low rate of English-changes for visible
+minorities who have a small chance of passing (a low $p$); (ii) a
+lower rate of English changes for those living near co-ethnics (high
+$B$); (iii) more surname changes for those whose original name had
+higher day-to-day costs in terms of spelling and communication; and
+(iv) higher change rates for those with more to gain, with a larger
+gap between $w_1 - w_0$. These empirical consistencies do not exhast the possible set of explanations, omitting facotrs that we were unable to measure -- for example the bureaucratic costs of name changes or variation in the importance individuals and groups put on preserving family tradition''
+
+
+A result that is outside of our framework is
+the high rate of English-changers in the Deep South, where rates
+exceeded 10\% despite sparse immigrant populations.  Extending
+Guglielmo's ``white on arrival'' logic \cite{guglielmo2003white}, we
+would expect a sharper black/white divide to reduce the pressure on
+European immigrants to further differentiate themselves from other
+whites, predicting \emph{lower} English-changer rates where the color
+line is most salient.  The Deep South shows the opposite, suggesting
+that strong anti-immigrant sentiment \cite{higham1955strangers}
+outweighed the advantage of being on the white side of the color line.
+
+
+The pattern of surname changes that did occur suggests an additional
+personal motivation to why such changes were so rare. Immigrant name
+changers usually kept some linguistic connection to their original
+name, such as a first letter, a translated meaning, or a shortening
+(Papadopoulos $\to$ Pappas; Rosenberg $\to$ Rosen).  This is consistent
+with the idea that they were not replacing one identity with a
+completely different one but rather maintaining a bridge that connected
+their new ``American'' selves to their own personal family histories. We believe
+that this is consistent with the psychological challenges of
+immigrants.  As Handlin recounts in his classic,
+\emph{The Uprooted}, immigrants were no longer in the ``old country''
+but not yet ``at home.'' For most, an inherent part of being an immigrant
+was retaining some connection to the past, even while becoming American.
+
+ Our findings also suggest a reinterpretation of the
+``ethnic revival'' of the 1970s \cite{novak1972unmeltable}. In light of the fact that people had
+kept their ethnic last names, the revival was less a recovery than a
+rediscovery of ethnicity that was already hiding in plain sight \cite{waters1990ethnic}.
+
+Finally, from a methodological perspective, because immigrants mostly
+kept their names, nominal record linkage of historical census and
+administrative data is more robust than one might fear. Name changes
+happened, but most immigrants should be linkable from one generation
+to the next.
+
+
+
+\section*{Materials and Methods}
+
+All data is publicly available. (See Section~\ref*{sec:availability} for the code
+repository and data-access details).
+
+\subsection*{Data}
+
+Sons' and fathers' names are recorded in Social Security Applications
+(SS-5), available in the Berkeley Unified Numident Mortality database
+(BUNMD) \cite{breen2022bunmd}. The BUNMD contains 49.3 million
+records.  Restricting to men whose first SS-5 application was filed
+between 1936 and 1970 with complete birthplace, race, residence, and
+parental-name fields yields 11.0 million applicants, of whom 596
+thousand are foreign-born. Our main analysis covers the 195{,}368 men
+from our 11 origins of interest (Italy, Germany, Poland, Russia,
+Greece, China, Hungary, Austria, Egypt, Japan, and Iran), chosen for
+their mix of European, Middle Eastern, and Asian origins subject to
+20\textsuperscript{th}-century nativist and racial discourses, and for
+having enough distinctive names to support origin-specific $n$-gram
+classifiers.  Table~\ref*{tab:bunmd_counts} in the Supplementary Information gives the full
+sample selection process and per-origin counts.  Section~\ref*{sec:zipcheck} checks that the
+ZIP-residence filter does not bias the English-changer rate.
+
+\rev{The BUNMD sample is concentrated on people dying between 1988 and
+2005, so it consists overwhelmingly of immigrants born after 1900.
+Because immigrants typically arrived as children or young adults, the
+sample therefore captures those who reached the United States toward
+the end of, or after, the great waves of migration earlier in the
+century, rather than at their peak. In Section~\ref*{sec:cohorts} we
+show that immigrants born in the 19th century, whom we take to have
+arrived earlier since we lack arrival dates, were only slightly more
+likely to adopt an English name. About 92\% retained a recognizably
+ethnic surname, compared with roughly 95\% for the sample as a whole.}
+
+The universe of ``English'' names is based on household heads in the 2
+percent sample of the 1851 British census
+\cite{ipums2025integrated}. See Section~\ref*{sec:lists} for detail.
+
+
+
+\subsection*{Name classification}
+
+We use a combination of methods that allow us to classify both common
+and rare surnames.
+
+For common surnames, we classify using the frequency distributions of
+last names from immigrants' fathers. We define a British Surname Index
+of the ``Englishness'' of a name in the same way that the ``Black Name
+Index'' \cite{fryer2004black} and ``Ethnic Name Index''
+\cite{goldstein2016patrick} defined their indices for first names.
+For surname $S_i$ and ethnic origin $j$ we write
+$$
+\text{BSI}_{ij} = \frac{p(S_i \mid \text{English})}{p(S_i \mid \text{English}) + p(S_i \mid \text{Ethnic origin } j)},
+$$
+where $p(S_i \mid \text{English})$ is the surname's frequency in the
+1851 British census and $p(S_i \mid \text{Ethnic origin } j)$ is its frequency among fathers
+of BUNMD applicants born in origin $j$. The index ranges from 0 for a
+name that occurs only in origin $j$ to 1 for a name that occurs only
+among the English; names with $\text{BSI}_{ij} > 0.5$ are classified
+as English. We compute the BSI only for surnames with at least five
+pooled occurrences in the English plus origin-$j$ reference lists;
+rarer names fall through to the $n$-gram classifier described below.
+For example, the fraction of 1851 English with the surname ``Pope'' is
+37/82K and the fraction of Greek immigrant fathers with surname
+``Pope'' is 1/16K, giving $\text{BSI}_{\text{Pope},\text{Greece}} = 0.88$.
+
+Many surnames are rare or even unique \cite{word2008surnames}. In
+order to classify rare names, we use computational n-gram-based
+methods. Each name is broken down into its single and multi-letter
+parts and compared to the distribution of these parts derived from a
+corpus of names known to be from a given origin. The classification is
+based on the rank-based methods of Cavnar and Trenkle
+\cite{cavnar1994ngram}. For example, the name KOVEL would be broken
+into the n-grams up to length 4 as \_K, O, V, E, L\_, \_KO, OV, VE,
+$\ldots$, \_KOVE, OVEL\_ and the rank of these sub-strings compared
+according to each of the languages being considered for
+classification. The language in which the n-grams are more commonly
+found is chosen. The corpus of names we use to build n-gram profiles
+are based on the SS-5 reports of father's names by applicant's country
+of birth (with obviously English names manually removed) and the
+British census of 1851 \cite{ipums2025integrated}, which has a
+relatively low number of immigrants.
+
+Our goal in using $n$-grams is to have a method that can be applied to
+any name, regardless of its frequency, and one that resembles human
+classification of unknown names, with letter combinations serving as
+an indicator of familiarity or unfamiliarity -- and possibly of a
+particular national or ethnic origin.  Details of the reference
+lists (including the English-overlap cleaning step) are in
+Section~\ref*{sec:lists}; held-out validation of the $n$-gram branch and a
+misclassification correction are in Section~\ref*{sec:validation}.
+
+
+\subsection*{Adjusting for unobserved changes}
+
+Our classification of name changes is done in two stages. Initially,
+we group sons' surnames into 4 groups, according to (a) whether
+father's and applicant's name matched and (b) whether their name is
+classified as ``English'' or ``non-English'' using the method
+described above. All applicants with matching names are initially
+categorized in the ``no change'' group; all non-matching English names
+are categorized as ``English-changers'', and all non-matching ethnic
+names are categorized as ``Ethnic-changers.'' In the second stage, we
+multiply the share of English-changers by an adjustment factor of 1.5,
+our upper-bound estimate of the rate of unobserved name-changes. This
+estimate is based on two independent estimates: (i) the fraction of
+immigrants who arrive before age 16 (and are thus likely to have
+arrived with their parents and changed their name simultaneously);
+(ii) a ratio method, which compares the ratio of unchanged English
+names (e.g., ROSS-ROSS) to the frequency of that same name as a target
+for English-changers (ethnic $\to$ ROSS). Details of the unobserved-changer
+adjustment are in Section~\ref*{sec:unobserved}; Section~\ref*{sec:robustness} reports robustness of the
+rate to both the multiplier and the BSI classification threshold.
+
+
+
+\bibliography{name_change}
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
