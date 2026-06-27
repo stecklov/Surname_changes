@@ -187,7 +187,7 @@ without origin fixed effects.}
 
 \begin{table}[H]
 \centering
-\rev{\caption{English-surname changing by birth cohort, foreign-born men
+\caption{\rev{English-surname changing by birth cohort, foreign-born men
   in the 11 analysis origins. ``Raw'' is the observed
   ethnicity-hiding rate; ``adjusted'' multiplies it by $1.5$ to account
   for unobserved pre-changers (Section~\ref{sec:unobserved}); ``retained''
@@ -736,15 +736,25 @@ move as we vary each choice.
 
 \subsection{Sensitivity to the unobserved-changer multiplier}
 
-Table~\ref{tab:robustness_multiplier} reports the English-changer
-rate under alternative multipliers $1.0\times$ (no unobserved-changer
-adjustment), $2.0\times$, and $2.5\times$.  The cross-origin
-\textit{ranking} is essentially invariant: Austria, Russia, Poland,
-and Hungary remain at the top; Italy, China, and Japan at the
-bottom.  Even at $2.5\times$, English-changer shares stay below
-20\% for every origin except Austria.
+\rev{The $1.5\times$ adjustment for unobserved pre-changers is a
+modeling assumption, not a neutral demographic fact: it rests on the
+assumptions that child-family surname changes are unobserved and that
+child and adult immigrant families changed at similar rates. Rather
+than impose this single global value or test arbitrary larger
+multipliers, we bound the adjustment using the observed origin-specific
+Ross ratios (Table~\ref{tab:ross}), each of which implies a multiplier
+of $1+\text{RATIO}_i$. These range from $1.05\times$ for the origin
+with the lowest ratio (Austria) to $1.54\times$ for the highest
+(Germany). Table~\ref{tab:robustness_ross_bounds} applies these two
+extreme multipliers uniformly to all origins, alongside the $1.5\times$
+central case. The cross-origin ranking is invariant; the central
+$1.5\times$ value sits near the top of this empirically grounded range;
+and even under the highest observed ratio every origin remains below
+12\% (maximum $11.0\%$, Austria). The data thus do not support
+multipliers large enough to make surname-based ethnic concealment
+common.}
 
-\input{../tables/tab_robustness_multiplier.tex}
+\input{../tables/tab_robustness_ross_bounds.tex}
 
 \subsection{Sensitivity to the BSI classification threshold}
 
