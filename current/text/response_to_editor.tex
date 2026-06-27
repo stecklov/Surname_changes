@@ -11,15 +11,14 @@
 \definecolor{oldgray}{gray}{0.45}
 % Reviewer / editor comment: italic, black, set off in a quote
 \newenvironment{comment}{\begin{quote}\itshape}{\end{quote}}
-% Our response: blue running text
-\newenvironment{response}{\par\color{respblue}}{\par}
-% Quoted ORIGINAL manuscript text (deleted/changed): gray
-\newenvironment{oldms}{\begin{quote}\color{oldgray}}{\end{quote}}
-% Quoted REVISED/new manuscript text: purple, matching the paper's \rev markup
-\newenvironment{newms}{\begin{quote}\color{purple}}{\end{quote}}
-% Run-in labels for before/after quotes
-\newcommand{\oldlab}{\noindent\textcolor{oldgray}{\bfseries\itshape Original text:}\par}
-\newcommand{\newlab}{\noindent\textcolor{purple}{\bfseries\itshape Revised text:}\par}
+% Our response: black running text
+\newenvironment{response}{\par}{\par}
+% Quoted manuscript text (original or revised): blue, set off in a quote
+\newenvironment{oldms}{\begin{quote}\color{respblue}}{\end{quote}}
+\newenvironment{newms}{\begin{quote}\color{respblue}}{\end{quote}}
+% Run-in labels for before/after quotes (black, our annotation)
+\newcommand{\oldlab}{\noindent{\bfseries\itshape Original text:}\par}
+\newcommand{\newlab}{\noindent{\bfseries\itshape Revised text:}\par}
 % Pending items for Josh to finish
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
 
@@ -45,40 +44,35 @@ Have to Change their Last Names in Order to Become American}\\[1ex]
 % =====================================================================
 % MAIN LETTER -- three paragraphs
 % =====================================================================
-Thank you for the opportunity to revise our manuscript, and for the
-careful and generous reading it received. We are grateful to both
-reviewers and to the editor: the reviewers found the paper ``ambitious
-and important'' and judged that it ``will stimulate a lot of new
-research,'' and they offered a set of constructive suggestions that
-have improved the paper. We have taken each one seriously.
+Thank you for the opportunity to revise our manuscript.  We are
+grateful to both reviewers and to the editor. The reviewers found the
+paper ``ambitious and important'' and judged that it ``will stimulate
+a lot of new research,'' and they offered a set of constructive
+suggestions that have improved the paper.
 
 In revising, we have (1)~sharpened the framing of our interpretive
-claims, making explicit that our design is descriptive rather than
-causally identifying and that we are able to evaluate only a subset of
-the mechanisms that may explain surname retention; (2)~stated more
-plainly the modeling assumptions behind our $1.5\times$ adjustment for
-unobserved changers, and added explicit bounds; (3)~evaluated the
-1880 U.S.\ census as an alternative ``American'' surname reference, and
-report the results below; (4)~expanded our discussion of the Southern
-pattern and connected it to research on regional prejudice;
-(5)~clarified the nature of the SS-5 record and added a new analysis of
-the birth-cohort coverage of our sample; and (6)~added a citation on
-regional prejudice and clarified several further points, as detailed
-below. All new or
-changed material in the manuscript is marked in purple; the
-corresponding before/after text is quoted in this letter.
+claims about variation in surname changing rates, making explicit that
+our design is descriptive rather than causally identifying and that we
+are able to evaluate only a subset of possible mechanisms;
+(2)~provided clearer justification for our $1.5\times$ adjustment for
+unobserved changers, and bounded this assumption with the extremes of
+the observed origin-specific ``ROSS'' ratios; (3)~evaluated the 1880
+U.S.\ census as an alternative ``American'' surname reference, which
+we decided not to include in the manuscript but report in this letter;
+(4)~connected the discussion of the Southern pattern with
+research on regional prejudice; (5)~clarified the nature of the SS-5
+record and added a new analysis of the birth-cohort coverage of our
+sample; and (6)~addressed several further points, as detailed below.
 
-We believe these changes have made the paper stronger, clearer, and
-more careful about the line between what we measure and what we infer.
 We hope the editor and reviewers find the revised manuscript suitable
 for publication in PNAS, and we thank you again for your time and
 attention.
 
 \bigskip
-\noindent Below we give a point-by-point response (in
-\textcolor{respblue}{blue}) to each comment. Reviewer text is shown in
-\textit{italics}; quotations from the revised manuscript are indented,
-with section and page references where helpful.
+\noindent Below we give a point-by-point response to each comment.
+Reviewer text is shown in \textit{italics}; quotations from the revised
+manuscript are indented and shown in \textcolor{respblue}{blue}, with
+section and page references where helpful.
 
 % =====================================================================
 \section*{Response to the Editor}
@@ -92,9 +86,7 @@ letter with your revision when you resubmit.
 \end{comment}
 \begin{response}
 We thank the editor for the encouraging assessment and for the
-opportunity to revise. This letter is the detailed cover letter
-requested; it documents our response to every reviewer comment and
-quotes the relevant manuscript changes.
+opportunity to revise.
 \end{response}
 
 % =====================================================================
@@ -106,8 +98,7 @@ However, I have a few concerns regarding the measurement strategy and
 theoretical interpretation.
 \end{comment}
 \begin{response}
-We thank Reviewer~1 for the close and constructive reading, and for
-the generous overall assessment. We respond to each of the four
+We thank Reviewer~1 and respond to each of the four
 concerns in turn.
 \end{response}
 
@@ -189,17 +180,9 @@ moving from estimates in the 5--8\% range to estimates approaching
 13--18\% materially changes the interpretation [\ldots].
 \end{comment}
 \begin{response}
-We agree on both points: the $1.5\times$ figure is a modeling
-assumption, not a neutral demographic fact, and the underlying ratios
-are heterogeneous across origins. We have made two changes.
+  We agree on that there is likely to be variation across origins. The rationale for choosing $1.5\times$ is in order to be conservative, choosing a uniform value close to the {\em highest} ROSS ratio ($1.54\times$ in Germany) rather than the lower, mean value of $\sim 1.3\times$.
 
-First, we revised the text of the SI section on unobserved changers to present
-the multiplier explicitly as an assumption, and to lay out the
-assumptions it rests on (that child-family changes are unobserved, and
-that child and adult immigrant families changed at similar rates).
-
-Second, we take the reviewer's point about the uniform multiplier
-directly. We agree that the larger multipliers in our original
+  Secondly, we agree that the larger multipliers in our original
 robustness table ($2.0\times$ and $2.5\times$) were arbitrary, and that
 appealing to a 20\% threshold was not a compelling way to set them
 aside. We have therefore removed those columns and replaced them with
@@ -211,9 +194,58 @@ origin with the \emph{lowest} ratio (Austria, $1.05\times$) and the one
 implied by the origin with the \emph{highest} ratio (Germany,
 $1.54\times$)---uniformly to all origins, alongside the central
 $1.5\times$ case. This shows the range actually supported by the
-observed heterogeneity, rather than an arbitrary one.
+observed heterogeneity, rather than an arbitrary one. For the editor's
+convenience we reproduce both the original and revised tables below; the
+two are computed on identical data, so the change is confined to the
+final two columns. 
 
-The result reinforces our conclusion. The central $1.5\times$ value
+\smallskip
+\noindent{\bfseries\itshape Original table (our original approach:
+arbitrary multipliers):}
+\begin{center}\color{respblue}\small
+\begin{tabular}{l r r r r r}
+\toprule
+Origin & $N$ & $1.0\times$ & $1.5\times$ & $2.0\times$ & $2.5\times$ \\
+\midrule
+Austria & 5{,}391 & 7.2 & 10.8 & 14.4 & 17.9 \\
+China & 12{,}057 & 0.8 & 1.2 & 1.6 & 2.0 \\
+Poland & 34{,}773 & 5.5 & 8.2 & 10.9 & 13.7 \\
+Russia & 17{,}362 & 5.1 & 7.7 & 10.2 & 12.8 \\
+Hungary & 10{,}915 & 4.7 & 7.0 & 9.3 & 11.7 \\
+Egypt & 2{,}055 & 4.1 & 6.1 & 8.2 & 10.2 \\
+Iran & 1{,}380 & 4.2 & 6.3 & 8.4 & 10.5 \\
+Germany & 37{,}622 & 3.8 & 5.7 & 7.6 & 9.5 \\
+Greece & 16{,}055 & 3.5 & 5.2 & 7.0 & 8.8 \\
+Japan & 1{,}801 & 1.1 & 1.6 & 2.1 & 2.6 \\
+Italy & 53{,}954 & 0.6 & 0.9 & 1.2 & 1.4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip
+\noindent{\bfseries\itshape Revised table (origin-specific Ross-ratio
+bounds; SI Table~S13):}
+\begin{center}\color{respblue}\small
+\begin{tabular}{l r r r r r}
+\toprule
+Origin & $N$ & $1.0\times$ & Low ($1.05\times$) & $1.5\times$ & High ($1.54\times$) \\
+\midrule
+Austria & 5{,}391 & 7.2 & 7.5 & 10.8 & 11.0 \\
+China & 12{,}057 & 0.8 & 0.8 & 1.2 & 1.2 \\
+Poland & 34{,}773 & 5.5 & 5.7 & 8.2 & 8.4 \\
+Russia & 17{,}362 & 5.1 & 5.4 & 7.7 & 7.9 \\
+Hungary & 10{,}915 & 4.7 & 4.9 & 7.0 & 7.2 \\
+Egypt & 2{,}055 & 4.1 & 4.3 & 6.1 & 6.3 \\
+Iran & 1{,}380 & 4.2 & 4.4 & 6.3 & 6.5 \\
+Germany & 37{,}622 & 3.8 & 4.0 & 5.7 & 5.8 \\
+Greece & 16{,}055 & 3.5 & 3.7 & 5.3 & 5.4 \\
+Japan & 1{,}801 & 1.1 & 1.1 & 1.6 & 1.6 \\
+Italy & 53{,}954 & 0.6 & 0.6 & 0.9 & 0.9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Te central $1.5\times$ value
 sits near the \emph{top} of the empirically grounded range: even when
 we apply the highest observed origin-specific ratio to every group, the
 maximum concealment rate is 11.0\% (Austria), every origin remains
@@ -236,19 +268,16 @@ distribution from U.S.-born surnames and a complete-count census prior
 to the major immigration waves, such as the 1880 census [\ldots].
 \end{comment}
 \begin{response}
-We thank the reviewer for this suggestion, and we ran the analysis. We
-drew an equal-sized reference sample of U.S.-native-born household
+We thank the reviewer for this suggestion. We ran this analysis, drawing
+an equal-sized reference sample of U.S.-native-born household
 heads from the IPUMS 1880 1\% census and re-ran our main analyses with
-this reference in place of the British Surname Index. The results are
-virtually unchanged:
+this reference in place of the British Surname Index. We found that the results changed little.
 
 \begin{itemize}
-\item The Spearman rank correlation between the origin-specific rates
-  under the two references is $\rho = 0.99$; the ordering of groups is
-  essentially identical.
+\item The correlation between the origin-specific rates
+  under the two references is $r = 0.99$.
 \item The cross-origin mean concealment rate moves only from 5.3\% to
-  6.1\%. Every origin shifts \emph{up} slightly (range $-0.1$ to
-  $+1.9$ percentage points).
+  6.1\%, with most origins shifting up by about one percentage point.
 \end{itemize}
 
 The full comparison by origin is given in Table~\ref{tab:resp_1880}
@@ -298,19 +327,16 @@ number, with no change in rankings). Second, and more importantly, the
 communities whose surnames were \emph{themselves} targets of
 discrimination during our study period---the United States was at war
 with Germany twice, and German-Americans were actively de-ethnicizing
-their own children's names (Fouka, \textit{APSR}, 2019). Using the
-1880 native-born population would therefore fold precisely these
-surnames into the ``American'' baseline. In fact, the small differences
+their own children's names (Fouka, \textit{APSR}, 2019).
+The small differences
 we do observe are driven almost entirely by German surnames (e.g.,
-\textsc{Hoffman}, \textsc{Zimmerman}, \textsc{Hartman}) entering the
-``American'' set---exactly the confound we wish to avoid. The 1851
+\textsc{Hoffman} and \textsc{Zimmerman} entering the
+``American'' set. The 1851
 British census, though imperfect, has the analytic advantage of being
 external to the American naming environment whose evolution we are
 trying to characterize.
 
-We would be glad to add this analysis to the Supplementary Information
-if the editor or reviewer would prefer; a full write-up is prepared and
-ready.
+If the editor or reviewer prefers, we can also add this analysis to the Supplementary Information.
 \end{response}
 
 \hd{4. The Southern pattern.}
@@ -322,8 +348,7 @@ than systematically analyzing this regional pattern [\ldots].
 \end{comment}
 \begin{response}
 We agree that a systematic analysis of the regional pattern would be
-valuable, but it is beyond the scope of the present paper and remains
-an important direction for future research. However, as also suggested
+valuable. As we mention below, future research could use the 1930 full count census to look in detail at spatial patterns, but such an analysis is beyond the scope of the present pape. However, as also suggested
 by Reviewer~2 (point~3), we have added a citation to survey research
 showing that the South was the most anti-Semitic region of the country
 (Selznick and Steinberg, \textit{The Tenacity of Prejudice}, 1969)---
@@ -335,11 +360,23 @@ logic, of being on the white side of the color line.
 % =====================================================================
 \section*{Reviewer \#2}
 % =====================================================================
+\begin{comment}
+This research contradicts a common trope about name changes among
+immigrants to the US during the immigration wave of 1880--1914.
+Debunking public misperceptions is valuable. So too is showing that
+immigrants from different countries had different rates of name change
+[\ldots]. This lends some insight into the costs and benefits of
+changing one's name.
+\end{comment}
 \begin{response}
-We thank Reviewer~2 for the supportive assessment---in particular for
-recognizing the value of debunking a durable public
-misperception and of documenting the cross-origin variation in name
-changing. We respond to each numbered point below.
+  We thank Reviewer~2 for the supportive assessment---in particular
+  for recognizing the value of debunking a durable public
+  misperception and of documenting the cross-origin variation in name
+  changing. However, as we discuss below, the period that is the focus
+  of our analysis occurs after the peak immigration wave. We believe
+  that our general conclusions apply to this earlier period, but that
+  name-rentention rates were slightly lower (and name-change rates
+  higher) for this earlier period.
 \end{response}
 
 \hd{1. Was the SS-5 used to apply for a number or for benefits?}
@@ -368,7 +405,7 @@ of birth [\ldots]. Does that reach far enough back into the 19th c.\ to
 cover the immigration wave of greatest interest?
 \end{comment}
 \begin{response}
-This is an important point, and we have addressed it directly. Because
+This is an important point. Because
 the SS-5 records released by the National Archives are confined to
 people who died (and, for administrative reasons, are complete only for
 deaths between 1988 and 2005), our sample is dominated by immigrants
@@ -415,6 +452,7 @@ later.
   adjusted rate. The 19th-century-born cell is small and
   mortality-selected.}
 \label{tab:resp_cohort}
+{\color{respblue}
 \begin{tabular}{lrrrr}
 \toprule
 Birth cohort & $N$ & Raw (\%) & Adjusted (\%) & Retained (\%) \\
@@ -428,6 +466,7 @@ $\le$1899  &     348 & 5.17 & 7.76 & 92.24 \\
 All        & 193{,}365 & 3.23 & 4.85 & 95.15 \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
 \hd{3. Cite mid-century research on prejudice and the South.}
@@ -460,14 +499,11 @@ We thank the reviewer for this suggestion, which we considered
 carefully---including producing a single-column version of the figure.
 On balance, we have chosen to keep Figure~1 as a full-width display.
 The figure carries the paper's central result---that across all eleven
-origins the overwhelming majority of immigrants kept their surnames---
-and we think showing the non-changer share explicitly, rather than
-leaving it to be inferred from the other two bars, is precisely what
-makes that result legible at a glance. Compressing the figure to a
-single column required either dropping the in-bar percentages or moving
-them outside the bars, which we felt reduced the clarity of the paper's
-most important exhibit. We have therefore retained the figure at full
-width, but we would of course be glad to revisit its size and layout at
+origins the overwhelming majority of immigrants kept their surnames. 
+We think showing the non-changer share explicitly, rather than
+leaving it to be inferred from the other two bars, makes this point more clearly.
+
+We would be glad to revisit its size and layout at
 the production stage if the editor prefers.
 \end{response}
 
@@ -515,7 +551,7 @@ English surname.
 
 \bigskip
 \noindent We thank the editor and both reviewers again for their time
-and for suggestions that have improved the paper.
+and for suggestions that we believe have improved the paper.
 
 \bigskip
 \noindent Sincerely,\\
