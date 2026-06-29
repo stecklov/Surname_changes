@@ -5,6 +5,7 @@
 \usepackage{booktabs}
 \usepackage{parskip}
 \usepackage[hidelinks]{hyperref}
+\usepackage{float}
 
 % --- formatting conventions (cf. Breen response-letter style) ---
 \definecolor{respblue}{RGB}{0,40,170}
@@ -64,6 +65,20 @@ research on regional prejudice; (5)~clarified the nature of the SS-5
 record and added a new analysis of the birth-cohort coverage of our
 sample; and (6)~addressed several further points, as detailed below.
 
+\noindent Finally, in preparing this revision we identified and
+corrected an error in the equation defining our identity-choice
+framework. As originally submitted, the expected material gain from a
+name change was written $w_1 p - w_0$, which implicitly assumed that an
+immigrant who changes a name but fails to ``pass'' receives nothing.
+The correct expected gain is $p\,(w' - w)$ -- the probability of passing
+times the gain from passing -- recognizing that a failed change simply
+leaves the person read as marked, exactly as before. We have corrected
+the equation and its exposition (and adopted clearer notation, $w$ and
+$w'$ for the marked and unmarked payoffs) in the main text and
+Supplementary Information. The correction does not change any of the
+framework's qualitative predictions or any empirical result in the
+paper.
+
 We hope the editor and reviewers find the revised manuscript suitable
 for publication in PNAS, and we thank you again for your time and
 attention.
@@ -117,11 +132,11 @@ the manuscript sometimes appears to move from descriptive findings to
 mechanistic claims.
 \end{comment}
 \begin{response}
-We agree with this point and have revised the Discussion to make our
-epistemic stance explicit: our results are descriptive and
-consistent with the framework, but we do not claim causal
-identification, and the mechanisms we can measure are only a subset of
-those that may matter. We made three concrete changes.
+We agree with this point and have revised the abstract and the
+Discussion to make our epistemic stance explicit: our results are
+descriptive and consistent with the framework, but we do not claim
+causal identification, and the mechanisms we can measure are only a
+subset of those that may matter. We made four concrete changes.
 
 First, we reframed the opening of the explanatory section from a
 declarative claim into a question anchored to what our data can
@@ -160,6 +175,21 @@ raises:
 Other factors beyond what we can measure---bureaucratic costs,
 occupational roles, family traditions---are also likely to have played
 a role.
+\end{newms}
+\begin{response}
+Fourth, in the abstract we replaced the claim that our framework
+``explains'' the variation with the more measured statement that it
+``helps understand'' it:
+\end{response}
+\oldlab
+\begin{oldms}
+Our proposed framework explains the variation: name changes were
+rarest where ethnic community networks were densest~\ldots
+\end{oldms}
+\newlab
+\begin{newms}
+Our proposed framework helps understand the variation: name changes
+were rarest where ethnic community networks were densest~\ldots
 \end{newms}
 \begin{response}
 Finally, we note that throughout the paper we use language such as
@@ -228,7 +258,7 @@ bounds; SI Table~S13):}}
 \begin{center}\color{respblue}\small
 \begin{tabular}{l r r r r r}
 \toprule
-Origin & $N$ & $1.0\times$ & Low ($1.05\times$) & $1.5\times$ & High ($1.54\times$) \\
+Origin & $N$ & $1.0\times$ & Low ($1.05\times$, Austria) & $1.5\times$ & High ($1.54\times$, Germany) \\
 \midrule
 Austria & 5{,}391 & 7.2 & 7.5 & 10.8 & 11.0 \\
 China & 12{,}057 & 0.8 & 0.8 & 1.2 & 1.2 \\
@@ -245,7 +275,7 @@ Italy & 53{,}954 & 0.6 & 0.6 & 0.9 & 0.9 \\
 \end{tabular}
 \end{center}
 
-Te central $1.5\times$ value
+The central $1.5\times$ value
 sits near the \emph{top} of the empirically grounded range: even when
 we apply the highest observed origin-specific ratio to every group, the
 maximum concealment rate is 11.0\% (Austria), every origin remains
@@ -284,7 +314,7 @@ The full comparison by origin is given in Table~\ref{tab:resp_1880}
 (raw English-changer shares, before the $1.5\times$ demographic
 adjustment).
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \small
 \caption{\textmd{[Reported in this response letter only; not included in
@@ -441,7 +471,7 @@ points more likely to be English-changers than those born in 1930 or
 later.
 \end{response}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \small
 \caption{\textmd{[SI Table~S3 of the revised manuscript, reproduced

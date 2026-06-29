@@ -99,7 +99,7 @@ scenarios <- data.table(
         "Zip benefit (25 \u2192 75 %-ile)",
         "Cohort (1936\u201340 \u2192 1966\u201370)",
         "Age at SS-5 (20 \u2192 30 yrs)"),
-    group = c("c (cost)", "B (belonging)", "w\u2081p\u2212w\u2080 (payoff)",
+    group = c("c (cost)", "B (belonging)", "w\u2032\u2212w (payoff)",
               "cohort", "controls"),
     coef = c(
         co["father_lname_scrabble"] * scrabble_iqr,
@@ -123,7 +123,7 @@ scenarios[, name := factor(name, levels = rev(name))]  # top-to-bottom as listed
 scenarios[, name := c(
     sprintf("Scrabble score  (c)\nQ1=%g \u2192 Q3=%g", scrabble_q[1], scrabble_q[2]),
     "Co-ethnic share  (B)\n25 \u2192 75 %-ile",
-    "Zip benefit  (w\u2081p\u2212w\u2080)\n25 \u2192 75 %-ile",
+    "Zip benefit  (w\u2032\u2212w)\n25 \u2192 75 %-ile",
     "Cohort\n1936\u201340 \u2192 1966\u201370",
     "Age at SS-5\n20 \u2192 30 yrs")]
 scenarios[, name := factor(name, levels = rev(name))]
@@ -139,7 +139,7 @@ p_scenario <- ggplot(scenarios, aes(x = coef, y = name, color = group)) +
     scale_color_manual(values = c(
         "c (cost)"                              = "#8E44AD",
         "B (belonging)"                         = "#2980B9",
-        "w\u2081p\u2212w\u2080 (payoff)"        = "#D35400",
+        "w\u2032\u2212w (payoff)"        = "#D35400",
         "cohort"                                = "grey40",
         "controls"                              = "grey70"),
         guide = "none") +
@@ -189,7 +189,7 @@ p_scenario_v2 <- ggplot(scenarios_v2, aes(x = coef, y = name, color = group)) +
     scale_color_manual(values = c(
         "c (cost)"                       = "#8E44AD",
         "B (belonging)"                  = "#2980B9",
-        "w\u2081p\u2212w\u2080 (payoff)" = "#D35400"),
+        "w\u2032\u2212w (payoff)" = "#D35400"),
         guide = "none") +
     labs(title = "(B) Scenario effects",
          subtitle = "Interquartile changes, other vars held fixed",

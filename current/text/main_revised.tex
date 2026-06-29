@@ -52,7 +52,7 @@
   their foreign origins. Of these, Jewish immigrants had the highest
   rate of ethnicity-concealing last name changes; Italian, Japanese,
   and Chinese immigrants all had the lowest. Our proposed framework
-  explains the variation: name changes were rarest where ethnic
+  helps understand the variation: name changes were rarest where ethnic
   community networks were densest and where passing as unmarked was
   least credible -- as among visibly non-white immigrants. Our
   findings challenge the dominant assimilationist narrative that
@@ -190,24 +190,30 @@ We imagine that an immigrant with an ethnically marked surname
 chooses whether to change it by weighing the material, psychological,
 and social costs and benefits.  Formally, change occurs when
 $$
-w_1 p - w_0 \;>\;  B \delta + c,
+\rev{p\,(w' - w)} \;>\;  B \delta + c,
 $$
-where $w_0$ and $w_1$ are material payoffs (wages, occupational
-access, safety) to being read as marked and unmarked respectively, $p$
-is the probability of a surname change allowing ``passing'' as
-unmarked given appearance, accent, and other non-name signals, $B$ is
-the identity value of co-ethnic belonging, including both the
-subjective psychological benefits and the objective (e.g., network)
-effects, $\delta$ is the fraction of belonging lost by changing the
-last name, and $c$ is the net transaction cost in terms of time and
-energy of changing a surname, minus the inconvenience of retaining it.
+\rev{Here $w$ is the material payoff (wages, occupational access,
+safety) of keeping the marked, foreign-sounding name, and $w'$ the
+payoff of being read instead as unmarked (e.g., after adopting an
+English-sounding name). Their difference $w'-w$ is the material gain
+from passing. A name change captures this gain only if it succeeds, and
+$p$ is its probability of success -- of ``passing'' as unmarked, given
+appearance, accent, and other non-name signals. The left-hand side
+$p(w'-w)$ is thus the expected material gain from changing: the size of
+the gain times the chance of realizing it. The costs of changing are on
+the right-hand side. $B$ is the identity value of co-ethnic belonging,
+including both subjective psychological benefits and objective (e.g.,
+network) effects. $\delta$ is the fraction of that belonging lost by
+changing the last name. Finally, $c$ is the net transaction cost in
+time and energy of changing a surname, minus the inconvenience (e.g.,
+having to repeat or spell it out) of retaining it.}
 
 The framework yields several predictions that structure our empirical
 analysis.  (1) Surname change should be rare when $p$ is small,
-\rev{even when $w_1 - w_0$ is large}, because for visible minorities,
+\rev{even when $w' - w$ is large}, because for visible minorities,
 changing a name does not allow them to ``pass.''  (2) Holding $p$
 fixed, change rates should rise with the cost of remaining marked (a
-fall in $w_0$ or a rise in $w_1$), which may come from group-targeted
+fall in \rev{$w$} or a rise in \rev{$w'$}), which may come from group-targeted
 labor-market discrimination or variation in individual earnings
 potential.  (3) Identity change rates should fall with the density and
 value of co-ethnic belonging $B$. All other things equal, surname
@@ -264,8 +270,8 @@ father also changed.
 % observed changes by about 50 percent. (See methods)
 
 We use automated language classification methods to understand the
-kinds of changes we do observe and to estimate the changes we do not
-observe when father and son names changed together.  For those who
+kinds of changes we do observe and to estimate, \rev{conservatively}, the changes
+we do not observe when father and son names changed together.  For those who
 change their surname, we distinguish between {\em ethnic} changes --
 those that retain their recognizable foreign origin -- and {\em
   English} changes that hide foreign origins. (Papadopoulos $\to$ Pappas
@@ -385,7 +391,7 @@ most common in the Deep South, where the rate exceeded 10\%.
   (low $p$) shown in red.  (B) Interquartile-range effects for the
   three framework-mapped covariates: Scrabble score of father's
   surname ($c$), own-origin share of zip3 ($B$), and zip-level
-  retirement benefit ($w_1 p - w_0$). Thick bars are 50\% CIs, thin
+  retirement benefit (\rev{$w'-w$}). Thick bars are 50\% CIs, thin
   bars 95\% CIs.  Linear probability model with census-division fixed
   effects; standard errors clustered by zip3; additional controls for
   time period and age of applicant.  Full coefficient table and
@@ -472,14 +478,14 @@ lower rate of English changes for those living near co-ethnics (high
 $B$); (iii) more surname changes for those whose original name had
 higher day-to-day costs in terms of spelling and communication; and
 (iv) higher change rates for those with more to gain, with a larger
-gap between $w_1 - w_0$. \rev{Other factors beyond what we can measure -- bureaucratic costs,
+gap between \rev{$w' - w$}. \rev{Other factors beyond what we can measure -- bureaucratic costs,
 occupational roles, family traditions -- are also likely to have played
 a role.}
 
 
 A result that is outside of our framework is
 the high rate of English-changers in the Deep South, where rates
-exceeded 10\% despite sparse immigrant populations.  Extending
+exceeded 10\%.  Extending
 Guglielmo's ``white on arrival'' logic \cite{guglielmo2003white}, we
 would expect a sharper black/white divide to reduce the pressure on
 European immigrants to further differentiate themselves from other

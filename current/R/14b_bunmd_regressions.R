@@ -31,7 +31,7 @@ cat(sprintf("Mean of outcome: %.4f\n", mean_y))
 ## ============================================================
 ## Single model. Each covariate maps to one term in the identity-choice
 ## framework (see Framework section of main.tex):
-##   Zip benefit (%-ile)     ~ w_1 p - w_0  (material payoff to passing)
+##   Zip benefit (%-ile)     ~ w' - w       (material gain from passing)
 ##   Japan / China dummies   ~ low p        (visible minorities)
 ##   Co-ethnic share (%-ile) ~ B            (identity value of belonging)
 ##   Father's name length    ~ c            (net transaction cost)
