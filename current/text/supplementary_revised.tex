@@ -132,8 +132,8 @@ small-$N$ European origins for which we did not build $n$-gram profiles
 \subsection{Sample selectivity}
 \label{sec:zipcheck}
 
-The ZIP-residence requirement is the binding constraint in our
-sample: it drops 27\% (4.16M of 15.4M male 1936--1970 SS-5
+Our analytical sample requires the ZIP-residence requirement, 
+dropping 27\% (4.16M of 15.4M male 1936--1970 SS-5
 records), compared with $<$1\% each for race, birthplace, socstate,
 or parent-name missingness.  If zip-missing applicants were
 disproportionately name-changers, our analytic sample would
@@ -158,32 +158,23 @@ name-changers.
 \subsection{\rev{Birth-cohort coverage and early arrivals}}
 \label{sec:cohorts}
 
-\rev{Because the BUNMD releases only records of the deceased and its
-death coverage is concentrated between 1988 and 2005, the analytic
-sample is dominated by immigrants born after 1900: fewer than 0.2\% of
-the men in our 11 origins were born before 1900, and 98.5\% were born
-in 1910 or later (Table~\ref{tab:cohort_rates}). Earlier-born
-immigrants enter the sample only if they survived to advanced ages---a
-man born in 1890 would have been 98--115 years old during the
-death-coverage window---so the peak ``great wave'' arrivals of
-1900--1914, who were typically already adults by then, are
-under-represented. The 19th-century-born are a small, mortality-selected
-group ($N = 348$).}
+\rev{Because the BUNMD includes only records of the deceased,
+  primarily those who died between 1988 and 2005, the analytic sample
+  is almost entirely immigrants born after 1900: fewer than 0.2\% of the
+  men in our 11 origins were born before 1900, and 98.5\% were born in
+  1910 or later (Table~\ref{tab:cohort_rates}). Earlier-born
+  immigrants enter the sample only if they survived to advanced
+  ages---a man born in 1890 would have been 98--115 years old during
+  the death-coverage window---so the peak ``great wave'' arrivals of
+  1900--1914, who were typically already adults by then, are
+  under-represented. The 19th-century-born are a small,
+  mortality-selected group ($N = 348$).}
 
 \rev{Despite this thin coverage of the earliest arrivals, we can still
 characterize name-changing across the birth cohorts we do observe. The
-English-changer rate declines monotonically with year of birth, from
+English-changer rate declines with year of birth, from
 5.2\% among those born before 1900 to 2.1\% among those born in 1930 or
-later (raw rates; Table~\ref{tab:cohort_rates}). The gradient is not an
-artifact of national-origin composition. In a linear-probability model
-of English-changing with origin fixed effects, men born before 1900
-are about 3.0 percentage points more likely to be English-changers than
-those born in 1930 or later, essentially unchanged from the estimate
-without the origin control; the cohort dummies are jointly significant
-($p < 10^{-40}$), and a linear specification gives a decline of 0.68
-percentage points per decade of birth (95\% CI $[0.59, 0.77]$).
-Figure~\ref{fig:cohort_coefs} plots the cohort coefficients with and
-without origin fixed effects.}
+later (raw rates; Table~\ref{tab:cohort_rates}).}
 
 \begin{table}[H]
 \centering
@@ -214,27 +205,27 @@ All        &193{,}365 & 3.23 & 4.85 & 95.15 \\
 }
 \end{table}
 
-\begin{figure}[H]
-\centering
-{\color{purple}\includegraphics[width=0.85\linewidth]{fig_birth_cohort_coefs.pdf}}
-\rev{\caption{Difference in English-changer rate relative to the 1930+
-  birth cohort (percentage points), with and without national-origin
-  fixed effects. Whiskers are 95\% confidence intervals; the early
-  cohorts are imprecise because of small, mortality-selected cell sizes.
-  The near-identical grey and red estimates show the cohort gradient is
-  not driven by origin composition.}}
-\label{fig:cohort_coefs}
-\end{figure}
+% \begin{figure}[H]
+% \centering
+% {\color{purple}\includegraphics[width=0.85\linewidth]{fig_birth_cohort_coefs.pdf}}
+% \rev{\caption{Difference in English-changer rate relative to the 1930+
+%   birth cohort (percentage points), with and without national-origin
+%   fixed effects. Whiskers are 95\% confidence intervals; the early
+%   cohorts are imprecise because of small, mortality-selected cell sizes.
+%   The near-identical grey and red estimates show the cohort gradient is
+%   not driven by origin composition.}}
+% \label{fig:cohort_coefs}
+% \end{figure}
 
-\rev{From a theoretical perspective, higher change rates among earlier
-immigrants would be consistent with lower administrative hurdles and
-perhaps a stronger nativist climate during the peak waves of
-immigration. On the other hand, earlier immigrants more often lived in
-highly co-ethnic neighborhoods and were less likely to enter
-professional occupations, both of which would be consistent with lower
-change rates for the earlier group. Our analysis of the earlier cohorts
-is limited, but it suggests that origin-hiding name changing was
-somewhat less rare among them.}
+% \rev{From a theoretical perspective, higher change rates among earlier
+% immigrants would be consistent with lower administrative hurdles and
+% perhaps a stronger nativist climate during the peak waves of
+% immigration. On the other hand, earlier immigrants more often lived in
+% highly co-ethnic neighborhoods and were less likely to enter
+% professional occupations, both of which would be consistent with lower
+% change rates for the earlier group. Our analysis of the earlier cohorts
+% is limited, but it suggests that origin-hiding name changing was
+% somewhat less rare among them.}
 
 \section{Estimating Unobserved Changers}
 \label{sec:unobserved}
@@ -393,23 +384,32 @@ $1.5\times$ multiplier is if anything a slight overstatement
 % The substantive conclusion is unaffected: under every adjustment,
 % the vast majority of immigrants from every origin retained their
 % ethnic last names.
+\section{Name Classification}
+
+We classify common names (those appearing 5 or more times) based on
+the relative frequencies of these names among immigrants in our Social
+Security applications as compared to the English reference
+propoulation from 1851 Great Britain. As described 
+
 
 \section{Reference Lists for the Name Classifier}
 \label{sec:lists}
 
 Both the British Surname Index (BSI) and the $n$-gram classifier
+described in the Materials and Methods section of the main text
 require a reference list of English-sounding surnames and, for each
-non-English origin, a list of ethnic surnames.  This section
-describes how those lists were built and cleaned.
+non-English origin, a list of ethnic surnames.  This section describes
+how those lists were built and cleaned.
 
 \subsection{English reference: 1851 Great Britain census sample}
 
 For the English reference we use the surnames of household heads in
 the 1851 Great Britain 2\% national sample \cite{schurer2008british},
 accessed through IPUMS International.\footnote{We restrict to
-  household heads to avoid duplication across family members.}  The
-natural alternative---fathers' surnames of BUNMD applicants born in
-England --- also includes Jewish, Polish, and Eastern European
+  household heads to avoid duplication across family members.}  We
+chose our source for English names from this early census rather than
+looking direclty at immigrants from England, because many of the
+immigrants from England were Jewish, Polish, and Eastern European
 migrants who first lived in England, and then migrated to the United
 States, carrying names like \textsc{Cohen} or \textsc{Kowalski} rather
 than \textsc{Smith}.  The 1851 sample largely predates those
@@ -421,23 +421,23 @@ resulting list contains 82{,}095 surnames.
 For each of the 11 non-English origins, we build the reference lists
 from the surnames of immigrant applicants' \textit{fathers},
 restricted to applicants whose birthplace matches the origin of
-interest.  Fathers' names recorded on the son's SS-5 come (mostly) from
-the pre-migration naming distribution---the names given in the old
-country, before any change that took place in the U.S.
+interest.
+% Fathers' names recorded on the son's SS-5 come (mostly) from
+% the pre-migration naming distribution---the names given in the old
+% country, before any change that took place in the U.S.
 
 \subsection{Cleaning: removing English overlap}
 
 A fraction of surnames in the raw origin-specific lists are the
 ``unobserved changers'' of Section~\ref{sec:unobserved}: families who
-reported the English surname for both father and son.  Without cleaning,
-surnames like \textsc{Smith}, \textsc{Miller}, or \textsc{Brown} would
-be present in both the English profile and in (say) the Hungarian or
-German profile, weakening the classifier's ability to identify a
-German-origin \textsc{Smith} as an English-changer.
+reported the same English surname for both father and son.  Without
+cleaning, surnames like \textsc{Smith}, \textsc{Miller}, or
+\textsc{Brown} would be present in both the English profile and in
+(say) the German profile, weakening the $n$-gram classifier's ability
+to identify a German-origin \textsc{Smith} as an English-changer.
 
-We therefore apply a uniform cleaning rule: from each non-English
-origin list remove surnames that also appear in the 1851
-England list.  The share removed varies by origin
+We clean the non-English origin surname lists by removing names that appear in the 1851 Great Britain census. 
+ The share removed varies by origin
 (Table~\ref{tab:overlap}).
 
 \begin{table}[h]
@@ -479,14 +479,14 @@ accuracy and shows how inaccuracy affects our main results.
 
 \subsection{How surnames are classified: BSI vs.\ $n$-gram}
 
-The classification approach has two branches.  The \textit{British
-  Surname Index} (BSI) is a frequency-based lookup: for each surname
-with at least five pooled occurrences in the 1851 English reference
-list plus the origin list, BSI returns
-$p_{\text{English}} / (p_{\text{English}} + p_{\text{origin}})$.
-Surnames with fewer than five pooled occurrences---the long tail of
-rare names---fall through to an $n$-gram classifier trained on
-character-level language profiles.
+% The classification approach has two branches.  The \textit{British
+%   Surname Index} (BSI) is a frequency-based lookup: for each surname
+% with at least five pooled occurrences in the 1851 English reference
+% list plus the origin list, BSI returns
+% $p_{\text{English}} / (p_{\text{English}} + p_{\text{origin}})$.
+% Surnames with fewer than five pooled occurrences---the long tail of
+% rare names---fall through to an $n$-gram classifier trained on
+% character-level language profiles.
 % We use ``BSI'' rather than ``ENI''
 % throughout to avoid confusion with the Black Name Index (BNI) of
 % \cite{fryer2004black}, which is constructed analogously but for a
@@ -502,60 +502,75 @@ unique names); for long-tail origins such as Greece, Russia, Japan,
 and Iran, the BSI handles fewer than 18\% of individuals and the
 $n$-gram branch does nearly all of the work.  Because the BSI
 operates on observed population frequencies in a large reference
-list, we treat its classifications as being ground-truth, with 
+list, we assume that the BSI classifications are accurate, with 
 misclassification risk coming from $n$-gram classification.
 
 \input{../tables/tab_classification_methods.tex}
 
 \subsection{Held-out validation}
 
-We evaluate the $n$-gram classification by name-level hold-out.  We
-split the unique surnames in the England-1851 reference list into
-90\% training and 10\% test, and likewise split each origin's
-reference list.  Before splitting, we drop from each origin's pool
-any surname that also appears in the 1851 England reference list.
-Because BUNMD ``origin'' is country of birth rather than ancestry,
-children of English-speaking expatriates born abroad (for example,
-an American family in Japan whose son's father is surnamed
-\textsc{Mills}) would otherwise count as ``truly origin'' ground
-truth and inflate $\alpha$.  We rebuild the $n$-gram profiles on the
-training names and classify each held-out name against the retrained
-profiles, yielding:
+The classifier makes mistakes, and those mistakes are not symmetric. For
+most origins it is somewhat more likely to mistake a foreign surname for
+an English one than the reverse; and, more importantly, because the
+great majority of immigrants kept a foreign-sounding name, the pool of
+foreign names that could be mislabeled English is far larger than the
+pool of English names that could be mislabeled foreign. Both forces push
+in the same direction: the raw counts \emph{over-state}
+English-changing. We measure this error directly and correct for it, and
+the correction lowers the estimated English-changer rate for every
+origin --- so the rates reported in the main text are conservative.
 
+We measure the error with a hold-out test, run separately for each
+origin. Take Greece. We set aside a random 10\% of the distinct Greek
+surnames and 10\% of the distinct England-1851 surnames as a test set,
+rebuild the two language profiles on the remaining 90\%, and ask the
+classifier to label each held-out name as ``English'' or ``Greek,''
+comparing its guess to the truth. (Because BUNMD ``origin'' is country
+of birth rather than ancestry, we first drop any origin surname that
+also appears in the English list --- for example, the son of an American
+family living abroad --- which would otherwise count as ``truly origin''
+and inflate the error.)
+
+The test gives two error rates:
 \begin{itemize}
-\item $\alpha$: the rate at which a truly-origin surname is labelled
-  English (false-positive for English-changing),
-\item $\beta$: the rate at which a truly-English surname is labelled
-  origin (false-negative).
+\item $\alpha$: how often a truly-origin surname is mislabeled English
+  (a false English-change), and
+\item $\beta$: how often a truly-English surname is mislabeled as the
+  origin.
 \end{itemize}
+For Greece, $\alpha \approx 10\%$ and $\beta \approx 4\%$ (overall
+accuracy $\approx 94\%$): the classifier errs both ways, but more often
+toward calling a Greek name English.
 
-\noindent To convert $n$-gram error rates to error rates for the
-combined $n$-gram/BSI classifier we multiply by the share of production
-classifications that use $n$-grams,
-$1 - w_{\text{BSI}}$, treating the BSI branch as exact:
+Two steps turn these rates into a correction. First, the $n$-gram is
+only a fallback: common surnames are classified by the exact British
+Surname Index (BSI) frequency lookup, and only rarer names reach the
+$n$-gram, so its errors apply to just the share it handles,
+$1 - w_{\text{BSI}}$ (treating the BSI branch as exact):
 \[
     \alpha_{\text{hybrid}} = (1 - w_{\text{BSI}})\,\alpha,
     \qquad
     \beta_{\text{hybrid}}  = (1 - w_{\text{BSI}})\,\beta.
 \]
-We then apply the standard \cite{rogan-gladen-1978} correction to
-the observed English-changer share $\hat p$:
+Second, we debias the observed English-changer share $\hat p$ with the
+standard \cite{rogan-gladen-1978} correction, which subtracts the false
+positives and adds back the false negatives:
 \[
     p_{\text{corr}} = \frac{\hat p - \alpha_{\text{hybrid}}}
                            {1 - \alpha_{\text{hybrid}} - \beta_{\text{hybrid}}}.
 \]
+For Greece this lowers the ethnicity-hiding share among changers from
+about $16\%$ observed to about $9\%$ corrected.
 
 Table~\ref{tab:validation} reports $\alpha$, $\beta$, and
-$w_{\text{BSI}}$ by origin; then the observed and corrected
-English-changer shares both as a percentage of changers
-($p_{\text{obs}}$, $p_{\text{corr}}$) and as a percentage of all
-father--son pairs (that is, multiplied by the origin-specific
-father--son mismatch rate, which is what Figure~1 reports).  We see
-that adjustment for misclassification lowers the population levels of
-English-changers for every origin group, making the estimates reported
-in the main paper conservative in the sense that they likely overstate
-the rate of English-changes. (Note: misclassification error is
-separate from the unobserved changer adjustment.)
+$w_{\text{BSI}}$ for every origin, together with the observed and
+corrected English-changer shares both among changers ($p_{\text{obs}}$,
+$p_{\text{corr}}$) and as a percentage of all immigrants
+(multiplying by the origin-specific change rate, the quantity Figure~1
+reports). The correction lowers the English-changer rate for every
+origin. This misclassification correction is separate from, and
+additional to, the unobserved-changer adjustment of
+Section~\ref{sec:unobserved}.
 
 \input{../tables/tab_validation.tex}
 

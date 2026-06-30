@@ -1,7 +1,7 @@
 \begin{table}[H]
 \centering
 \small
-\caption{Held-out validation of the $n$-gram branch of the classifier and hybrid misclassification correction. Unique surnames are split 90/10 (name-level) within each origin and within the England-1851 reference corpus; profiles are rebuilt on the 90\% training set and the held-out 10\% is classified. $\alpha$ is the rate at which the $n$-gram labels a truly-origin surname as English; $\beta$ is the reverse. $w_{\mathrm{BSI}}$ is the share of mismatched changers whose son's surname is classified by the BSI rather than the $n$-gram. Treating BSI error as zero, the hybrid rates are $(1-w_{\mathrm{BSI}})\alpha$ and $(1-w_{\mathrm{BSI}})\beta$. $p_{\mathrm{obs}}$ is the observed ethnicity-hiding share among mismatched changers; $p_{\mathrm{corr}}$ is the Rogan--Gladen--corrected share. The last two columns rescale both to \% of all father-son pairs by multiplying by the origin-specific changer rate.}
+\caption{Held-out validation of the $n$-gram branch of the classifier and hybrid misclassification correction. Unique surnames are split 90/10 (name-level) within each origin and within the England-1851 reference corpus; profiles are rebuilt on the 90\% training set and the held-out 10\% is classified. $\alpha$ is the rate at which the $n$-gram labels a truly-origin surname as English; $\beta$ is the reverse. $w_{\mathrm{BSI}}$ is the share of mismatched changers whose son's surname is classified by the BSI rather than the $n$-gram. Treating BSI error as zero, the hybrid rates are $(1-w_{\mathrm{BSI}})\alpha$ and $(1-w_{\mathrm{BSI}})\beta$. $p_{\mathrm{obs}}$ is the observed ethnicity-hiding share among mismatched changers; $p_{\mathrm{corr}}$ is the Rogan--Gladen--corrected share. The last two columns rescale both to \% of all immigrants by multiplying by the origin-specific changer rate.}
 \label{tab:validation}
 \begin{tabular}{l
                 D{.}{.}{-1}
@@ -10,13 +10,13 @@
                 D{.}{.}{-1}
                 D{.}{.}{-1}
                 D{.}{.}{-1}
-                D{.}{.}{-1}
-                D{.}{.}{-1}}
+                >{\bfseries}r
+                >{\bfseries}r}
 \toprule
         & &
   \multicolumn{2}{c}{$n$-gram error} &
-  \multicolumn{3}{c}{\% of changers} &
-  \multicolumn{2}{c}{\% of all pairs} \\
+  \multicolumn{3}{c}{\% of name-changers} &
+  \multicolumn{2}{c}{\textbf{\% of all immigrants}} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
 Origin &
   \multicolumn{1}{c}{$N_\mathrm{test}$} &
@@ -28,17 +28,17 @@ Origin &
   \multicolumn{1}{c}{$p_{\mathrm{obs}}$} &
   \multicolumn{1}{c}{$p_{\mathrm{corr}}$} \\
 \midrule
-Japan & 2081 & 7.9 & 1.1 & 12.9 & 11.2 & 4.7 & 1.1 & 0.4 \\
-Italy & 4069 & 5.5 & 4.9 & 35.3 & 7.9 & 4.7 & 0.6 & 0.3 \\
-Greece & 3138 & 10.7 & 4.4 & 17.4 & 16.1 & 8.3 & 3.5 & 1.8 \\
-China & 2122 & 14.8 & 6.3 & 90.8 & 2.2 & 0.9 & 0.8 & 0.3 \\
-Iran & 2077 & 16.4 & 6.9 & 9.4 & 20.9 & 7.7 & 4.2 & 1.6 \\
-Egypt & 2109 & 15.5 & 9.5 & 18.2 & 18.8 & 7.8 & 4.1 & 1.7 \\
-Poland & 4061 & 17.1 & 5.8 & 25.8 & 32.4 & 23.7 & 5.4 & 4.0 \\
-Hungary & 2584 & 18.9 & 10.1 & 29.6 & 26.4 & 16.5 & 4.7 & 2.9 \\
-Russia & 3357 & 17.8 & 8.9 & 13.6 & 25.9 & 13.6 & 5.0 & 2.6 \\
-Austria & 2403 & 29.1 & 10.9 & 27.2 & 42.5 & 30.0 & 7.2 & 5.1 \\
-Germany & 3990 & 21.5 & 11.4 & 34.3 & 33.1 & 24.2 & 3.8 & 2.8 \\
+Japan & 1974 & 5.6 & 1.1 & 13.0 & 11.2 & 6.8 & 1.1 & 0.6 \\
+Italy & 3921 & 5.2 & 5.8 & 35.3 & 7.8 & 4.8 & 0.6 & 0.4 \\
+Greece & 3006 & 9.7 & 4.2 & 17.4 & 16.2 & 9.3 & 3.5 & 2.0 \\
+Iran & 1984 & 12.8 & 5.9 & 9.4 & 20.9 & 11.2 & 4.2 & 2.3 \\
+China & 2011 & 16.7 & 7.0 & 90.4 & 2.4 & 0.8 & 0.8 & 0.3 \\
+Egypt & 2035 & 12.5 & 9.7 & 18.0 & 18.7 & 10.3 & 4.1 & 2.3 \\
+Hungary & 2446 & 12.4 & 9.9 & 29.6 & 26.3 & 20.8 & 4.7 & 3.7 \\
+Poland & 3913 & 15.4 & 6.2 & 25.8 & 32.5 & 25.1 & 5.5 & 4.2 \\
+Russia & 3200 & 17.0 & 8.6 & 13.6 & 26.8 & 15.5 & 5.1 & 3.0 \\
+Austria & 2251 & 14.8 & 11.9 & 27.2 & 42.4 & 39.2 & 7.2 & 6.6 \\
+Germany & 3777 & 19.2 & 12.5 & 34.3 & 33.2 & 26.1 & 3.8 & 3.0 \\
 \bottomrule
 \end{tabular}
 \end{table}

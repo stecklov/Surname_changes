@@ -144,11 +144,11 @@ panel_b <- data.table(
                    "Ireland", "Philippines", "Portugal", "Yugoslavia",
                    "Czechoslovakia", "Netherlands"),
     reason = c(
-        "Spanish surname convention (paternal$+$maternal)",
+        "Spanish surname convention (paternal $+$ maternal)",
         "Majority English-speaking",
         "Spanish surname convention",
         "Reference population defining ``English''",
-        "English-speaking; analyzed separately via O${'}$/Mc prefix drops",
+        "English-speaking",
         "Hispanic-origin naming following Spanish colonization",
         "No $n$-gram profile built; small analytic cell",
         "Heterogeneous multi-ethnic origin",
