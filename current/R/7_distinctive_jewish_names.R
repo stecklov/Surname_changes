@@ -5,7 +5,7 @@
 library(data.table)
 
 dt <- fread("data/many_countries_classified.csv")
-dt <- dt[origin != "Ireland" & change_type != "unclassified_change"]
+dt <- dt[!origin %in% c("Ireland", "Netherlands") & change_type != "unclassified_change"]
 
 ## DJN list (36 names, per Chiswick 2009 / Sheskin 1998)
 djn_names <- c("BERMAN", "CAPLAN", "COHEN", "EPSTEIN", "FELDMAN",

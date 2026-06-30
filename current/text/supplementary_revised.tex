@@ -55,7 +55,7 @@
      S4 Classifier validation; S5 Distinctive Jewish Names;\\
      S6 Regression; S7 Robustness; S8 Code and data availability)\\
     Figure S1\\
-    Tables S1 to S14\\
+    Tables S1 to S13\\
     References
   \end{center}
   \vfill
@@ -608,24 +608,21 @@ Source: \cite{chiswick2009rise}.}
 \label{tab:djn_list}
 \begin{tabular}{llll}
 \toprule
-BERMAN & FRIEDMAN & KATZ       & ROSENTHAL   \\
-CAPLAN & GOLDBERG & KOHN       & RUBIN       \\
-COHEN  & GOLDMAN  & LEVIN      & SCHWARTZ    \\
-EPSTEIN & GOLDSTEIN & LEVINE   & SHAPIRO     \\
-FELDMAN & GOODMAN & LEVINSON   & SIEGEL      \\
-FREEDMAN & GREENBERG & LEVY    & SILVERMAN   \\
-        & GROSS    & LIEBERMAN & STERN       \\
-        & GROSSMAN & ROSEN     & WEINSTEIN   \\
-        & JACOBS   & ROSENBERG & WEISS       \\
-        & JAFFE    &           &             \\
-        & KAHN     &           &             \\
-        & KAPLAN   &           &             \\
+BERMAN   & GOLDSTEIN & KATZ      & ROSENTHAL  \\
+CAPLAN   & GOODMAN   & KOHN      & RUBIN      \\
+COHEN    & GREENBERG & LEVIN     & SCHWARTZ   \\
+EPSTEIN  & GROSS     & LEVINE    & SHAPIRO    \\
+FELDMAN  & GROSSMAN  & LEVINSON  & SIEGEL     \\
+FREEDMAN & JACOBS    & LEVY      & SILVERMAN  \\
+FRIEDMAN & JAFFE     & LIEBERMAN & STERN      \\
+GOLDBERG & KAHN      & ROSEN     & WEINSTEIN  \\
+GOLDMAN  & KAPLAN    & ROSENBERG & WEISS      \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The main-text passage reports, for the $N = 2{,}326$ DJN-father
-applicants, that 88.3\% retained the father's surname, 5.2\% changed
+The main-text passage reports, for the $N = 2{,}307$ DJN-father
+applicants, that 88.4\% retained the father's surname, 5.2\% changed
 to another ethnic (non-English) surname, and 6.4\% changed to an
 English-sounding surname.  Table~\ref{tab:djn_by_origin} gives the
 breakdown by BUNMD-recorded country of birth.  Over three quarters of
@@ -635,29 +632,30 @@ origin mix expected for a pre-1924 European Jewish diaspora.
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Outcome breakdown for immigrants with a DJN father, by
-country of birth. ``Retain'' includes a small number of father--son
-pairs where the son's surname happens to overlap with the English
-name distribution but the surname itself is unchanged (e.g.,
-GOODMAN$\to$GOODMAN); these are father-name retainers, not covert
-changers. Rows below $N = 20$ (Netherlands, Italy, Iran, Japan) are
-omitted from the table but are included in the pooled total.}
+\caption{Surname-change outcomes for immigrants with a DJN father, by country of birth.}
 \label{tab:djn_by_origin}
 \begin{tabular}{lrrrr}
 \toprule
 Country of birth & $N$ & \% retain & \% ethnic change & \% English change \\
 \midrule
-Poland   & 844 & 91.1 &  4.0 &  4.9 \\
-Germany  & 577 & 88.6 &  4.3 &  7.1 \\
-Russia   & 409 & 88.5 &  5.9 &  5.6 \\
-Hungary  & 258 & 84.9 &  9.3 &  5.8 \\
+Poland   & 844 & 91.1 &  4.1 &  4.7 \\
+Germany  & 577 & 88.6 &  4.2 &  7.3 \\
+Russia   & 409 & 88.5 &  5.6 &  5.9 \\
+Hungary  & 258 & 84.9 &  9.7 &  5.4 \\
 Austria  & 134 & 79.1 &  5.2 & 15.7 \\
 Egypt    &  39 & 92.3 &  7.7 &  0.0 \\
 Greece   &  31 & 87.1 &  0.0 & 12.9 \\
 \midrule
-Pooled total & 2{,}326 & 88.3 & 5.2 & 6.4 \\
+Pooled total & 2{,}307 & 88.4 & 5.2 & 6.4 \\
 \bottomrule
 \end{tabular}
+
+\smallskip
+{\footnotesize \textit{Note:} ``Retain'' includes father--son pairs
+whose shared surname overlaps the English distribution but is unchanged
+(e.g., GOODMAN$\to$GOODMAN). Origins with fewer than 20 DJN fathers
+(Italy, Iran, Japan) are omitted from the rows but included in the
+pooled total.}
 \end{table}
 
 The DJN list is deliberately restrictive and excludes surnames common
@@ -681,7 +679,7 @@ zip-3 area $z$ is an English-changer: father--son surname mismatch
 with the son's surname classified as English-sounding by the BSI
 and $n$-gram procedure of Section~\ref{sec:lists}.  Immigrants
 whose father--son pair is identical but whose shared surname is
-English-looking (pre-hidden in the main text; see
+English-looking (the ``pre-changers'' of
 Section~\ref{sec:unobserved}) are dropped from this analysis so the
 outcome captures observed change only.
 
@@ -770,21 +768,6 @@ multipliers large enough to make surname-based ethnic concealment
 common.}
 
 \input{../tables/tab_robustness_ross_bounds.tex}
-
-\subsection{Sensitivity to the BSI classification threshold}
-
-The BSI assigns each surname a value in $[0,1]$ equal to the share
-of its occurrences in the 1851 reference list relative to the
-pooled (English~$+$ origin) total.  The main analysis classifies a
-surname as English when the BSI exceeds 0.5.
-Table~\ref{tab:robustness_threshold} reports the adjusted
-($1.5\times$) rate under the permissive threshold 0.25 and the
-stricter 0.75.  Absolute levels shift by at most one percentage
-point across the range (e.g., Austria: 10.9\% at 0.25, 10.8\% at
-0.5, 10.2\% at 0.75), reflecting that most BSI values sit at the
-extremes of $[0,1]$.
-
-\input{../tables/tab_robustness_threshold.tex}
 
 \section{Code and Data Availability}
 \label{sec:availability}

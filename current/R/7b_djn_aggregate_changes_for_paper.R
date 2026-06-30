@@ -18,7 +18,7 @@
 library(data.table)
 
 dt <- fread("data/many_countries_classified.csv")
-dt <- dt[origin != "Ireland" & change_type != "unclassified_change"]
+dt <- dt[!origin %in% c("Ireland", "Netherlands") & change_type != "unclassified_change"]
 
 djn_names <- c("BERMAN", "CAPLAN", "COHEN", "EPSTEIN", "FELDMAN",
                "FREEDMAN", "FRIEDMAN", "GOLDBERG", "GOLDMAN", "GOLDSTEIN",

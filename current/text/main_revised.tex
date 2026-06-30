@@ -435,7 +435,7 @@ hiding ethnic origins is thought to have been perhaps most common
 immigrants who report their fathers as having one of 36 Distinctive
 Jewish Names \cite{chiswick2009rise} -- names such as Shapiro,
 Goldstein, or Cohen, which are nearly exclusively held by Jews
-($N = 2{,}326$). We find that even in this most-marked group 88.3\%
+($N = 2{,}307$). We find that even in this most-marked group 88.4\%
 retain their name, 5.2\% change to a different ethnically recognizable
 name, and only 6.4\% change to an English-sounding name that hides
 their origins. The literature is correct in identifying Jews as among
@@ -589,13 +589,13 @@ name that occurs only in origin $j$ to 1 for a name that occurs only
 among the English; names with $\text{BSI}_{ij} > 0.5$ are classified
 as English. We compute the BSI only for surnames with at least five
 pooled occurrences in the English plus origin-$j$ reference lists;
-rarer names fall through to the $n$-gram classifier described below.
+rarer are classified using the $n$-gram classifier described below.
 For example, the fraction of 1851 English with the surname ``Pope'' is
 37/82K and the fraction of Greek immigrant fathers with surname
 ``Pope'' is 1/16K, giving $\text{BSI}_{\text{Pope},\text{Greece}} = 0.88$.
 
 Many surnames are rare or even unique \cite{word2008surnames}. In
-order to classify rare names, we use computational n-gram-based
+order to classify rare names, we use computational $n$-gram-based
 methods. Each name is broken down into its single and multi-letter
 parts and compared to the distribution of these parts derived from a
 corpus of names known to be from a given origin. The classification is
@@ -604,8 +604,8 @@ based on the rank-based methods of Cavnar and Trenkle
 into the n-grams up to length 4 as \_K, O, V, E, L\_, \_KO, OV, VE,
 $\ldots$, \_KOVE, OVEL\_ and the rank of these sub-strings compared
 according to each of the languages being considered for
-classification. The language in which the n-grams are more commonly
-found is chosen. The corpus of names we use to build n-gram profiles
+classification. The language in which the $n$-grams are more commonly
+found is chosen. The corpus of names we use to build $n$-gram profiles
 are based on the SS-5 reports of father's names by applicant's country
 of birth (with obviously English names manually removed) and the
 British census of 1851 \cite{ipums2025integrated}, which has a
