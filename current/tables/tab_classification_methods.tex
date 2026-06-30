@@ -1,6 +1,6 @@
 \begin{table}[H]
 \centering
-\caption{Share of sons' surnames classified by the British Surname Index (BSI) vs.\ the $n$-gram fallback, by origin, restricted to the mismatched-changer population (father--son surname differs; son classified as either ethnicity-hiding or ethnicity-retaining).  This is the subset whose son-surname classification drives the English-changer rate, so the BSI (\%) column equals $w_{\mathrm{BSI}}$ in Table~\ref{tab:validation}.  The hybrid classifier uses the BSI when a surname has at least five occurrences in the pooled (English~$+$~origin) training corpus, and falls back to the $n$-gram classifier otherwise.  Because common surnames are repeated, the BSI covers a larger share of individuals than of unique names.}
+\caption{Share of sons' surnames classified by the British Surname Index (BSI) versus the $n$-gram fallback, by origin.}
 \label{tab:classification_methods}
 \begin{tabular}{l r D{.}{.}{-1} D{.}{.}{-1} r D{.}{.}{-1} D{.}{.}{-1}}
 \toprule
@@ -14,16 +14,16 @@ Origin &
   \multicolumn{1}{c}{BSI (\%)} &
   \multicolumn{1}{c}{$n$-gram (\%)} \\
 \midrule
-China & 4,543 & 90.8 & 9.2 & 669 & 49.3 & 50.7 \\
-Italy & 4,020 & 35.3 & 64.7 & 3,384 & 27.4 & 72.6 \\
+China & 4,052 & 90.4 & 9.6 & 625 & 48.2 & 51.8 \\
+Italy & 4,018 & 35.3 & 64.7 & 3,382 & 27.4 & 72.6 \\
 Germany & 4,304 & 34.3 & 65.7 & 3,353 & 21.7 & 78.3 \\
 Hungary & 1,937 & 29.6 & 70.4 & 1,571 & 20.5 & 79.5 \\
 Austria & 913 & 27.2 & 72.8 & 820 & 22.6 & 77.4 \\
-Poland & 5,851 & 25.8 & 74.2 & 4,725 & 15.7 & 84.3 \\
-Egypt & 451 & 18.2 & 81.8 & 376 & 15.2 & 84.8 \\
-Greece & 3,469 & 17.4 & 82.6 & 2,848 & 9.3 & 90.7 \\
+Poland & 5,850 & 25.8 & 74.2 & 4,724 & 15.7 & 84.3 \\
+Egypt & 450 & 18.0 & 82.0 & 375 & 14.9 & 85.1 \\
+Greece & 3,468 & 17.4 & 82.6 & 2,847 & 9.3 & 90.7 \\
 Russia & 3,327 & 13.6 & 86.4 & 3,019 & 9.5 & 90.5 \\
-Japan & 170 & 12.9 & 87.1 & 164 & 11.6 & 88.4 \\
+Japan & 169 & 13.0 & 87.0 & 163 & 11.7 & 88.3 \\
 Iran & 277 & 9.4 & 90.6 & 267 & 8.2 & 91.8 \\
 \bottomrule
 \end{tabular}
