@@ -159,18 +159,7 @@ cat(sprintf("Max rate under HIGH bound: %.1f%% (%s)\n",
 lines_b <- c(
     "\\begin{table}[H]",
     "\\centering",
-    sprintf(paste0("\\caption{\\rev{",
-        "Bounds on the ethnicity-hiding rate implied by the observed ",
-        "cross-origin variation in unobserved changing. For each origin ",
-        "the multiplier is $1+\\text{RATIO}_i$, where $\\text{RATIO}_i$ is ",
-        "the maternal-adjusted Ross ratio (Table~\\ref{tab:ross}). The ",
-        "\\emph{Low} and \\emph{High} columns apply, uniformly to all ",
-        "origins, the multipliers implied by the lowest (%s, $%.2f\\times$) ",
-        "and highest (%s, $%.2f\\times$) origin-specific ratios; the ",
-        "central column is the $1.5\\times$ adjustment used in the main ",
-        "text. Even under the highest observed ratio, every origin remains ",
-        "below %.0f\\%%, and the ranking is unchanged.}}"),
-        org_lo, mult_lo, org_hi, mult_hi, ceiling(max_hi)),
+    "\\caption{\\rev{Bounds on the English-changer rate from the observed range of Ross ratios.}}",
     "\\label{tab:robustness_ross_bounds}",
     "{\\color{purple}",
     "\\begin{tabular}{l r r r r r}",
@@ -187,8 +176,16 @@ for (i in seq_len(nrow(bound_wide))) {
                 r$origin, formatC(r$N, big.mark = ","),
                 r$raw, r$lo, r$mid, r$hi))
 }
+note_b <- sprintf(paste0(
+    "{\\footnotesize \\rev{\\textit{Note:} The Low ($%.2f\\times$, %s) and ",
+    "High ($%.2f\\times$, %s) columns apply the extreme origin-specific ",
+    "multipliers ($1+\\text{RATIO}_i$, Table~\\ref{tab:ross}) uniformly to ",
+    "all origins; the central column is the main-text $1.5\\times$. Even at ",
+    "the highest observed ratio, every origin stays below %.0f\\%% and the ",
+    "ranking is unchanged.}}"),
+    mult_lo, org_lo, mult_hi, org_hi, ceiling(max_hi))
 lines_b <- c(lines_b,
-    "\\bottomrule", "\\end{tabular}", "}", "\\end{table}")
+    "\\bottomrule", "\\end{tabular}", "}", "", "\\smallskip", note_b, "\\end{table}")
 writeLines(lines_b, "tables/tab_robustness_ross_bounds.tex")
 cat("Wrote tables/tab_robustness_ross_bounds.tex\n")
 
