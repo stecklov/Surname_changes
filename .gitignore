@@ -1,8 +1,13 @@
 # Archive — legacy analysis directories, too large for git
 archive/
 
-# Generated data (rebuild with R/2_process_many_names.R)
+# Generated data — large derived CSVs, regenerable by re-running the R pipeline
+# (base inputs bunmd_foreign.csv and all_texts.csv stay tracked)
 current/data/many_countries_classified.csv
+current/data/classified_with_features.csv
+current/data/name_origin_features.csv
+current/data/bunmd_regression_ready.csv
+current/data/census_1930_regression_ready.csv
 
 # LaTeX build artifacts
 *.aux
@@ -26,3 +31,8 @@ current/data/many_countries_classified.csv
 .Rhistory
 .RData
 .Rproj.user
+
+# Large generated / raw-data files (post-submission revision work)
+current/data/census_1930_classified.csv
+current/data/*.dat.gz
+overleaf_name_changes.zip
