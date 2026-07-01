@@ -76,7 +76,7 @@ clean_last_names <- function(w) {
     w <- gsub("[^A-Z ]", "", w)
     w <- gsub(" ", "", w)
     w <- trimws(w)
-    w[!is.na(w) & nchar(w) < 2] <- NA
+    w[!is.na(w) & nchar(w) < 3] <- NA
     w
 }
 
@@ -104,7 +104,7 @@ profile_texts[["england_1851"]] <- paste(eng_names, collapse = " ")
 
 for (org in classify_origins) {
     father_names <- ss5[origin == org]$father_lname
-    father_names <- father_names[!is.na(father_names) & nchar(father_names) > 1]
+    father_names <- father_names[!is.na(father_names) & nchar(father_names) > 2]
     set.seed(42)
     if (length(father_names) > 10000) father_names <- sample(father_names, 10000)
     profile_texts[[org]] <- paste(father_names, collapse = " ")

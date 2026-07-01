@@ -75,7 +75,7 @@ clean_last_names <- function(w) {
     w <- gsub("[^A-Z ]", "", w)
     w <- gsub(" ", "", w)
     w <- trimws(w)
-    w[!is.na(w) & nchar(w) < 2] <- NA
+    w[!is.na(w) & nchar(w) < 3] <- NA
     w
 }
 

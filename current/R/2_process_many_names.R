@@ -1,6 +1,26 @@
 library(data.table)
 library(textcat)
 
+## Deterministic seed: the n-gram profiles cap each origin's training set at
+## 10,000 father-names via sample() below. Without a fixed seed every run draws
+## a different subsample, producing slightly different classifications and
+## counts. Seeding makes the classified output exactly reproducible.
+set.seed(20240617)
+
+## Reference population for the "English/native" class. Default is the 1851
+## English census (main results); set NAME_REF=1880 to use the US-native-born
+## 1880 reference (PNAS revision robustness, Reviewer 1 comment 3). Outputs are
+## written with a "_1880ref" suffix so the two runs never clobber each other.
+NAME_REF <- Sys.getenv("NAME_REF", "1851")
+if (NAME_REF == "1880") {
+    ref_file   <- "data/all_texts_1880ref.csv"
+    out_suffix <- "_1880ref"
+} else {
+    ref_file   <- "data/all_texts.csv"
+    out_suffix <- ""
+}
+cat(sprintf("=== Reference: %s  (file: %s) ===\n", NAME_REF, ref_file))
+
 ## bunmd data (immigrants only) preprocessed
 dt <- fread("data/bunmd_foreign.csv")
 
@@ -17,8 +37,9 @@ clean_last_names <- function(w)
     w <- gsub(" (JR|SR|II|III|IV|MD)$", "", w)
     w <- gsub("(JR|SR|II|III|IV|MD)$", "", w)
     w <- gsub("[-'/*%]", "", w)  # dash, apostrophe, slash, asterisk, percent
+    w <- gsub("\\?+", "", w)     # ? marks (IPUMS transcriber uncertainty)
     w <- gsub(" ", "", w)        # remove spaces
-    w[!is.na(w) & nchar(w) < 2] <- NA
+    w[!is.na(w) & nchar(w) < 3] <- NA
     w
 }
 
@@ -63,10 +84,10 @@ print(tt)
 classify_origins <- dt[origin != "Ireland", unique(origin)]
 cat("\n=== Building n-gram profiles for", length(classify_origins), "origins ===\n")
 
-## England 1851 reference corpus
-all_texts_eng <- fread("data/all_texts.csv")
-eng_names <- all_texts_eng[origin == "england_1851"]$lname
-eng_names <- eng_names[!is.na(eng_names) & nchar(eng_names) > 1]
+## English/native reference corpus (1851 English, or 1880 US-born if NAME_REF=1880)
+all_texts_eng <- fread(ref_file)
+eng_names <- clean_last_names(all_texts_eng[origin == "england_1851"]$lname)
+eng_names <- eng_names[!is.na(eng_names) & nchar(eng_names) > 2]
 
 ## build ALL profiles together so textcat options match
 profile_texts <- list()
@@ -74,7 +95,7 @@ profile_texts[["england_1851"]] <- paste(eng_names, collapse = " ")
 
 for (org in classify_origins) {
     father_names <- dt[origin == org]$father_lname
-    father_names <- father_names[!is.na(father_names) & nchar(father_names) > 1]
+    father_names <- father_names[!is.na(father_names) & nchar(father_names) > 2]
     if (length(father_names) > 10000) father_names <- sample(father_names, 10000)
     profile_texts[[org]] <- paste(father_names, collapse = " ")
 }
@@ -96,8 +117,8 @@ for (org in classify_origins) {
 full_db <- textcat_profile_db(unlist(profile_texts))
 
 ## Save profiles for reuse by census classification (12b)
-saveRDS(full_db, "data/ngram_profile_db.rds")
-cat("Saved n-gram profile DB: data/ngram_profile_db.rds\n")
+saveRDS(full_db, sprintf("data/ngram_profile_db%s.rds", out_suffix))
+cat(sprintf("Saved n-gram profile DB: data/ngram_profile_db%s.rds\n", out_suffix))
 
 ## ============================================================
 ## -- ENI + n-gram for each origin
@@ -145,8 +166,8 @@ for (org in classify_origins) {
 }
 
 ## Save ENI vectors for reuse by census classification (12b)
-saveRDS(eni_vectors, "data/eni_vectors.rds")
-cat("Saved ENI vectors: data/eni_vectors.rds\n")
+saveRDS(eni_vectors, sprintf("data/eni_vectors%s.rds", out_suffix))
+cat(sprintf("Saved ENI vectors: data/eni_vectors%s.rds\n", out_suffix))
 
 ## ============================================================
 ## -- Hybrid classification
@@ -282,8 +303,8 @@ cat(sprintf("\n%-12s %7d %9.1f%%     --  %9s %7s %7s  (prefix analysis separate)
             "--", "--", "--"))
 
 ## save
-fwrite(dt, "data/many_countries_classified.csv")
-cat("\nWrote data/many_countries_classified.csv:", nrow(dt), "rows\n")
+fwrite(dt, sprintf("data/many_countries_classified%s.csv", out_suffix))
+cat(sprintf("\nWrote data/many_countries_classified%s.csv: %d rows\n", out_suffix, nrow(dt)))
 
 
 ## === Results (4-category classification) ===
