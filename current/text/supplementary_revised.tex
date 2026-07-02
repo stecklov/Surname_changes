@@ -12,6 +12,8 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{titlesec}
 \usepackage{setspace}
+\usepackage{xr}
+\externaldocument{main_revised}
 
 \definecolor{aiorange}{RGB}{255,165,0}
 \newenvironment{ai_text}{\color{aiorange}}{}
@@ -50,10 +52,10 @@
   \vfill
   \begin{center}
     \textbf{This PDF file includes:}\\[4pt]
-    Supplementary text (Sections S1--S8)\\[2pt]
-    (S1 BUNMD sample; S2 Unobserved changers; S3 Reference lists;\\
-     S4 Classifier validation; S5 Distinctive Jewish Names;\\
-     S6 Regression; S7 Robustness; S8 Code and data availability)\\
+    Supplementary text (Sections S1--S6)\\[2pt]
+    (S1 BUNMD sample; S2 Name classification;\\
+     S3 Unobserved changers; S4 Regression;\\
+     S5 Distinctive Jewish Names; S6 Code and data availability)\\
     Figure S1\\
     Tables S1 to S13\\
     References
@@ -141,18 +143,13 @@ disproportionately name-changers, our analytic sample would
 understate the true rate.  To check this, we select
 without the ZIP filter and apply the same BSI$+n$-gram classifier
 (trained on the zip-present data) to the zip-missing records.
-
 Table~\ref{tab:zip_missing_changers} shows the result: across every
 origin except Italy (flat) and two small origins (Japan, where the
 difference is negligible), the zip-missing group has a
 \textit{lower} observed English-changer rate than the analytic
-sample.  Pooled across the 11 origins, 3.23\% of zip-present
-applicants are English-changers versus 2.75\% among zip-missing.
-The cross-origin ranking is preserved (Austria on top, Italy and
-Japan at the bottom).  Dropping zip-missing applicants 
-slightly \textit{inflates} our headline rates rather than
-suppressing them, so the ZIP filter is not masking hidden
-name-changers.
+sample. Dropping zip-missing applicants appears to
+slightly \textit{inflate} the English-changer rate.
+
 
 \input{../tables/tab_zip_missing_changers}
 
@@ -228,6 +225,210 @@ unobserved pre-changers; ``Retained'' is the complement. The
 % change rates for the earlier group. Our analysis of the earlier cohorts
 % is limited, but it suggests that origin-hiding name changing was
 % somewhat less rare among them.}
+
+\section{Name Classification}
+
+We classify common names (those appearing 5 or more times) based on
+the relative frequencies of these names among immigrants in our Social
+Security applications as compared to the English reference
+population from 1851 Great Britain. The subsections below describe how
+the reference lists were built and cleaned, and report a held-out
+validation of the classifier.
+
+
+\subsection{Reference Lists for the Name Classifier}
+\label{sec:lists}
+
+Both the British Surname Index (BSI) and the $n$-gram classifier
+described in the Materials and Methods section of the main text
+require a reference list of English-sounding surnames and, for each
+non-English origin, a list of ethnic surnames.  This section describes
+how those lists were built and cleaned.
+
+\subsubsection{English reference: 1851 Great Britain census sample}
+
+For the English reference we use the surnames of household heads in
+the 1851 Great Britain 2\% national sample \cite{schurer2008british},
+accessed through IPUMS International.\footnote{We restrict to
+  household heads to avoid duplication across family members.}  We
+chose our source for English names from this early census rather than
+looking directly at immigrants from England, because many of the
+immigrants from England were Jewish, Polish, and Eastern European
+migrants who first lived in England, and then migrated to the United
+States, carrying names like \textsc{Cohen} or \textsc{Kowalski} rather
+than \textsc{Smith}.  The 1851 sample largely predates those
+migrations and captures surnames of long-term English residents.  The
+resulting list contains 82{,}095 surnames.
+
+\subsubsection{Non-English lists: BUNMD fathers' surnames}
+
+For each of the 11 non-English origins, we build the reference lists
+from the surnames of immigrant applicants' \textit{fathers},
+restricted to applicants whose birthplace matches the origin of
+interest.
+% Fathers' names recorded on the son's SS-5 come (mostly) from
+% the pre-migration naming distribution---the names given in the old
+% country, before any change that took place in the U.S.
+
+\subsubsection{Cleaning: removing English overlap}
+
+A fraction of surnames in the raw origin-specific lists are the
+``unobserved changers'' of Section~\ref{sec:unobserved}: families who
+reported the same English surname for both father and son.  Without
+cleaning, surnames like \textsc{Smith}, \textsc{Miller}, or
+\textsc{Brown} would be present in both the English profile and in
+(say) the German profile, weakening the $n$-gram classifier's ability
+to identify a German-origin \textsc{Smith} as an English-changer.
+
+We clean the non-English origin surname lists by removing names that appear in the 1851 Great Britain census. 
+ The share removed varies by origin
+(Table~\ref{tab:overlap}).
+
+\begin{table}[h]
+\centering
+\caption{Share of surnames dropped from each non-English profile
+  because they also appear in the 1851 England household-head list.}
+\label{tab:overlap}
+\begin{tabular}{lr}
+\toprule
+Origin & Share dropped \\
+\midrule
+Italy    &  0.8\% \\
+Greece   &  2.3\% \\
+Poland   &  3.9\% \\
+Japan    &  4.5\% \\
+Russia   &  5.8\% \\
+Egypt    &  6.6\% \\
+Hungary  &  6.8\% \\
+Austria  & 10.3\% \\
+Germany  & 12.2\% \\
+Iran     & 13.4\% \\
+China    & 18.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The $n$-gram classifier is applied to BUNMD applicants using the
+cleaned profiles. The original lists are used for the frequency-based
+approach described below.
+
+\subsection{Classifier Validation}
+\label{sec:validation}
+
+Our classifier assigns applicants whose surnames do not match their
+father's surnames to be either ethnic-changers or English-changers.
+The English-changer rate reported in the main text depends on the
+accuracy of that assignment.  This section quantifies classifier
+accuracy and shows how inaccuracy affects our main results.
+
+\subsubsection{How surnames are classified: BSI vs.\ $n$-gram}
+
+% The classification approach has two branches.  The \textit{British
+%   Surname Index} (BSI) is a frequency-based lookup: for each surname
+% with at least five pooled occurrences in the 1851 English reference
+% list plus the origin list, BSI returns
+% $p_{\text{English}} / (p_{\text{English}} + p_{\text{origin}})$.
+% Surnames with fewer than five pooled occurrences---the long tail of
+% rare names---fall through to an $n$-gram classifier trained on
+% character-level language profiles.
+% We use ``BSI'' rather than ``ENI''
+% throughout to avoid confusion with the Black Name Index (BNI) of
+% \cite{fryer2004black}, which is constructed analogously but for a
+% different population.
+
+Table~\ref{tab:classification_methods} reports the BSI/$n$-gram split
+by origin, restricted to mismatched changers (the population whose
+son-surname classification drives the English-changer rate).  The
+BSI covers a larger share of individuals than of unique names,
+because common surnames are repeated many times.  For Chinese
+changers the BSI handles 90\% of individuals (though only 48\% of
+unique names); for long-tail origins such as Greece, Russia, Japan,
+and Iran, the BSI handles fewer than 18\% of individuals and the
+$n$-gram branch does nearly all of the work.  Because the BSI
+operates on observed population frequencies in a large reference
+list, we assume that the BSI classifications are accurate, with 
+misclassification risk coming from $n$-gram classification.
+
+\input{../tables/tab_classification_methods.tex}
+
+\subsubsection{Held-out validation}
+
+The classifier makes mistakes, and those mistakes are not symmetric. For
+most origins it is somewhat more likely to mistake a foreign surname for
+an English one than the reverse; and, more importantly, because the
+great majority of immigrants kept a foreign-sounding name, the pool of
+foreign names that could be mislabeled English is far larger than the
+pool of English names that could be mislabeled foreign. Both forces push
+in the same direction: the raw counts \emph{over-state}
+English-changing. We measure this error directly and correct for it, and
+the correction lowers the estimated English-changer rate for every
+origin --- so the rates reported in the main text are conservative.
+
+We measure the error with a hold-out test, run separately for each
+origin. Take Greece. We set aside a random 10\% of the distinct Greek
+surnames and 10\% of the distinct England-1851 surnames as a test set,
+rebuild the two language profiles on the remaining 90\%, and ask the
+classifier to label each held-out name as ``English'' or ``Greek,''
+comparing its guess to the truth. (Because BUNMD ``origin'' is country
+of birth rather than ancestry, we first drop any origin surname that
+also appears in the English list --- for example, the son of an American
+family living abroad --- which would otherwise count as ``truly origin''
+and inflate the error.)
+
+The test gives two error rates:
+\begin{itemize}
+\item $\alpha$: how often a truly-origin surname is mislabeled English
+  (a false English-change), and
+\item $\beta$: how often a truly-English surname is mislabeled as the
+  origin.
+\end{itemize}
+For Greece, $\alpha \approx 10\%$ and $\beta \approx 4\%$ (overall
+accuracy $\approx 94\%$): the classifier errs both ways, but more often
+toward calling a Greek name English.
+
+Two steps turn these rates into a correction. First, the $n$-gram is
+only a fallback: common surnames are classified by the exact British
+Surname Index (BSI) frequency lookup, and only rarer names reach the
+$n$-gram, so its errors apply to just the share it handles,
+$1 - w_{\text{BSI}}$ (treating the BSI branch as exact):
+\[
+    \alpha_{\text{hybrid}} = (1 - w_{\text{BSI}})\,\alpha,
+    \qquad
+    \beta_{\text{hybrid}}  = (1 - w_{\text{BSI}})\,\beta.
+\]
+Second, we re-estimate the observed English-changer share $\hat p$ with the
+standard \cite{rogan-gladen-1978} correction, which subtracts the false
+positives and adds back the false negatives:
+\[
+    p_{\text{corr}} = \frac{\hat p - \alpha_{\text{hybrid}}}
+                           {1 - \alpha_{\text{hybrid}} - \beta_{\text{hybrid}}}.
+\]
+For Greece this lowers the ethnicity-hiding share among changers from
+about $16\%$ observed to about $9\%$ corrected.
+
+Table~\ref{tab:validation} reports $\alpha$, $\beta$, and
+$w_{\text{BSI}}$ for every origin, together with the observed and
+corrected English-changer shares both among changers ($p_{\text{obs}}$,
+$p_{\text{corr}}$) and as a percentage of all immigrants
+(multiplying by the origin-specific change rate, the quantity Figure~\ref*{fig:bar}
+reports). The correction lowers the English-changer rate for every
+origin. This misclassification correction is separate from, and
+additional to, the unobserved-changer adjustment of
+Section~\ref{sec:unobserved}.
+
+\input{../tables/tab_validation.tex}
+
+\subsubsection{Illustrative misclassifications}
+
+Table~\ref{tab:misclass_examples} shows a sample of surnames that the
+$n$-gram branch misclassifies on the held-out test set.  The left
+column contains truly-origin names labelled as English (the $\alpha$
+errors that drive the false-positive rate for English-changing); the
+right column contains truly-English names labelled as the origin. The
+misclassified names tend to be unusual and difficult to classify even
+by eye.
+
+\input{../tables/tab_misclass_examples.tex}
 
 \section{Estimating Unobserved Changers}
 \label{sec:unobserved}
@@ -386,288 +587,30 @@ $1.5\times$ multiplier is if anything a slight overstatement
 % The substantive conclusion is unaffected: under every adjustment,
 % the vast majority of immigrants from every origin retained their
 % ethnic last names.
-\section{Name Classification}
 
-We classify common names (those appearing 5 or more times) based on
-the relative frequencies of these names among immigrants in our Social
-Security applications as compared to the English reference
-propoulation from 1851 Great Britain. As described 
+\subsection{Sensitivity to the unobserved-changer multiplier}
+\label{sec:robustness}
+
+\rev{The $1.5\times$ adjustment is intended to be a conservative
+  uniform value for all ethnicities, aiming to avoid too low an
+  estimate for English-changers.  To show the sensitivity of our
+  estimates to a range of plausible values, Table~\ref{tab:robustness_ross_bounds}
+  applies the minimum and maximum of the origin-specific Ross-ratios
+  to all origins. The minimum from Austria is $1.05\times$, and the
+  maximum (from Germany) is $1.55\times$. We chose $1.5\times$ in the main estimates because
+  it is close to the maximum and signals the appropriate amount of
+  precision. From this table, we can see that across the full range of
+  plausible values, English-name changing remains rare, or rarer,
+  than we report in the main text in Figure~\ref*{fig:bar}.}
 
 
-\section{Reference Lists for the Name Classifier}
-\label{sec:lists}
+\input{../tables/tab_robustness_ross_bounds.tex}
 
-Both the British Surname Index (BSI) and the $n$-gram classifier
-described in the Materials and Methods section of the main text
-require a reference list of English-sounding surnames and, for each
-non-English origin, a list of ethnic surnames.  This section describes
-how those lists were built and cleaned.
-
-\subsection{English reference: 1851 Great Britain census sample}
-
-For the English reference we use the surnames of household heads in
-the 1851 Great Britain 2\% national sample \cite{schurer2008british},
-accessed through IPUMS International.\footnote{We restrict to
-  household heads to avoid duplication across family members.}  We
-chose our source for English names from this early census rather than
-looking direclty at immigrants from England, because many of the
-immigrants from England were Jewish, Polish, and Eastern European
-migrants who first lived in England, and then migrated to the United
-States, carrying names like \textsc{Cohen} or \textsc{Kowalski} rather
-than \textsc{Smith}.  The 1851 sample largely predates those
-migrations and captures surnames of long-term English residents.  The
-resulting list contains 82{,}095 surnames.
-
-\subsection{Non-English lists: BUNMD fathers' surnames}
-
-For each of the 11 non-English origins, we build the reference lists
-from the surnames of immigrant applicants' \textit{fathers},
-restricted to applicants whose birthplace matches the origin of
-interest.
-% Fathers' names recorded on the son's SS-5 come (mostly) from
-% the pre-migration naming distribution---the names given in the old
-% country, before any change that took place in the U.S.
-
-\subsection{Cleaning: removing English overlap}
-
-A fraction of surnames in the raw origin-specific lists are the
-``unobserved changers'' of Section~\ref{sec:unobserved}: families who
-reported the same English surname for both father and son.  Without
-cleaning, surnames like \textsc{Smith}, \textsc{Miller}, or
-\textsc{Brown} would be present in both the English profile and in
-(say) the German profile, weakening the $n$-gram classifier's ability
-to identify a German-origin \textsc{Smith} as an English-changer.
-
-We clean the non-English origin surname lists by removing names that appear in the 1851 Great Britain census. 
- The share removed varies by origin
-(Table~\ref{tab:overlap}).
-
-\begin{table}[h]
-\centering
-\caption{Share of surnames dropped from each non-English profile
-  because they also appear in the 1851 England household-head list.}
-\label{tab:overlap}
-\begin{tabular}{lr}
-\toprule
-Origin & Share dropped \\
-\midrule
-Italy    &  0.8\% \\
-Greece   &  2.3\% \\
-Poland   &  3.9\% \\
-Japan    &  4.5\% \\
-Russia   &  5.8\% \\
-Egypt    &  6.6\% \\
-Hungary  &  6.8\% \\
-Austria  & 10.3\% \\
-Germany  & 12.2\% \\
-Iran     & 13.4\% \\
-China    & 18.4\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The $n$-gram classifier is applied to BUNMD applicants using the
-cleaned profiles. The original lists are used for the frequency-based
-approach described below.
-
-\section{Classifier Validation}
-\label{sec:validation}
-
-Our classifier assigns applicants whose surnames do not match their
-father's surnames to be either ethnic-changers or English-changers.
-The English-changer rate reported in the main text depends on the
-accuracy of that assignment.  This section quantifies classifier
-accuracy and shows how inaccuracy affects our main results.
-
-\subsection{How surnames are classified: BSI vs.\ $n$-gram}
-
-% The classification approach has two branches.  The \textit{British
-%   Surname Index} (BSI) is a frequency-based lookup: for each surname
-% with at least five pooled occurrences in the 1851 English reference
-% list plus the origin list, BSI returns
-% $p_{\text{English}} / (p_{\text{English}} + p_{\text{origin}})$.
-% Surnames with fewer than five pooled occurrences---the long tail of
-% rare names---fall through to an $n$-gram classifier trained on
-% character-level language profiles.
-% We use ``BSI'' rather than ``ENI''
-% throughout to avoid confusion with the Black Name Index (BNI) of
-% \cite{fryer2004black}, which is constructed analogously but for a
-% different population.
-
-Table~\ref{tab:classification_methods} reports the BSI/$n$-gram split
-by origin, restricted to mismatched changers (the population whose
-son-surname classification drives the English-changer rate).  The
-BSI covers a larger share of individuals than of unique names,
-because common surnames are repeated many times.  For Chinese
-changers the BSI handles 90\% of individuals (though only 48\% of
-unique names); for long-tail origins such as Greece, Russia, Japan,
-and Iran, the BSI handles fewer than 18\% of individuals and the
-$n$-gram branch does nearly all of the work.  Because the BSI
-operates on observed population frequencies in a large reference
-list, we assume that the BSI classifications are accurate, with 
-misclassification risk coming from $n$-gram classification.
-
-\input{../tables/tab_classification_methods.tex}
-
-\subsection{Held-out validation}
-
-The classifier makes mistakes, and those mistakes are not symmetric. For
-most origins it is somewhat more likely to mistake a foreign surname for
-an English one than the reverse; and, more importantly, because the
-great majority of immigrants kept a foreign-sounding name, the pool of
-foreign names that could be mislabeled English is far larger than the
-pool of English names that could be mislabeled foreign. Both forces push
-in the same direction: the raw counts \emph{over-state}
-English-changing. We measure this error directly and correct for it, and
-the correction lowers the estimated English-changer rate for every
-origin --- so the rates reported in the main text are conservative.
-
-We measure the error with a hold-out test, run separately for each
-origin. Take Greece. We set aside a random 10\% of the distinct Greek
-surnames and 10\% of the distinct England-1851 surnames as a test set,
-rebuild the two language profiles on the remaining 90\%, and ask the
-classifier to label each held-out name as ``English'' or ``Greek,''
-comparing its guess to the truth. (Because BUNMD ``origin'' is country
-of birth rather than ancestry, we first drop any origin surname that
-also appears in the English list --- for example, the son of an American
-family living abroad --- which would otherwise count as ``truly origin''
-and inflate the error.)
-
-The test gives two error rates:
-\begin{itemize}
-\item $\alpha$: how often a truly-origin surname is mislabeled English
-  (a false English-change), and
-\item $\beta$: how often a truly-English surname is mislabeled as the
-  origin.
-\end{itemize}
-For Greece, $\alpha \approx 10\%$ and $\beta \approx 4\%$ (overall
-accuracy $\approx 94\%$): the classifier errs both ways, but more often
-toward calling a Greek name English.
-
-Two steps turn these rates into a correction. First, the $n$-gram is
-only a fallback: common surnames are classified by the exact British
-Surname Index (BSI) frequency lookup, and only rarer names reach the
-$n$-gram, so its errors apply to just the share it handles,
-$1 - w_{\text{BSI}}$ (treating the BSI branch as exact):
-\[
-    \alpha_{\text{hybrid}} = (1 - w_{\text{BSI}})\,\alpha,
-    \qquad
-    \beta_{\text{hybrid}}  = (1 - w_{\text{BSI}})\,\beta.
-\]
-Second, we debias the observed English-changer share $\hat p$ with the
-standard \cite{rogan-gladen-1978} correction, which subtracts the false
-positives and adds back the false negatives:
-\[
-    p_{\text{corr}} = \frac{\hat p - \alpha_{\text{hybrid}}}
-                           {1 - \alpha_{\text{hybrid}} - \beta_{\text{hybrid}}}.
-\]
-For Greece this lowers the ethnicity-hiding share among changers from
-about $16\%$ observed to about $9\%$ corrected.
-
-Table~\ref{tab:validation} reports $\alpha$, $\beta$, and
-$w_{\text{BSI}}$ for every origin, together with the observed and
-corrected English-changer shares both among changers ($p_{\text{obs}}$,
-$p_{\text{corr}}$) and as a percentage of all immigrants
-(multiplying by the origin-specific change rate, the quantity Figure~1
-reports). The correction lowers the English-changer rate for every
-origin. This misclassification correction is separate from, and
-additional to, the unobserved-changer adjustment of
-Section~\ref{sec:unobserved}.
-
-\input{../tables/tab_validation.tex}
-
-\subsection{Illustrative misclassifications}
-
-Table~\ref{tab:misclass_examples} shows a sample of surnames that the
-$n$-gram branch misclassifies on the held-out test set.  The left
-column contains truly-origin names labelled as English (the $\alpha$
-errors that drive the false-positive rate for English-changing); the
-right column contains truly-English names labelled as the origin. The
-misclassified names tend to be unusual and difficult to classify even
-by eye.
-
-\input{../tables/tab_misclass_examples.tex}
-
-\section{Distinctive Jewish Names}
-\label{sec:djn}
-
-The main text reports name-change outcomes for immigrants whose
-fathers held one of 36 Distinctive Jewish Names (DJN).  We use the
-list of \cite{chiswick2009rise}, drawing on Sheskin (1998) and
-Kohs (1942): these names are empirically concentrated among
-American Jews with a Jewish-identification rate above 90\%.
-
-Table~\ref{tab:djn_list} lists the 36 names.  An immigrant enters
-the DJN subsample if his \textit{father}'s surname matches one of
-these names; we classify the son's reported surname relative to the
-father's using the same BSI$+n$-gram procedure as the main analysis.
-
-\begin{table}[!htbp]
-\centering
-\small
-\caption{The 36 Distinctive Jewish Names \cite{chiswick2009rise}.}
-\label{tab:djn_list}
-\begin{tabular}{llll}
-\toprule
-BERMAN   & GOLDSTEIN & KATZ      & ROSENTHAL  \\
-CAPLAN   & GOODMAN   & KOHN      & RUBIN      \\
-COHEN    & GREENBERG & LEVIN     & SCHWARTZ   \\
-EPSTEIN  & GROSS     & LEVINE    & SHAPIRO    \\
-FELDMAN  & GROSSMAN  & LEVINSON  & SIEGEL     \\
-FREEDMAN & JACOBS    & LEVY      & SILVERMAN  \\
-FRIEDMAN & JAFFE     & LIEBERMAN & STERN      \\
-GOLDBERG & KAHN      & ROSEN     & WEINSTEIN  \\
-GOLDMAN  & KAPLAN    & ROSENBERG & WEISS      \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The main-text passage reports, for the $N = 2{,}307$ DJN-father
-applicants, that 88.4\% retained the father's surname, 5.2\% changed
-to another ethnic (non-English) surname, and 6.4\% changed to an
-English-sounding surname.  Table~\ref{tab:djn_by_origin} gives the
-breakdown by BUNMD-recorded country of birth.  Over three quarters of
-DJN-father applicants were born in Poland, Germany, or Russia---the
-origin mix expected for a pre-1924 European Jewish diaspora.
-
-\begin{table}[!htbp]
-\centering
-\small
-\caption{Surname-change outcomes for immigrants with a DJN father, by country of birth.}
-\label{tab:djn_by_origin}
-\begin{tabular}{lrrrr}
-\toprule
-Country of birth & $N$ & \% retain & \% ethnic change & \% English change \\
-\midrule
-Poland   & 844 & 91.1 &  4.1 &  4.7 \\
-Germany  & 577 & 88.6 &  4.2 &  7.3 \\
-Russia   & 409 & 88.5 &  5.6 &  5.9 \\
-Hungary  & 258 & 84.9 &  9.7 &  5.4 \\
-Austria  & 134 & 79.1 &  5.2 & 15.7 \\
-Egypt    &  39 & 92.3 &  7.7 &  0.0 \\
-Greece   &  31 & 87.1 &  0.0 & 12.9 \\
-\midrule
-Pooled total & 2{,}307 & 88.4 & 5.2 & 6.4 \\
-\bottomrule
-\end{tabular}
-
-\smallskip
-{\footnotesize \textit{Note:} ``Retain'' includes father--son pairs
-whose shared surname overlaps the English distribution but is unchanged
-(e.g., GOODMAN$\to$GOODMAN). Origins with fewer than 20 DJN fathers
-(Italy, Iran, Japan) are omitted from the rows but included in the
-pooled total.}
-\end{table}
-
-The DJN list is deliberately restrictive and excludes surnames common
-in the broader Eastern European population (e.g., MILLER, FISCHER,
-KAUFMAN), so the subsample under-counts Jewish immigrants and biases
-our Jewish-specific estimates conservatively.
 
 \section{Regression Analysis of English-Changing}
 \label{sec:regression}
 
-The main text reports a dot-and-whisker figure (Figure~3 of the
+The main text reports a dot-and-whisker figure (Figure~\ref*{fig:bunmd_regression} of the
 main text) summarizing correlates of English-surname changing among
 first-generation male immigrants in the BUNMD.  This section gives (i) the full coefficient table
 underlying that figure, and (ii) the same specification re-fit
@@ -675,14 +618,18 @@ separately within each of the 11 origins, as a heterogeneity check.
 
 \subsection{Specification}
 
-The outcome is an indicator $y_{iz} = 1$ if immigrant $i$ in
-zip-3 area $z$ is an English-changer: father--son surname mismatch
-with the son's surname classified as English-sounding by the BSI
-and $n$-gram procedure of Section~\ref{sec:lists}.  Immigrants
-whose father--son pair is identical but whose shared surname is
-English-looking (the ``pre-changers'' of
-Section~\ref{sec:unobserved}) are dropped from this analysis so the
-outcome captures observed change only.
+The outcome is an indicator $y_{iz} = 1$ if immigrant $i$ in zip-3
+area $z$ is an English-changer: father--son surname mismatch with the
+son's surname classified as English-sounding by the BSI and $n$-gram
+procedure of Section~\ref{sec:lists}. Father-son matches that are
+classified as English are not considered English-changers in this
+analysis.
+
+% Immigrants
+% whose father--son pair is identical but whose shared surname is
+% English-looking (the ``pre-changers'' of
+% Section~\ref{sec:unobserved}) are dropped from this analysis so the
+% outcome captures observed change only.
 
 We estimate a linear probability model,
 \begin{equation*}
@@ -738,37 +685,83 @@ dampening the return to English-changing.
 
 \input{../tables/tab_bunmd_by_origin.tex}
 
-\section{Robustness of the English-Changer Rate}
-\label{sec:robustness}
 
-The main-text English-changer rate reported in Figure~1 depends on
-two analyst choices: (i) the multiplier used to inflate the
-observed changer rate into a total-changer rate (Section~S2),
-and (ii) the BSI threshold used to classify a son's surname as
-English.  This section shows how cross-origin rankings and levels
-move as we vary each choice.
+\section{Distinctive Jewish Names}
+\label{sec:djn}
 
-\subsection{Sensitivity to the unobserved-changer multiplier}
+The main text reports name-change outcomes for immigrants whose
+fathers held one of 36 Distinctive Jewish Names (DJN).  We use the
+list of \cite{chiswick2009rise}, drawing on Sheskin (1998) and
+Kohs (1942): these names are empirically concentrated among
+American Jews with a Jewish-identification rate above 90\%.
 
-\rev{The $1.5\times$ adjustment for unobserved pre-changers is a
-modeling assumption, not a neutral demographic fact: it rests on the
-assumptions that child-family surname changes are unobserved and that
-child and adult immigrant families changed at similar rates. Rather
-than impose this single global value or test arbitrary larger
-multipliers, we bound the adjustment using the observed origin-specific
-Ross ratios (Table~\ref{tab:ross}), each of which implies a multiplier
-of $1+\text{RATIO}_i$. These range from $1.05\times$ for the origin
-with the lowest ratio (Austria) to $1.55\times$ for the highest
-(Germany). Table~\ref{tab:robustness_ross_bounds} applies these two
-extreme multipliers uniformly to all origins, alongside the $1.5\times$
-central case. The cross-origin ranking is invariant; the central
-$1.5\times$ value sits near the top of this empirically grounded range;
-and even under the highest observed ratio every origin remains below
-12\% (maximum $11.1\%$, Austria). The data thus do not support
-multipliers large enough to make surname-based ethnic concealment
-common.}
+Table~\ref{tab:djn_list} lists the 36 names.  An immigrant enters
+the DJN subsample if his \textit{father}'s surname matches one of
+these names; we classify the son's reported surname relative to the
+father's using the same BSI$+n$-gram procedure as the main analysis.
 
-\input{../tables/tab_robustness_ross_bounds.tex}
+\begin{table}[!htbp]
+\centering
+\small
+\caption{The 36 Distinctive Jewish Names \cite{chiswick2009rise}.}
+\label{tab:djn_list}
+\begin{tabular}{llll}
+\toprule
+BERMAN   & GOLDSTEIN & KATZ      & ROSENTHAL  \\
+CAPLAN   & GOODMAN   & KOHN      & RUBIN      \\
+COHEN    & GREENBERG & LEVIN     & SCHWARTZ   \\
+EPSTEIN  & GROSS     & LEVINE    & SHAPIRO    \\
+FELDMAN  & GROSSMAN  & LEVINSON  & SIEGEL     \\
+FREEDMAN & JACOBS    & LEVY      & SILVERMAN  \\
+FRIEDMAN & JAFFE     & LIEBERMAN & STERN      \\
+GOLDBERG & KAHN      & ROSEN     & WEINSTEIN  \\
+GOLDMAN  & KAPLAN    & ROSENBERG & WEISS      \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The main-text passage reports, for the $N = 2{,}307$ DJN-father
+applicants, that 88.4\% retained the father's surname, 5.2\% changed
+to another ethnic (non-English) surname, and 6.3\% changed to an
+English-sounding surname.  Table~\ref{tab:djn_by_origin} gives the
+breakdown by BUNMD-recorded country of birth.  Over three quarters of
+DJN-father applicants were born in Poland, Germany, or Russia---the
+origin mix expected for a pre-1924 European Jewish diaspora.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Surname-change outcomes for immigrants with a DJN father, by country of birth.}
+\label{tab:djn_by_origin}
+\begin{tabular}{lrrrr}
+\toprule
+Country of birth & $N$ & \% retain & \% ethnic change & \% English change \\
+\midrule
+Poland   & 844 & 91.1 &  4.1 &  4.7 \\
+Germany  & 577 & 88.6 &  4.3 &  7.1 \\
+Russia   & 409 & 88.5 &  6.1 &  5.4 \\
+Hungary  & 258 & 84.9 &  9.3 &  5.8 \\
+Austria  & 134 & 79.1 &  5.2 & 15.7 \\
+Egypt    &  39 & 92.3 &  7.7 &  0.0 \\
+Greece   &  31 & 87.1 &  0.0 & 12.9 \\
+\midrule
+Pooled total & 2{,}307 & 88.4 & 5.2 & 6.3 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize \textit{Note:} ``Retain'' includes father--son pairs
+whose shared surname overlaps the English distribution but is unchanged
+(e.g., GOODMAN$\to$GOODMAN). Origins with fewer than 20 DJN fathers
+(Italy, Iran, Japan) are omitted from the rows but included in the
+pooled total.}
+\end{table}
+
+The DJN list is deliberately restrictive and excludes surnames common
+in the broader Eastern European population (e.g., MILLER, FISCHER,
+KAUFMAN), so the subsample under-counts Jewish immigrants and biases
+our Jewish-specific estimates conservatively.
+
 
 \section{Code and Data Availability}
 \label{sec:availability}

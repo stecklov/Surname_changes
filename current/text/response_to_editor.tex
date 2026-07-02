@@ -6,6 +6,9 @@
 \usepackage{parskip}
 \usepackage[hidelinks]{hyperref}
 \usepackage{float}
+\usepackage{xr}
+\externaldocument{supplementary_revised}
+\externaldocument{main_revised}
 
 % --- formatting conventions (cf. Breen response-letter style) ---
 \definecolor{respblue}{RGB}{0,40,170}
@@ -201,16 +204,16 @@ moving from estimates in the 5--8\% range to estimates approaching
 13--18\% materially changes the interpretation [\ldots].
 \end{comment}
 \begin{response}
-  We agree on that there is likely to be variation across origins. The rationale for choosing $1.5\times$ is in order to be conservative, choosing a uniform value close to the {\em highest} ROSS ratio ($1.55\times$ in Germany) rather than the lower, mean value of $\sim 1.3\times$.
+  We agree that there is likely to be variation across origins. The rationale for choosing $1.5\times$ is in order to be conservative, choosing a uniform value close to the {\em highest} ROSS ratio ($1.55\times$ in Germany) rather than the lower, mean value of $\sim 1.3\times$.
 
   Secondly, we agree that the larger multipliers in our original
 robustness table ($2.0\times$ and $2.5\times$) were arbitrary, and that
 appealing to a 20\% threshold was not a compelling way to set them
 aside. We have therefore removed those columns and replaced them with
 bounds grounded in the data. As the reviewer notes, the origin-specific
-Ross ratios (SI Table~S4) are the natural basis for this: each implies
+Ross ratios (SI Table~\ref*{tab:ross}) are the natural basis for this: each implies
 a multiplier of $1 + \text{RATIO}_i$. The revised robustness table (SI
-Table~S13) applies the two extreme multipliers---the one implied by the
+Table~\ref*{tab:robustness_ross_bounds}) applies the two extreme multipliers---the one implied by the
 origin with the \emph{lowest} ratio (Austria, $1.05\times$) and the one
 implied by the origin with the \emph{highest} ratio (Germany,
 $1.55\times$)---uniformly to all origins, alongside the central
@@ -245,7 +248,7 @@ Italy & 53{,}954 & 0.6 & 0.9 & 1.2 & 1.4 \\
 
 \smallskip
 \noindent\textbf{\textit{Revised table (origin-specific Ross-ratio
-bounds; SI Table~S13):}}
+bounds; SI Table~\ref*{tab:robustness_ross_bounds}):}}
 \begin{center}\color{respblue}\small
 \begin{tabular}{l r r r r r}
 \toprule
@@ -351,7 +354,7 @@ with Germany twice, and German-Americans were actively de-ethnicizing
 their own children's names (Fouka, \textit{APSR}, 2019).
 The small differences
 we do observe are driven almost entirely by German surnames (e.g.,
-\textsc{Hoffman} and \textsc{Zimmerman} entering the
+\textsc{Hoffman} and \textsc{Zimmerman}) entering the
 ``American'' set. The 1851
 British census, though imperfect, has the analytic advantage of being
 external to the American naming environment whose evolution we are
@@ -369,7 +372,7 @@ than systematically analyzing this regional pattern [\ldots].
 \end{comment}
 \begin{response}
 We agree that a systematic analysis of the regional pattern would be
-valuable. As we mention below, future research could use the 1930 full count census to look in detail at spatial patterns, but such an analysis is beyond the scope of the present pape. However, as also suggested
+valuable. As we mention below, future research could use the 1930 full count census to look in detail at spatial patterns, but such an analysis is beyond the scope of the present paper. However, as also suggested
 by Reviewer~2 (point~3), we have added a citation to survey research
 showing that the South was the most anti-Semitic region of the country
 (Selznick and Steinberg, \textit{The Tenacity of Prejudice}, 1969)---
@@ -396,7 +399,7 @@ changing one's name.
   changing. However, as we discuss below, the period that is the focus
   of our analysis occurs after the peak immigration wave. We believe
   that our general conclusions apply to this earlier period, but that
-  name-rentention rates were slightly lower (and name-change rates
+  name-retention rates were slightly lower (and name-change rates
   higher) for this earlier period.
 \end{response}
 
@@ -448,24 +451,18 @@ as a whole.
 \end{newms}
 \begin{response}
 The new SI section reports the full set of cohort-specific rates (SI
-Table~S3, reproduced as Table~\ref{tab:resp_cohort} below). The
+Table~\ref*{tab:cohort_rates}, reproduced as Table~\ref{tab:resp_cohort} below). The
 English-changer rate declines
 monotonically across birth cohorts, but even the earliest,
 mortality-selected 19th-century-born cell remains low (a $1.5\times$-adjusted
 rate of 7.8\%, i.e.\ 92\% surname retention), reinforcing that surname
 change was uncommon even at the tail end of the great migration wave.
-This pattern is not an artifact of changing national-origin
-composition across cohorts: in a regression of English-changing on
-birth cohort that controls for national origin, the gradient is
-essentially unchanged, with men born before 1900 about 3.0 percentage
-points more likely to be English-changers than those born in 1930 or
-later.
 \end{response}
 
 \begin{table}[H]
 \centering
 \small
-\caption{\textmd{[SI Table~S3 of the revised manuscript, reproduced
+\caption{\textmd{[SI Table~\ref*{tab:cohort_rates} of the revised manuscript, reproduced
   here.]}\ English-surname changing by birth cohort, foreign-born men in
   the 11 analysis origins. ``Raw'' is the observed English-changer
   rate; ``Adjusted'' multiplies it by $1.5\times$ to account for
@@ -502,7 +499,7 @@ We have added a citation to Selznick and Steinberg (1969,
 \textit{The Tenacity of Prejudice}, p.~113, Table~37), which documents
 higher anti-Semitic attitudes in the South than in other U.S.\
 regions, in our Discussion of the Southern pattern shown in the map
-(Figure~2). (We were not able to locate a directly comparable regional
+(Figure~\ref*{fig:usa_map}). (We were not able to locate a directly comparable regional
 measure in Allport or Lipset, so we cite Selznick and Steinberg
 specifically.) This connects to Reviewer~1's fourth point on the
 Southern pattern.
@@ -518,7 +515,7 @@ column on the same page, making reading along much easier.
 \begin{response}
 We thank the reviewer for this suggestion, which we considered
 carefully---including producing a single-column version of the figure.
-On balance, we have chosen to keep Figure~1 as a full-width display.
+On balance, we have chosen to keep Figure~\ref*{fig:bar} as a full-width display.
 The figure carries the paper's central result---that across all eleven
 origins the overwhelming majority of immigrants kept their surnames. 
 We think showing the non-changer share explicitly, rather than
