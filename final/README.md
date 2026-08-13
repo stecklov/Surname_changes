@@ -40,18 +40,35 @@ colour operators. The fix is one line — `\newcommand{\rev}[1]{#1}` — but con
 with Guy first in case he already handled it in a copy he did not send. The main
 manuscript has 15 `\rev{}` uses too, though PNAS named only the SI.
 
-**Table S10 differs between his build and ours.** His SI PDF was compiled against
-the older `tables/`; ours uses the versions committed in `abae4a7`:
+**Guy's SI PDF is stale — this is settled, not a matter of preference.** Compared
+against `../resubmission/supplementary_revised.pdf`, the file actually submitted
+on 3 July and accepted:
 
-- caption: his "Name Americanization in BUNMD" vs ours "Effects on probability
-  of English surname changes in BUNMD"
-- notes: his retains the model/sample lines that ours trims
+| | 3 July (accepted) | Guy's 12 Aug PDF | this build |
+|---|---|---|---|
+| Table S10 caption | Effects on probability of English surname changes | Name Americanization *(pre-2 July)* | Effects on probability … |
+| Reference [3] Rogan–Gladen | present | **absent; number skipped** | present |
+| Pages | 17 | 18 | 17 |
 
-Someone has to decide which wording is authoritative for the published SI.
+His `.tex` is fine — it is our 2 July file plus his two edits. The PDF is what
+regressed, because he compiled against an older `tables/` directory and stale
+build files. His build should not be submitted as-is.
 
-**Reference numbering shifts by one** (his `[4] Biavaschi` vs our `[5]`), so the
-two builds do not have identical reference lists. Worth resolving alongside the
-table question.
+**Latent bug: the reference numbering is not deterministic.** `\listoffigures`
+and `\listoftables` sit at the front of the SI (lines 67–68), and the caption of
+the Distinctive Jewish Names table contains `\cite{chiswick2009rise}`. That
+citation is written into the `.lot`, so on any build where a `.lot` already
+exists, `\listoftables` processes it at the *front* of the document and Chiswick
+becomes `[1]`; on a clean build Breen is `[1]`. Reference numbers therefore
+depend on whether stale build files are lying around, which is almost certainly
+the root of the discrepancies above.
+
+To build reproducibly, delete `.aux/.bbl/.lot/.lof` first, copy `main_revised.aux`
+in so `\externaldocument{main_revised}` resolves, then run
+pdflatex → bibtex → pdflatex → pdflatex. Doing that reproduces the 3 July
+submitted PDF exactly. A durable fix is to give that caption a short optional
+form, `\caption[The 36 Distinctive Jewish Names]{... \cite{...}}`, so the
+citation never reaches the `.lot`.
 
 **Page counts differ by one** in both documents (main 7 vs 8, SI 18 vs 17). The
 text is identical at the word level — it is line-breaking from different TeX
