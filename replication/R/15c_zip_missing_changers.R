@@ -175,13 +175,12 @@ fwrite(wide, "data/zip_missing_changers.csv")
 cat("\nWrote data/zip_missing_changers.csv\n")
 
 ## ============================================================
-## Emit tables/tab_zip_missing_changers.tex
+## Write SI Table S2
 ## ============================================================
-## Previously typed by hand from the console blocks above, which let it drift:
-## the published .tex was written 48 minutes before the CSV it was meant to
-## reflect, and six of eleven English-changer rates ended up stale. The pooled
-## row was correct, which is why the prose quoting it stayed right.
-## Style per current/CLAUDE.md: one D{.}{.}{-1} cell per number, [H] float.
+## Per-origin rows plus a pooled row. A negative "diff" means the zip-missing
+## group changes names less often than the analytic sample, which is the
+## direction that makes the ZIP requirement conservative rather than
+## inflationary. Layout: one D{.}{.}{-1} cell per number.
 
 big <- function(n) formatC(n, format = "d", big.mark = "{,}")
 row_tex <- function(o, nz, nn, ez, en, df)

@@ -1,6 +1,10 @@
 ## 10_mother_lname.R
-## Classify mother's maiden name for no_change and pre_hidden cases
-## to validate pre-changer detection.
+##
+## Validation check on pre-changer detection, using a third name the family
+## did not choose: the mother's maiden name.
+##
+## Input:   data/many_countries_classified.csv, data/all_texts.csv
+## Output:  console figures for the bounds discussion in SI Section S3
 ##
 ## If mother's maiden name is ethnic, the family is genuinely ethnic
 ## (real pre-changer or real no-change). If mother's maiden name is

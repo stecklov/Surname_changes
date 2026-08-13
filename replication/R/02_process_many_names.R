@@ -1,16 +1,41 @@
+## 02_process_many_names.R
+##
+## Step 2 of the pipeline, and the heart of the analysis. Decides, for each
+## father-son surname pair, whether the son's surname reads as English.
+##
+## Two classifiers are combined. The ENI is frequency-based: pooling the
+## England-1851 corpus with the origin's own father surnames, it asks what
+## share of bearers of a given surname are English. It is accurate but only
+## defined for surnames seen at least five times. The n-gram classifier
+## (textcat) scores a surname's character patterns against origin profiles and
+## covers everything else. The hybrid uses the ENI where available and falls
+## back to the n-gram, defaulting to "ethnic" when neither decides, which
+## makes the English-changer rate conservative.
+##
+## Before profiles are built, surnames appearing in the England-1851 corpus
+## are dropped from each origin profile, so that a German SMITH is not treated
+## as evidence that SMITH looks German. Table S4 reports how much this removes.
+##
+## Input:   data/bunmd_foreign.csv, data/all_texts.csv
+## Output:  data/many_countries_classified.csv -- adds eni, origin_hat,
+##          origin_tilde and a four-way change_type per applicant
+##          data/ngram_profile_db.rds, data/eni_vectors.rds -- the fitted
+##          classifier, reused by 15c and the census scripts
+##          tables/tab_overlap.tex (SI Table S4)
+## Runtime: the slowest step, a few minutes.
+
 library(data.table)
 library(textcat)
 
-## Deterministic seed: the n-gram profiles cap each origin's training set at
-## 10,000 father-names via sample() below. Without a fixed seed every run draws
-## a different subsample, producing slightly different classifications and
-## counts. Seeding makes the classified output exactly reproducible.
+## The n-gram profiles cap each origin's training set at 10,000 father-names
+## by random subsample, so the seed is what makes the classification, and
+## every count derived from it, exactly reproducible.
 set.seed(20240617)
 
-## Reference population for the "English/native" class. Default is the 1851
-## English census (main results); set NAME_REF=1880 to use the US-native-born
-## 1880 reference (PNAS revision robustness, Reviewer 1 comment 3). Outputs are
-## written with a "_1880ref" suffix so the two runs never clobber each other.
+## Reference population for the "English" class. The default is the 1851
+## England census used throughout the paper; NAME_REF=1880 substitutes a
+## US-native-born 1880 reference as a robustness check. Outputs from the
+## alternative run take a "_1880ref" suffix so the two never overwrite.
 NAME_REF <- Sys.getenv("NAME_REF", "1851")
 if (NAME_REF == "1880") {
     ref_file   <- "data/all_texts_1880ref.csv"
@@ -24,12 +49,6 @@ cat(sprintf("=== Reference: %s  (file: %s) ===\n", NAME_REF, ref_file))
 ## bunmd data (immigrants only) preprocessed
 dt <- fread("data/bunmd_foreign.csv")
 
-
-## Note: earlier versions loaded a precomputed textcat profile database from
-## data/clean_language_profiles_to_source.Rdata here. It was never used --
-## all classification below runs on `full_db`, built from the reference
-## corpus and BUNMD father surnames further down -- so the load has been
-## removed and the file dropped.
 
 ## -- clean the names
 
@@ -77,7 +96,6 @@ print(tt)
 ## 10:  Greece 16058        21.6
 ## 11:   Egypt  2057        21.9
 ## 12:   China 13230        34.3
-## Sourced file ~/Documents/research/name_changes/many_countries/02_process_many_names.R
 
 ## ============================================================
 ## -- ENI + n-gram classification (all origins except Ireland)
@@ -103,7 +121,8 @@ for (org in classify_origins) {
 }
 
 ## Remove surnames appearing in the 1851 England reference corpus from each
-## non-English origin profile (remove_english_overlap rule from archive).
+## non-English origin profile, so that shared names like SMITH do not make an
+## origin profile look English.
 eng_token_set <- unique(eng_names)
 cat("\n=== Dropping England-1851 overlap from origin profiles ===\n")
 overlap <- list()
@@ -120,11 +139,10 @@ for (org in classify_origins) {
                 org, n0 - n1, n0, pct))
 }
 
-## Emit tables/tab_overlap.tex. This table was previously typed by hand into
-## supplementary.tex from the console block above, and drifted: the published
-## version differed from the pipeline in 10 of 11 rows, China worst at 18.4%
-## against 22.9%. Netherlands is computed but excluded here, as it is not one
-## of the 11 analysis origins.
+## Write SI Table S4: how much of each origin profile the overlap cleaning
+## removes. Netherlands is computed above but excluded from the table, as it
+## is not one of the 11 analysis origins. Only the 1851 reference run emits
+## the table, so a NAME_REF=1880 run cannot overwrite it.
 if (out_suffix == "") {
     ov <- rbindlist(overlap)[origin != "Netherlands"][order(pct)]
     tex <- c(

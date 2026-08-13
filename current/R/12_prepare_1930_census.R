@@ -60,7 +60,7 @@ cat("\nBy generation:\n")
 print(dt[, .N, by = gen][order(gen)])
 
 ## ============================================================
-## Clean names (adapted from script 2 for IPUMS census data)
+## Clean names, matching 02_process_many_names.R but for IPUMS census fields
 ## Handles: JR./SR. with periods, parenthetical alt-names,
 ##   bracket notes, illegible-transcription ? marks, @ prefixes
 ## ============================================================

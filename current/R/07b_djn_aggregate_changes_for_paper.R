@@ -1,6 +1,13 @@
 ## 07b_djn_aggregate_changes_for_paper.R
 ##
-## Calculate X, Y, Z for the DJN passage in main.tex:
+## Surname outcomes for immigrants whose father bore a Distinctive Jewish
+## Name, the subsample behind the paper's claim about Jewish name changing.
+##
+## Input:   data/many_countries_classified.csv
+## Output:  data/djn_xyz_summary.csv, plus console figures for the DJN
+##          passage in the main text and SI Table S13
+##
+## Reports X, Y, Z for that passage:
 ##   X = % of DJN-father applicants who retain their father's name
 ##   Y = % who change to another ethnically recognizable (non-English) name
 ##   Z = % who change to an English-sounding name

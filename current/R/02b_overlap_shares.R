@@ -1,7 +1,11 @@
 ## 02b_overlap_shares.R
-## Per-origin share of BUNMD father-surname tokens that also appear in
-## the 1851 England household-head surname list.  Feeds the "Share
-## dropped" table in SI section S3.
+##
+## Diagnostic, not part of the main results. Reports how far the origin
+## surname pools overlap the England-1851 list, both by token and by unique
+## name, which is what the overlap cleaning in 02_process_many_names.R removes.
+##
+## Input:   data/bunmd_foreign.csv, data/all_texts.csv
+## Output:  data/overlap_shares_tokens.csv, data/overlap_shares_unique.csv
 ##
 ## Run from `current/` with Rscript R/02b_overlap_shares.R
 

@@ -1,6 +1,10 @@
-## fig_hiding_by_division.R
-## Single-panel map: English-hiding rate by Census division (raw)
-## Base R version for easy tweaking
+## usa_map_of_english_changing.R
+##
+## Figure 2. Map of the English-changing rate by census division, showing that
+## name changing was not evenly spread across the country.
+##
+## Input:   data/many_countries_classified.csv
+## Output:  figures/usa_map_of_english_changing.pdf
 
 library(data.table)
 library(usmap)

@@ -1,13 +1,12 @@
 ## config.R
 ##
-## Resolves the location of the two large external inputs so that one set of
-## scripts serves both the working tree and the replication package.
+## Resolves the location of the two large external inputs -- the BUNMD
+## extract and the SSA OASDI ZIP file -- which are too big to ship and so
+## live wherever the user has put them.
 ##
-## Historically these paths were the ONLY principled difference between
-## current/R and replication/R: the working copies read from ~/Data, the
-## packaged copies from data/. Keeping two forks of every script to express
-## that difference is what allowed 16 of 19 scripts to drift apart. Resolving
-## it here instead means there is one canonical script.
+## Sourced by every script that reads them: 01_data_prep.R,
+## 14_prepare_bunmd_regression.R, 15_bunmd_funnel_counts.R and
+## 15c_zip_missing_changers.R.
 ##
 ## Resolution order, first hit wins:
 ##   1. an explicit environment variable (BUNMD_PATH / OASDI_PATH)

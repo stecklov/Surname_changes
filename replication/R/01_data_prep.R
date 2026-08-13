@@ -1,9 +1,20 @@
-## get the data and clean the names from bunmd
-
-## outputs: fname, lname, father_fname, father_lname, mother_lname, zipcode, bpl_string, "origin" (including combining gorups),
-
-## mismatch for later
-
+## 01_data_prep.R
+##
+## Step 1 of the pipeline. Reduces the full BUNMD to the analytic population:
+## foreign-born men who applied for a Social Security number between 1936 and
+## 1970, from the 11 origin countries studied in the paper, with the parental
+## name fields the analysis depends on.
+##
+## Birthplace strings are collapsed into the paper's origin categories here
+## (Austria-Hungary counts as Hungary, the several German and Russian codes
+## are combined, Turkey Greece joins Greece), and race-based exclusions are
+## applied so that each origin group is comparable with the census.
+##
+## Input:   BUNMD v2 (location resolved by R/config.R)
+## Output:  data/bunmd_foreign.csv -- one row per applicant, carrying own and
+##          parental names, birthplace, origin, ZIP and application year, plus
+##          a mismatch flag marking father-son surname differences.
+## Runtime: a few minutes; the source file is several GB.
 
 library(data.table)
 

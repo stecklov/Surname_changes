@@ -1,35 +1,29 @@
 ## 00_build_corpus.R
 ##
-## Build the England-1851 reference corpus used by the surname classifier.
+## Step 0 of the pipeline. Builds the England-1851 reference corpus that the
+## surname classifier scores against: the pool of names treated as "English",
+## so that a son's surname resembling this pool is read as an English change.
 ##
-## This replaces the previously shipped static data/all_texts.csv. That file
-## was a given input with no construction path in the package; this script
-## derives it from its actual source, the IPUMS International Great Britain
-## 1851 2% national sample (Schuerer & Woollard), sample code uk1851c.
+## Source is the IPUMS International Great Britain 1851 2% national sample
+## (Schuerer & Woollard), sample uk1851c, restricted to household heads.
 ##
-## Input:  IPUMS International uk1851c extract (NAMELAST, RELATE).
-##         Fetched via the IPUMS API if not already present under data/,
-##         using the same mechanism as 10b_age_at_immigration.R.
-## Output: data/all_texts.csv  (columns: origin, lname)
+## Input:   IPUMS uk1851c extract (NAMELAST, RELATE). Fetched via the IPUMS
+##          API if no ipumsi_*.xml + .dat.gz pair is already under data/.
+##          Needs IPUMS_API_KEY and an approved IPUMS International project.
+## Output:  data/all_texts.csv  (columns: origin, lname)
+## Runtime: under a minute once the extract is local.
 ##
-## Reproduction note. The corpus is the surname of every household head
-## (RELATE == 1), tokenised on whitespace. The tokenisation matters: raw
-## NAMELAST values carry honorifics and transcription marks ("ABBOT SR",
-## "ASHWORTH ?"), and splitting on spaces turns each into several corpus
-## entries. That is what the original corpus did, so it is reproduced here.
-## Verified against the shipped all_texts.csv: 81,774 household heads ->
-## 82,095 tokens, identical as a sorted multiset.
+## Two details that affect the numbers downstream:
 ##
-## The resulting junk tokens (bare "?", "SR", "ESQ", stray U+0085) are
-## harmless: every consumer cleans the corpus on read via clean_last_names()
-## or an equivalent filter, which strips "?" and drops tokens under three
-## characters.
+##   Surnames are tokenised on whitespace, so a raw NAMELAST carrying an
+##   honorific or transcription mark ("ABBOT SR", "ASHWORTH ?") contributes
+##   several corpus entries. 81,774 household heads yield 82,095 tokens. The
+##   resulting fragments are harmless because every consumer re-cleans the
+##   corpus on read, stripping "?" and dropping tokens under three characters.
 ##
-## Only the england_1851 corpus is built. The shipped all_texts.csv also
-## carried 14 origin-specific corpora (Italy, Germany, Poland, ...), but no
-## script in this package ever reads them -- every consumer subsets to
-## origin == "england_1851". The origin-side n-gram profiles are built from
-## BUNMD father surnames in 02_process_many_names.R, not from this file.
+##   Only the england_1851 corpus is built here. The origin-side n-gram
+##   profiles are not corpus-based at all: 02_process_many_names.R builds them
+##   from BUNMD father surnames within each origin.
 
 library(data.table)
 library(ipumsr)

@@ -1,8 +1,13 @@
 ## 14b_bunmd_regressions.R
-## Single "kitchen sink" regression on BUNMD regression-ready data.
-## Outcome:  english_changer  (1 = ethnicity_hiding, 0 otherwise)
 ##
-## Requires: data/bunmd_regression_ready.csv (from 14_prepare_bunmd_regression.R)
+## The paper's main regression: a linear probability model of English-changing
+## on origin, arrival cohort, co-ethnic concentration and local benefit level,
+## with census-division fixed effects and standard errors clustered by zip3.
+## The three covariates map onto the framework's cost, belonging and payoff
+## terms; Figure 3 plots the same estimates.
+##
+## Input:   data/bunmd_regression_ready.csv (from 14_prepare_bunmd_regression.R)
+## Output:  tables/tab_bunmd_regression.tex (SI Table S10)
 
 library(data.table)
 library(fixest)
@@ -100,12 +105,9 @@ etable(m,
        tex = TRUE,
        file = "tables/tab_bunmd_regression.tex",
        replace = TRUE,
-       ## Title and notes below are the published wording. They were once
-       ## hand-edited into tables/tab_bunmd_regression.tex after generation,
-       ## which meant any re-run silently reverted the table to the older
-       ## text. Keep them here so the file the SI \inputs is reproducible.
-       ## The dropped lines described the model, sample and zip3 denominator;
-       ## the SI states all three in prose around the table.
+       ## The notes give only what the SI text does not already state around
+       ## the table: reference categories and how the two percentile-rank
+       ## covariates are constructed.
        title = "Effects on probability of English surname changes in BUNMD: All Covariates",
        label = "tab:bunmd_regression",
        notes = c("Reference origin: Italy. Reference cohort: 1936--40.",
@@ -151,8 +153,11 @@ tex <- sub("& \\(1\\)\\\\\\\\",
            "& \\\\multicolumn{2}{c}{(1)}\\\\\\\\", tex)
 tex <- sub("& \\$\\\\checkmark\\$",
            "& \\\\multicolumn{2}{c}{$\\\\checkmark$}", tex)
-tex <- sub("& 171,027",
-           "& \\\\multicolumn{2}{c}{171,027}", tex)
+## Match whatever N the model actually reports, rather than a fixed number:
+## a hardcoded count silently stops matching as soon as the sample changes,
+## leaving the observations cell unwrapped.
+tex <- sub("(Observations[^&]*)& ([0-9,]+)",
+           "\\1& \\\\multicolumn{2}{c}{\\2}", tex)
 tex <- sub("(Mean of outcome[^&]*)& (0\\.\\d+)",
            "\\1& \\\\multicolumn{2}{c}{\\2}", tex)
 tex <- sub("(R\\$\\^2\\$[^&]*)& (0\\.\\d+)",

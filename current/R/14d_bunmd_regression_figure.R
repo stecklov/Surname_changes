@@ -1,5 +1,13 @@
 ## 14d_bunmd_regression_figure.R
-## Two-panel figure replacing the regression table for the main text:
+##
+## Figure 3 of the main text: the regression estimates shown graphically
+## rather than as a table.
+##
+## Input:   data/bunmd_regression_ready.csv
+## Output:  figures/fig_bunmd_regression_v2.pdf (the published figure)
+##          figures/fig_bunmd_regression.pdf    (earlier single-panel variant)
+##
+## Two panels:
 ##   (a) dot-and-whisker of origin effects (Italy reference)
 ##   (b) scenario / IQR effects for continuous + cohort variables
 ## All effects on pp scale; 95% CIs as thin bars, 50% as thick bars.

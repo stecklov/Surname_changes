@@ -86,17 +86,14 @@ fwrite(tab, "data/bunmd_by_origin_summary.csv")
 cat("\nWrote data/bunmd_by_origin_summary.csv\n")
 
 ## ============================================================
-## Emit tables/tab_bunmd_by_origin.tex
+## Write SI Table S11
 ## ============================================================
-## This table used to be typeset by hand from the console output above,
-## because etable() lays models out as columns and this table wants them as
-## rows -- eleven columns wide is unusable on a page. The cost of doing it by
-## hand was that the .tex silently went stale: the published version was typed
-## in April and never re-typed after the June pipeline corrections.
+## One row per origin. etable() lays models out as columns, which would be
+## eleven columns wide, so the rows are assembled here instead.
 ##
-## Layout follows current/CLAUDE.md: one D{.}{.}{-1} cell per number, pairs
-## separated by @{\hspace{0.4em}}, stars in math mode inside the dcolumn
-## (0.012^{**}, not $0.012^{**}$), SEs inline, three decimals, [H] float.
+## Layout: one D{.}{.}{-1} cell per number, pairs separated by
+## @{\hspace{0.4em}}, stars in math mode inside the dcolumn (0.012^{**},
+## since dcolumn already opens math), SEs inline, three decimals.
 
 star_tex <- function(s) {
     ## coeftable stars -> LaTeX superscripts; "." (p<0.10) becomes \dagger.

@@ -1,6 +1,12 @@
 ## 10c_ross_ratio.R
-## ROSS-ratio method for estimating unobserved (pre-) changers.
-## Produces tables/tab_ross.tex (SI Table: tab:ross).
+##
+## Estimates how many changers the data cannot see. A family that changed its
+## name before the father's record was created shows no father-son mismatch,
+## so the observed rate understates the true one. The ROSS ratio uses families
+## bearing clearly-English destination surnames to gauge that shortfall.
+##
+## Input:   data/many_countries_classified.csv
+## Output:  tables/tab_ross.tex (SI Table S8), data/ross_ratios.csv
 ##
 ## Method: for each origin, count BUNMD applicants whose reported
 ## surname matches a curated list of clearly-English destination
@@ -11,9 +17,9 @@
 ## drops candidates whose mother is also English-classified
 ## (removes likely non-ethnic families).
 ##
-## Name lists are the same 9–62-name origin-specific lists used in
-## the original Soc-Sci-Hist appendix (ported from
-## soc_sci_hist_version/R/4_hidden_changes.R).
+## Name lists are hand-curated, 9 to 62 surnames per origin, chosen to be
+## unambiguously ethnic so that a father-son pair sharing one is very
+## unlikely to be a coincidence.
 
 library(data.table)
 
