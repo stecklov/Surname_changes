@@ -18,6 +18,10 @@ current/data/census_1930_regression_ready.csv
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+*.toc
+*.lof
+*.lot
+*.bak-before-*
 
 # Emacs
 \#*\#
@@ -36,3 +40,9 @@ current/data/census_1930_regression_ready.csv
 current/data/census_1930_classified.csv
 current/data/*.dat.gz
 overleaf_name_changes.zip
+
+# 1880-reference experiment — explored during revision, not used in the
+# published paper (neither main text nor final SI references it). Large
+# derived files; the generating script is kept.
+current/data/many_countries_classified_1880ref.csv
+current/data/all_texts_1880ref.csv
