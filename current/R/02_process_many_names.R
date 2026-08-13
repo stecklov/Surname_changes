@@ -318,7 +318,7 @@ dt[origin == "Ireland" & mismatch == TRUE,  change_type := "unclassified_change"
 ## White (race_first==1) and Black (race_first==2) in Asian origins
 ## are colonial Europeans / US military, not ethnic locals.
 ## Already dropped Blacks from all origins and Whites from Japan/China
-## in 01_data_prep.R, so this may be redundant — but flag for safety.
+## in 01_bunmd_data_prep.R, so this may be redundant — but flag for safety.
 
 ## ============================================================
 ## -- Summary table

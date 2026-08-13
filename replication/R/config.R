@@ -4,7 +4,7 @@
 ## extract and the SSA OASDI ZIP file -- which are too big to ship and so
 ## live wherever the user has put them.
 ##
-## Sourced by every script that reads them: 01_data_prep.R,
+## Sourced by every script that reads them: 01_bunmd_data_prep.R,
 ## 14_prepare_bunmd_regression.R, 15_bunmd_funnel_counts.R and
 ## 15c_zip_missing_changers.R.
 ##

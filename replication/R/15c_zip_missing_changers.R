@@ -55,7 +55,7 @@ cat(sprintf("After n3-without-ZIP: %d (zip_present %d, zip_missing %d)\n",
 ## foreign-born
 bunmd <- bunmd[bpl >= 15000]
 
-## origin grouping (same as 01_data_prep.R / 15_bunmd_funnel_counts.R)
+## origin grouping (same as 01_bunmd_data_prep.R / 15_bunmd_funnel_counts.R)
 bunmd[bpl_string == "Iran",                 origin := "Iran"]
 bunmd[bpl_string == "Egypt/United Arab Rep.", origin := "Egypt"]
 bunmd[bpl_string == "Italy",                origin := "Italy"]

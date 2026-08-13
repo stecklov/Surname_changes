@@ -26,7 +26,7 @@
 ## ------------------------------------------------------------
 ## Working-directory sanity check
 ## ------------------------------------------------------------
-if (!file.exists("R/01_data_prep.R") || !dir.exists("data")) {
+if (!file.exists("R/01_bunmd_data_prep.R") || !dir.exists("data")) {
     stop("run_all.R must be executed with the replication/ directory ",
          "as the working directory. Got: ", getwd())
 }
@@ -66,7 +66,7 @@ run("00_build_english_corpus.R")
 ## Reads: data/bunmd_v2.csv, data/english_reference.csv
 ## Writes: data/bunmd_foreign.csv, data/many_countries_classified.csv,
 ##         data/ngram_profile_db.rds, data/eni_vectors.rds
-run("01_data_prep.R")
+run("01_bunmd_data_prep.R")
 run("02_process_many_names.R")
 
 ## ============================================================

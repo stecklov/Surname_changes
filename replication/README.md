@@ -142,7 +142,7 @@ To re-run only a subset, comment out the corresponding `run(...)` lines in
 | Stage | Script(s) | Output |
 |---|---|---|
 | 0. Reference corpus | `00_build_english_corpus.R` | `data/english_reference.csv` |
-| A. Classification | `01_data_prep.R`, `02_process_many_names.R` | `data/many_countries_classified.csv` (+ profile db) |
+| A. Classification | `01_bunmd_data_prep.R`, `02_process_many_names.R` | `data/many_countries_classified.csv` (+ profile db) |
 | B. Main figures | `03_figure.R`, `usa_map_of_english_changing.R` | `figures/many_countries_bar.pdf`, `figures/usa_map_of_english_changing.pdf` |
 | C. SI tables from classified | `10c_ross_ratio.R`, `10_mother_lname.R`, `10b_age_at_immigration.R`, `07b_djn_aggregate_changes_for_paper.R`, `17_robustness.R` | `tables/tab_ross.tex`, `tables/tab_robustness_{multiplier,threshold}.tex`, `data/age_at_immigration.csv` + console numbers for hand-coded tables and the S2.1 Method 1 inline stat |
 | D. BUNMD regression | `14_prepare_bunmd_regression.R`, `14b_bunmd_regressions.R`, `14c_bunmd_by_origin.R`, `14d_bunmd_regression_figure.R` | `tables/tab_bunmd_regression.tex`, `figures/fig_bunmd_regression_v2.pdf` |
