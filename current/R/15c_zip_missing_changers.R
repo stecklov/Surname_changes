@@ -173,3 +173,60 @@ print(pooled)
 
 fwrite(wide, "data/zip_missing_changers.csv")
 cat("\nWrote data/zip_missing_changers.csv\n")
+
+## ============================================================
+## Emit tables/tab_zip_missing_changers.tex
+## ============================================================
+## Previously typed by hand from the console blocks above, which let it drift:
+## the published .tex was written 48 minutes before the CSV it was meant to
+## reflect, and six of eleven English-changer rates ended up stale. The pooled
+## row was correct, which is why the prose quoting it stayed right.
+## Style per current/CLAUDE.md: one D{.}{.}{-1} cell per number, [H] float.
+
+big <- function(n) formatC(n, format = "d", big.mark = "{,}")
+row_tex <- function(o, nz, nn, ez, en, df)
+    sprintf("%-8s & %9s & %8s & %5.2f & %5.2f & %6.2f \\\\",
+            o, big(nz), big(nn), ez, en, df)
+
+body <- vapply(seq_len(nrow(wide)), function(i) {
+    r <- wide[i]
+    row_tex(r$origin, r$N_zip, r$N_nozip,
+            r$pct_engch_zip, r$pct_engch_nozip, r$diff_engch)
+}, character(1))
+
+pz <- pooled[zip_missing == FALSE]; pn <- pooled[zip_missing == TRUE]
+pooled_row <- row_tex("Pooled", pz$N, pn$N, pz$pct_engch, pn$pct_engch,
+                      round(pn$pct_engch - pz$pct_engch, 2))
+
+tex <- c(
+"\\begin{table}[H]",
+"\\caption{\\label{tab:zip_missing_changers} English-changer rates among",
+"  zip-present and zip-missing applicants, by origin (observed, not",
+"  $1.5\\times$-adjusted).}",
+"\\centering",
+"\\small",
+"\\begin{tabular}{l r r D{.}{.}{-1} D{.}{.}{-1} D{.}{.}{-1}}",
+"\\toprule",
+paste0("          & \\multicolumn{2}{c}{$N$} & \\multicolumn{2}{c}",
+       "{English-changer (\\%)} &                \\\\"),
+paste0("Origin    & \\multicolumn{1}{c}{zip}   & \\multicolumn{1}{c}{no zip}",
+       "   & \\multicolumn{1}{c}{zip} & \\multicolumn{1}{c}{no zip} & ",
+       "\\multicolumn{1}{c}{diff} \\\\"),
+"\\midrule",
+body,
+"\\midrule",
+pooled_row,
+"\\bottomrule",
+"\\end{tabular}",
+"",
+"\\par \\raggedright",
+"\\footnotesize",
+paste0("Father--son pairs are classified using the same BSI$+n$-gram procedure"),
+"as the main analysis, with the classifier trained on the zip-present",
+"data and applied unchanged to the zip-missing group.  Negative \\textit{diff}",
+"means the zip-missing group has a lower observed English-changer rate",
+"than the analytic sample.",
+"\\end{table}")
+
+writeLines(tex, "tables/tab_zip_missing_changers.tex")
+cat("Wrote tables/tab_zip_missing_changers.tex\n")

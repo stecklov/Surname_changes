@@ -294,29 +294,7 @@ We clean the non-English origin surname lists by removing names that appear in t
  The share removed varies by origin
 (Table~\ref{tab:overlap}).
 
-\begin{table}[h]
-\centering
-\caption{Share of surnames dropped from each non-English profile
-  because they also appear in the 1851 England household-head list.}
-\label{tab:overlap}
-\begin{tabular}{lr}
-\toprule
-Origin & Share dropped \\
-\midrule
-Italy    &  0.8\% \\
-Greece   &  2.3\% \\
-Poland   &  3.9\% \\
-Japan    &  4.5\% \\
-Russia   &  5.8\% \\
-Egypt    &  6.6\% \\
-Hungary  &  6.8\% \\
-Austria  & 10.3\% \\
-Germany  & 12.2\% \\
-Iran     & 13.4\% \\
-China    & 18.4\% \\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{../tables/tab_overlap.tex}
 
 The $n$-gram classifier is applied to BUNMD applicants using the
 cleaned profiles. The original lists are used for the frequency-based

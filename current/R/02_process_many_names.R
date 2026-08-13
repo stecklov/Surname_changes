@@ -106,14 +106,43 @@ for (org in classify_origins) {
 ## non-English origin profile (remove_english_overlap rule from archive).
 eng_token_set <- unique(eng_names)
 cat("\n=== Dropping England-1851 overlap from origin profiles ===\n")
+overlap <- list()
 for (org in classify_origins) {
     toks  <- strsplit(profile_texts[[org]], " ", fixed = TRUE)[[1]]
     n0    <- length(toks)
     toks  <- toks[!(toks %in% eng_token_set)]
     n1    <- length(toks)
     profile_texts[[org]] <- paste(toks, collapse = " ")
+    pct   <- 100 * (n0 - n1) / max(n0, 1)
+    overlap[[org]] <- data.table(origin = org, dropped = n0 - n1,
+                                 total = n0, pct = pct)
     cat(sprintf("  %-14s  dropped %6d / %6d  (%4.1f%%)\n",
-                org, n0 - n1, n0, 100 * (n0 - n1) / max(n0, 1)))
+                org, n0 - n1, n0, pct))
+}
+
+## Emit tables/tab_overlap.tex. This table was previously typed by hand into
+## supplementary.tex from the console block above, and drifted: the published
+## version differed from the pipeline in 10 of 11 rows, China worst at 18.4%
+## against 22.9%. Netherlands is computed but excluded here, as it is not one
+## of the 11 analysis origins.
+if (out_suffix == "") {
+    ov <- rbindlist(overlap)[origin != "Netherlands"][order(pct)]
+    tex <- c(
+    "\\begin{table}[h]",
+    "\\centering",
+    "\\caption{Share of surnames dropped from each non-English profile",
+    "  because they also appear in the 1851 England household-head list.}",
+    "\\label{tab:overlap}",
+    "\\begin{tabular}{lr}",
+    "\\toprule",
+    "Origin & Share dropped \\\\",
+    "\\midrule",
+    sprintf("%-8s & %4.1f\\%% \\\\", ov$origin, ov$pct),
+    "\\bottomrule",
+    "\\end{tabular}",
+    "\\end{table}")
+    writeLines(tex, "tables/tab_overlap.tex")
+    cat("Wrote tables/tab_overlap.tex\n")
 }
 
 full_db <- textcat_profile_db(unlist(profile_texts))
