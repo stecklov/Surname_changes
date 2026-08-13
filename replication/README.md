@@ -50,7 +50,24 @@ Before running the pipeline, place the following files in `data/`:
 | File | Source |
 |---|---|
 | `data/bunmd_v2.csv` | Berkeley Unified Numident Mortality Database v2 (CenSoc). Request access at <https://censoc.berkeley.edu/> |
-| `data/oasdi_zip05_combined_new.csv` | SSA OASDI beneficiaries by ZIP (5-digit). Built from the SSA public release "OASDI Beneficiaries by State and ZIP Code, 2005" (<https://www.ssa.gov/policy/docs/statcomps/oasdi_zip/2005/>). Run `Rscript R/build_oasdi.R` once to fetch and assemble it; see the script header for details. |
+| `data/oasdi_zip05_combined_new.csv` | SSA OASDI beneficiaries by ZIP (5-digit). Built from the SSA public release "OASDI Beneficiaries by State and ZIP Code, 2005" (<https://www.ssa.gov/policy/docs/statcomps/oasdi_zip/2005/>). Run `Rscript R/build_oasdi.R` once to fetch and assemble it; see the script header for details. **Vintage matters — see below.** |
+
+### OASDI file vintage
+
+The published Table S10 reports **169,819** observations. That figure depends on
+which assembly of the SSA ZIP file is used, because `zip_ben_pctl` is a pooled
+percentile rank (`rank(zip_ben) / .N`) over records with a non-missing benefit:
+a ZIP that matches under one assembly and not another shifts every percentile
+slightly and moves the estimation sample.
+
+The file that produced the published results has **39,095 rows**
+(`md5 663e13c73d0d4783293a929e0878c4a9`) and ships with this package. An earlier
+assembly with 37,503 rows yields **169,821** observations instead — two records
+more, coefficients unchanged to three decimals, no substantive difference, but
+not a byte-exact reproduction of the published table.
+
+If you rebuild the file with `R/build_oasdi.R`, check the row count before
+concluding that a small discrepancy in Table S10 indicates a problem.
 | *(IPUMS 1930 5% extract)* | Fetched automatically by `R/10b_age_at_immigration.R` via the IPUMS API. Requires a free IPUMS account and `IPUMS_API_KEY` in the environment (generate at <https://account.ipums.org/api_keys>, then add `IPUMS_API_KEY=...` to `~/.Renviron`). If you already have a compatible extract (any `data/usa_*.xml` + `.dat.gz` with variables `AGE`, `BPL`, `YRSUSA1`, `PERWT`), drop it under `data/` and the API call is skipped. |
 | *(IPUMS International GB 1851 2% extract)* | Fetched automatically by `R/00_build_corpus.R` via the IPUMS API, sample `uk1851c`, variables `NAMELAST` and `RELATE`. Needs the same `IPUMS_API_KEY`, plus an approved IPUMS International project (<https://international.ipums.org/international/>). If you already have a compatible extract (any `data/ipumsi_*.xml` + `.dat.gz` carrying `NAMELAST` and `RELATE`), drop it under `data/` and the API call is skipped. |
 

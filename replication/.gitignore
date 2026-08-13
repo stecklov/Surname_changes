@@ -4,8 +4,12 @@
 
 # User-supplied external inputs (symlinks in dev; paths in README)
 data/bunmd_v2.csv
-data/oasdi_zip05_combined_new.csv
 data/oasdi_raw_2005/
+# NOTE: data/oasdi_zip05_combined_new.csv is deliberately TRACKED, not ignored.
+# It is public-domain SSA data (2.6 MB), and its exact vintage determines
+# whether Table S10 reproduces -- a different assembly of the same source
+# gives 169,821 observations instead of the published 169,819. Shipping the
+# precise file is the only way to guarantee a byte-exact reproduction.
 data/usa_00218.xml
 data/usa_00218.dat.gz
 

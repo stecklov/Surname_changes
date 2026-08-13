@@ -100,13 +100,16 @@ etable(m,
        tex = TRUE,
        file = "tables/tab_bunmd_regression.tex",
        replace = TRUE,
-       title = "Name Americanization in BUNMD: All Covariates",
+       ## Title and notes below are the published wording. They were once
+       ## hand-edited into tables/tab_bunmd_regression.tex after generation,
+       ## which meant any re-run silently reverted the table to the older
+       ## text. Keep them here so the file the SI \inputs is reproducible.
+       ## The dropped lines described the model, sample and zip3 denominator;
+       ## the SI states all three in prose around the table.
+       title = "Effects on probability of English surname changes in BUNMD: All Covariates",
        label = "tab:bunmd_regression",
-       notes = c("Linear probability model. Outcome: indicator for English-changer (father-son surname mismatch where son's surname classified as English).",
-                 "Sample: 1st-generation male immigrants from 11 selected origins (matches Figure~1), BUNMD v2, SS-5 application 1936--1970. Drops pre-changers (unchanged same-father-son names classified as English).",
-                 "Reference origin: Italy. Reference cohort: 1936--40.",
-                 "Zip3-level shares computed on full male BUNMD denominator.",
-                 "Zip benefit: 2005 OASDI retirement benefit by zip5, pooled percentile rank (0--1).",
+       notes = c("Reference origin: Italy. Reference cohort: 1936--40.",
+                 "Zip benefit: 2005 OASDI retirement benefit, pooled percentile rank (0--1).",
                  "Co-ethnic share (\\%-ile): within-origin percentile rank (0--1) of own-origin zip3 concentration.",
                  "Standard errors clustered by zip3."))
 
