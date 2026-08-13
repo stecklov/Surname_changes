@@ -4,7 +4,7 @@
 
 Joshua R. Goldstein and Guy Stecklov
 
-Target: PNAS
+Accepted at PNAS, 30 July 2026 (MS# 2026-14209R).
 
 ## Overview
 
@@ -17,12 +17,40 @@ hiding it.
 ## Repository structure
 
 ```
-current/
-  R/           Analysis pipeline (run from current/ as working directory)
-  text/        Manuscript draft (main.tex) and supporting .tex files
-  figures/     Generated PDF figures
-  data/        Input data and reference corpora
-  TODO.md      Current task list
+current/          Working research directory — the full analysis
+  R/                Analysis pipeline (run from current/ as working directory)
+  text/             Manuscript sources; main_revised.tex and
+                    supplementary_revised.tex are the accepted versions
+  figures/          Generated PDF figures
+  data/             Input data and reference corpora
+  TODO.md           Task list
+
+resubmission/     Frozen record of what was uploaded to PNAS, including
+                  minimal/ (single-file build for the auto-compiler)
+
+replication/      Public replication package. Reproduces every figure and
+                  table from raw inputs via run_all.R. This is what the
+                  Zenodo deposit cited in the SI points to.
+```
+
+## Archived material
+
+Legacy analysis directories (~26 GB) and accumulated build artifacts were
+moved out of this repository to a sibling folder:
+
+```
+../name_changes_archive/
+  archive/        Pre-2026 analysis directories (code, clean, berkeley,
+                  pnas_last_names, ampfl, vancouver, many_countries, ...)
+  repo_cruft/     LaTeX build output and editor autosaves swept from the
+                  working tree; all regenerable, kept only as a safety net
+```
+
+`soc_sci_hist_version/`, the superseded Social Science History version, was
+removed from the working tree but remains in git history:
+
+```
+git checkout a665007 -- soc_sci_hist_version/
 ```
 
 ## Pipeline
