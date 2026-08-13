@@ -1,0 +1,14 @@
+Dear Josh,
+
+So I think there are three things that were changed. There is little to be done here but iv’e described it and I want you to take manuscript back and then I’ll delete all these files. I have a lot as I was trying to get this to work and took many mistakes.
+
+The PNAS issues at teh end were,
+1. The main manuscript did not have a corresponding author indication. I added that.
+2. The SI indicated you as corresponding author. I had to make it consistent wiht the main paper and put myself there.
+3. They wanted a citation for the BUNMD/IPUMS data on the submission form so this doesn’t matter.
+4. They wanted us to declare on the SI precisely where the repository materials would like (see the end of the SI). I opened an address on Zenodo as shown.
+
+So there are two files that were affected.
+a. The main document. This is the version with red ink to show our changes. I woudl just use your last version but make the change to the latex to correct the corresponding author as I’ve done.
+
+b. The SI. This is the document in pdf and the latex docs.

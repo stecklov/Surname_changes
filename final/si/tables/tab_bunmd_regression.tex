@@ -1,0 +1,49 @@
+
+\begin{table}[H]
+   \caption{\label{tab:bunmd_regression} Effects on probability of English surname changes in BUNMD: All Covariates}
+   \bigskip
+   \centering
+   \begin{tabular}{l D{.}{.}{-1} @{\hspace{0.4em}} D{.}{.}{-1}}
+      \toprule
+                                    & \multicolumn{2}{c}{English changer}\\  
+                                    & \multicolumn{2}{c}{(1)}\\  
+      \midrule 
+      Italy (ref.)                  & \multicolumn{2}{c}{---} \\
+      Greece                        & 0.030^{***} & (0.003)\\   
+      Germany                       & 0.031^{***} & (0.002)\\   
+      Poland                        & 0.037^{***} & (0.002)\\   
+      Hungary                       & 0.043^{***} & (0.003)\\   
+      Austria                       & 0.059^{***} & (0.005)\\   
+      Russia                        & 0.035^{***} & (0.002)\\   
+      Japan                         & 0.004 & (0.003)\\   
+      China                         & 0.011^{***} & (0.003)\\   
+      Egypt                         & 0.035^{***} & (0.005)\\   
+      Iran                          & 0.032^{***} & (0.006)\\   
+      Application 1936-40 (ref.) & \multicolumn{2}{c}{---} \\
+      Application 1941-45           & 0.000 & (0.002)\\   
+      Application 1946-50           & -0.012^{***} & (0.002)\\   
+      Application 1951-55           & -0.023^{***} & (0.002)\\   
+      Application 1956-60           & -0.028^{***} & (0.003)\\   
+      Application 1961-65           & -0.029^{***} & (0.003)\\   
+      Application 1966-70           & -0.030^{***} & (0.003)\\   
+      Age at SS-5 (decades)         & 0.003^{***} & (0.001)\\   
+      Father's name Scrabble score  & 0.002^{***} & (0.000)\\   
+      Co-ethnic share (\%-ile)      & -0.012^{***} & (0.004)\\   
+      Zip benefit (\%-ile)          & 0.017^{***} & (0.003)\\   
+       \\
+      Mean of outcome               & \multicolumn{2}{c}{0.034}\\  
+      R$^2$                         & \multicolumn{2}{c}{0.025}\\  
+      Observations                  & 169,819\\  
+       \\
+      Census division fixed effects & \multicolumn{2}{c}{$\checkmark$}\\   
+      \bottomrule
+   \end{tabular}
+   
+   \par \raggedright 
+   Reference origin: Italy. Reference cohort: 1936--40.\\
+   Zip benefit: 2005 OASDI retirement benefit, pooled percentile rank (0--1).\\
+   Co-ethnic share (\%-ile): within-origin percentile rank (0--1) of own-origin zip3 concentration.\\
+   Standard errors clustered by zip3.
+\end{table}
+
+
