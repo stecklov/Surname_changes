@@ -52,7 +52,7 @@ cat(sprintf("After n3-without-ZIP: %d (zip_present %d, zip_missing %d)\n",
 ## foreign-born
 bunmd <- bunmd[bpl >= 15000]
 
-## origin grouping (same as 1_data_prep.R / 15_bunmd_funnel_counts.R)
+## origin grouping (same as 01_data_prep.R / 15_bunmd_funnel_counts.R)
 bunmd[bpl_string == "Iran",                 origin := "Iran"]
 bunmd[bpl_string == "Egypt/United Arab Rep.", origin := "Egypt"]
 bunmd[bpl_string == "Italy",                origin := "Italy"]
@@ -80,7 +80,7 @@ cat(sprintf("\nForeign-born, 11 origins: %d (zip_present %d, zip_missing %d)\n",
             nrow(bunmd), sum(!bunmd$zip_missing), sum(bunmd$zip_missing)))
 
 ## ============================================================
-## Clean names identically to 2_process_many_names.R
+## Clean names identically to 02_process_many_names.R
 ## ============================================================
 clean_last_names <- function(w) {
     w[w == "" | w == "UNK" | w == "UNKNOWN"] <- NA

@@ -24,7 +24,7 @@
 ## ------------------------------------------------------------
 ## Working-directory sanity check
 ## ------------------------------------------------------------
-if (!file.exists("R/1_data_prep.R") || !dir.exists("data")) {
+if (!file.exists("R/01_data_prep.R") || !dir.exists("data")) {
     stop("run_all.R must be executed with the replication/ directory ",
          "as the working directory. Got: ", getwd())
 }
@@ -59,15 +59,15 @@ run <- function(script) {
 ## Reads: data/bunmd_v2.csv, data/all_texts.csv
 ## Writes: data/bunmd_foreign.csv, data/many_countries_classified.csv,
 ##         data/ngram_profile_db.rds, data/eni_vectors.rds
-run("1_data_prep.R")
-run("2_process_many_names.R")
+run("01_data_prep.R")
+run("02_process_many_names.R")
 
 ## ============================================================
 ## Stage B — Main-text figures
 ## ============================================================
 ## Writes: figures/many_countries_bar.pdf
 ##         figures/usa_map_of_english_changing.pdf
-run("3_figure.R")
+run("03_figure.R")
 run("usa_map_of_english_changing.R")
 
 ## ============================================================
@@ -78,13 +78,13 @@ run("usa_map_of_english_changing.R")
 ##         tables/tab_robustness_threshold.tex
 ## Console output supplies numbers for the hand-coded SI tables:
 ##         tab:bounds        (10_mother_lname.R)
-##         tab:djn_by_origin (7b_djn_aggregate_changes_for_paper.R)
+##         tab:djn_by_origin (07b_djn_aggregate_changes_for_paper.R)
 ## Also writes data/age_at_immigration.csv and prints the 33.6% figure
 ## cited inline in Supplementary S2.1 Method 1 (10b_age_at_immigration.R).
 run("10c_ross_ratio.R")
 run("10_mother_lname.R")
 run("10b_age_at_immigration.R")
-run("7b_djn_aggregate_changes_for_paper.R")
+run("07b_djn_aggregate_changes_for_paper.R")
 run("17_robustness.R")
 run("19_ngram_validation.R")
 

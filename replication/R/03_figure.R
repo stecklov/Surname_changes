@@ -1,4 +1,4 @@
-## 3_figure.R
+## 03_figure.R
 ## Stacked bar chart for many_countries (11 origins, no Ireland/Netherlands)
 ## 3-category scheme with 1.5x adjustment for English changers
 ## (adapted from soc_sci_hist_version/R/3_figures_and_tables.R)

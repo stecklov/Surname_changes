@@ -127,7 +127,7 @@ cls <- fread("data/many_countries_classified.csv",
 
 if (!"ssn" %in% names(cls)) {
     stop("many_countries_classified.csv has no ssn column. ",
-         "Rerun scripts 1 and 2 after adding ssn to myvars in 1_data_prep.R.")
+         "Rerun scripts 1 and 2 after adding ssn to myvars in 01_data_prep.R.")
 }
 
 ## Dedupe any ssn repeats (shouldn't happen but be safe)

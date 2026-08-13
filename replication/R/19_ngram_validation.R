@@ -8,7 +8,7 @@
 ##    Per-origin share of sons' surnames (individuals) and unique surnames
 ##    classified by the British Surname Index (BSI) vs the n-gram fallback.
 ##    BSI is used when a surname has >=5 combined occurrences in the pooled
-##    training corpus (production rule in 2_process_many_names.R).
+##    training corpus (production rule in 02_process_many_names.R).
 ##
 ## 2. tables/tab_misclassified_examples.tex
 ##    Per-origin illustrative names misclassified in each direction by

@@ -1,4 +1,4 @@
-## 7b_djn_aggregate_changes_for_paper.R
+## 07b_djn_aggregate_changes_for_paper.R
 ##
 ## Calculate X, Y, Z for the DJN passage in main.tex:
 ##   X = % of DJN-father applicants who retain their father's name

@@ -55,7 +55,7 @@ print(tt)
 ## 10:  Greece 16058        21.6
 ## 11:   Egypt  2057        21.9
 ## 12:   China 13230        34.3
-## Sourced file ~/Documents/research/name_changes/many_countries/2_process_many_names.R
+## Sourced file ~/Documents/research/name_changes/many_countries/02_process_many_names.R
 
 ## ============================================================
 ## -- ENI + n-gram classification (all origins except Ireland)

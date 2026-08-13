@@ -52,7 +52,7 @@ cat(sprintf("n4 (+foreign-born): %d\n", n4))
 ## Per-bpl_string counts (pre-race-drop, post-race-drop)
 ## ============================================================
 
-## origin grouping (same as 1_data_prep.R)
+## origin grouping (same as 01_data_prep.R)
 bunmd[bpl_string == "Iran",                 origin := "Iran"]
 bunmd[bpl_string == "Egypt/United Arab Rep.", origin := "Egypt"]
 bunmd[bpl_string == "Italy",                origin := "Italy"]
@@ -68,7 +68,7 @@ bunmd[bpl_string == "Japan",                origin := "Japan"]
 bunmd[bpl_string == "China",                origin := "China"]
 bunmd[bpl_string == "Ireland",              origin := "Ireland"]
 
-## race-based drops (mirrors 1_data_prep.R):
+## race-based drops (mirrors 01_data_prep.R):
 ## drop Blacks from all origins; drop Whites from Japan/China
 bunmd[, todrop := FALSE]
 bunmd[race_first == 2, todrop := TRUE]
