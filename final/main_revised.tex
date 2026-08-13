@@ -7,7 +7,10 @@
 \definecolor{aiorange}{RGB}{255,165,0}
 \newenvironment{ai_text}{\color{aiorange}}{}
 % Revision markup: new material for resubmission shown in purple.
-\newcommand{\rev}[1]{\textcolor{purple}{#1}}
+% Revision markup, now a pass-through for the final files: the text stays,
+% the colour does not. The \rev{} calls are left in place as a record of
+% what was added at revision.
+\newcommand{\rev}[1]{#1}
 
 % Frozen cross-references into the Supplementary Information.
 % Values copied from the compiled SI (supplementary_revised.aux) so every
