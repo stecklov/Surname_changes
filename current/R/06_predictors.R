@@ -105,8 +105,8 @@ dt[, vowel_r := sapply(father_lname, vowel_ratio)]
 ## --- Bigram pronounceability ---
 ## Fraction of consecutive bigrams in the name that appear in
 ## English 1851 surnames. Rare bigrams = hard to pronounce.
-all_texts_eng <- fread("data/all_texts.csv")
-eng_names <- all_texts_eng[origin == "england_1851"]$lname
+eng_ref <- fread("data/english_reference.csv")
+eng_names <- eng_ref[origin == "england_1851"]$lname
 eng_names <- eng_names[!is.na(eng_names) & nchar(eng_names) > 1]
 
 ## build English bigram frequency table

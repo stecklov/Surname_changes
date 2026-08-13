@@ -55,10 +55,12 @@ while read -r f; do copy "$SRC/figures/$f" "figures/$f"; done < <(section figure
 # Anything in replication/R not named in the manifest is leftover from the
 # old hand-maintained copy and should not ship.
 echo "== stray files in R/ =="
-comm -13 <(section scripts | sort) <(ls R 2>/dev/null | sort) | while read -r f; do
+# Read via process substitution, not a pipe: a `while` on the right of a pipe
+# runs in a subshell, so any drift it found would be discarded on exit.
+while read -r f; do
     [[ -z "$f" ]] && continue
     echo "  NOT IN MANIFEST: R/$f"; drift=1
-done
+done < <(comm -13 <(section scripts | sort) <(ls R 2>/dev/null | sort))
 
 if (( CHECK )); then
     (( drift )) && { echo; echo "drift detected"; exit 1; }

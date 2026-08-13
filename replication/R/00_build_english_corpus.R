@@ -1,4 +1,4 @@
-## 00_build_corpus.R
+## 00_build_english_corpus.R
 ##
 ## Step 0 of the pipeline. Builds the England-1851 reference corpus that the
 ## surname classifier scores against: the pool of names treated as "English",
@@ -10,7 +10,7 @@
 ## Input:   IPUMS uk1851c extract (NAMELAST, RELATE). Fetched via the IPUMS
 ##          API if no ipumsi_*.xml + .dat.gz pair is already under data/.
 ##          Needs IPUMS_API_KEY and an approved IPUMS International project.
-## Output:  data/all_texts.csv  (columns: origin, lname)
+## Output:  data/english_reference.csv  (columns: origin, lname)
 ## Runtime: under a minute once the extract is local.
 ##
 ## Two details that affect the numbers downstream:
@@ -87,5 +87,5 @@ lname <- lname[lname != ""]
 cat(sprintf("Corpus tokens: %d\n", length(lname)))
 
 out <- data.table(origin = "england_1851", lname = lname)
-fwrite(out, "data/all_texts.csv")
-cat("Wrote data/all_texts.csv\n")
+fwrite(out, "data/english_reference.csv")
+cat("Wrote data/english_reference.csv\n")

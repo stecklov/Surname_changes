@@ -15,7 +15,7 @@
 ## Two IPUMS extracts are fetched on demand via the IPUMS API (requires
 ## IPUMS_API_KEY in the environment):
 ##
-##   IPUMS International GB 1851 2% (uk1851c), by R/00_build_corpus.R --
+##   IPUMS International GB 1851 2% (uk1851c), by R/00_build_english_corpus.R --
 ##     the England-1851 reference corpus for the surname classifier.
 ##     Requires an approved IPUMS International project.
 ##   IPUMS USA 1930 5% (us1930b), by R/10b_age_at_immigration.R.
@@ -57,13 +57,13 @@ run <- function(script) {
 ## Stage 0 — Reference corpus
 ## ============================================================
 ## Reads:  IPUMS International uk1851c extract (fetched if absent)
-## Writes: data/all_texts.csv
-run("00_build_corpus.R")
+## Writes: data/english_reference.csv
+run("00_build_english_corpus.R")
 
 ## ============================================================
 ## Stage A — BUNMD classification
 ## ============================================================
-## Reads: data/bunmd_v2.csv, data/all_texts.csv
+## Reads: data/bunmd_v2.csv, data/english_reference.csv
 ## Writes: data/bunmd_foreign.csv, data/many_countries_classified.csv,
 ##         data/ngram_profile_db.rds, data/eni_vectors.rds
 run("01_data_prep.R")

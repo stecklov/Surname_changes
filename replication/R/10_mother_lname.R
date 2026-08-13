@@ -3,7 +3,7 @@
 ## Validation check on pre-changer detection, using a third name the family
 ## did not choose: the mother's maiden name.
 ##
-## Input:   data/many_countries_classified.csv, data/all_texts.csv
+## Input:   data/many_countries_classified.csv, data/english_reference.csv
 ## Output:  console figures for the bounds discussion in SI Section S3
 ##
 ## If mother's maiden name is ethnic, the family is genuinely ethnic
@@ -22,8 +22,8 @@ dt <- dt[!is.na(mother_lname) & nchar(mother_lname) > 2]
 ## Build n-gram profiles (same as 02_process_many_names.R)
 ## ============================================================
 
-all_texts_eng <- fread("data/all_texts.csv")
-eng_names <- all_texts_eng[origin == "england_1851"]$lname
+eng_ref <- fread("data/english_reference.csv")
+eng_names <- eng_ref[origin == "england_1851"]$lname
 eng_names <- gsub("\\?+", "", eng_names)   # strip IPUMS transcriber ?
 eng_names <- eng_names[!is.na(eng_names) & nchar(eng_names) > 2]
 
@@ -44,7 +44,7 @@ full_db <- textcat_profile_db(unlist(profile_texts))
 ## ENI + n-gram on mother's maiden name (same hybrid as pipeline)
 ## ============================================================
 
-eng_names_dt <- all_texts_eng[origin == "england_1851"]
+eng_names_dt <- eng_ref[origin == "england_1851"]
 
 dt[, mother_eni := NA_real_]
 dt[, mother_origin_hat := NA_character_]

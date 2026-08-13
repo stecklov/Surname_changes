@@ -52,6 +52,9 @@ Before running the pipeline, place the following files in `data/`:
 | `data/bunmd_v2.csv` | Berkeley Unified Numident Mortality Database v2 (CenSoc). Request access at <https://censoc.berkeley.edu/> |
 | `data/oasdi_zip05_combined_new.csv` | SSA OASDI beneficiaries by ZIP (5-digit). Built from the SSA public release "OASDI Beneficiaries by State and ZIP Code, 2005" (<https://www.ssa.gov/policy/docs/statcomps/oasdi_zip/2005/>). Run `Rscript R/build_oasdi.R` once to fetch and assemble it; see the script header for details. **Vintage matters — see below.** |
 
+| *(IPUMS 1930 5% extract)* | Fetched automatically by `R/10b_age_at_immigration.R` via the IPUMS API. Requires a free IPUMS account and `IPUMS_API_KEY` in the environment (generate at <https://account.ipums.org/api_keys>, then add `IPUMS_API_KEY=...` to `~/.Renviron`). If you already have a compatible extract (any `data/usa_*.xml` + `.dat.gz` with variables `AGE`, `BPL`, `YRSUSA1`, `PERWT`), drop it under `data/` and the API call is skipped. |
+| *(IPUMS International GB 1851 2% extract)* | Fetched automatically by `R/00_build_english_corpus.R` via the IPUMS API, sample `uk1851c`, variables `NAMELAST` and `RELATE`. Needs the same `IPUMS_API_KEY`, plus an approved IPUMS International project (<https://international.ipums.org/international/>). If you already have a compatible extract (any `data/ipumsi_*.xml` + `.dat.gz` carrying `NAMELAST` and `RELATE`), drop it under `data/` and the API call is skipped. |
+
 ### OASDI file: empty denominators must be NA, not Inf
 
 `zip_ben` is a per-retiree average, so any ZIP with zero retired beneficiaries
@@ -80,12 +83,10 @@ and are harmless.
 non-finite, so a bad rebuild fails loudly instead of quietly moving the sample.
 If you regenerate the file with `R/build_oasdi.R` and hit that error, the
 rebuild is at fault, not the guard.
-| *(IPUMS 1930 5% extract)* | Fetched automatically by `R/10b_age_at_immigration.R` via the IPUMS API. Requires a free IPUMS account and `IPUMS_API_KEY` in the environment (generate at <https://account.ipums.org/api_keys>, then add `IPUMS_API_KEY=...` to `~/.Renviron`). If you already have a compatible extract (any `data/usa_*.xml` + `.dat.gz` with variables `AGE`, `BPL`, `YRSUSA1`, `PERWT`), drop it under `data/` and the API call is skipped. |
-| *(IPUMS International GB 1851 2% extract)* | Fetched automatically by `R/00_build_corpus.R` via the IPUMS API, sample `uk1851c`, variables `NAMELAST` and `RELATE`. Needs the same `IPUMS_API_KEY`, plus an approved IPUMS International project (<https://international.ipums.org/international/>). If you already have a compatible extract (any `data/ipumsi_*.xml` + `.dat.gz` carrying `NAMELAST` and `RELATE`), drop it under `data/` and the API call is skipped. |
 
 ### The reference corpus
 
-`data/all_texts.csv` is **built, not shipped**. `R/00_build_corpus.R` derives it
+`data/english_reference.csv` is **built, not shipped**. `R/00_build_english_corpus.R` derives it
 from the IPUMS Great Britain 1851 2% sample (Schürer & Woollard): the surname of
 every household head (`RELATE == 1`), tokenised on whitespace.
 
@@ -97,14 +98,12 @@ an identical sorted multiset. The resulting junk tokens are harmless, since
 every consumer cleans the corpus on read (stripping `?` and dropping tokens
 under three characters).
 
-Earlier versions of this package shipped `all_texts.csv` as a static file
-carrying 14 additional origin-specific corpora (Italy, Germany, Poland, …).
-Nothing read them — every consumer subsets to `origin == "england_1851"`, and
-the origin-side n-gram profiles are built from BUNMD father surnames in
-`02_process_many_names.R`. They are no longer generated.
-
-A second static input, `data/clean_language_profiles_to_source.Rdata`, has been
-removed: it was loaded into an unused variable and never referenced.
+Only the English side of the classifier comes from this file. The origin-side
+n-gram profiles are built from BUNMD fathers' surnames within each origin, in
+`02_process_many_names.R` — so each origin is characterised by the very
+population being studied, and only "English" needs an outside definition. The
+`origin` column exists so that `NAME_REF=1880` can substitute a different
+reference population (`data/english_reference_1880.csv`) in the same slot.
 
 ## Software requirements
 
@@ -142,7 +141,7 @@ To re-run only a subset, comment out the corresponding `run(...)` lines in
 
 | Stage | Script(s) | Output |
 |---|---|---|
-| 0. Reference corpus | `00_build_corpus.R` | `data/all_texts.csv` |
+| 0. Reference corpus | `00_build_english_corpus.R` | `data/english_reference.csv` |
 | A. Classification | `01_data_prep.R`, `02_process_many_names.R` | `data/many_countries_classified.csv` (+ profile db) |
 | B. Main figures | `03_figure.R`, `usa_map_of_english_changing.R` | `figures/many_countries_bar.pdf`, `figures/usa_map_of_english_changing.pdf` |
 | C. SI tables from classified | `10c_ross_ratio.R`, `10_mother_lname.R`, `10b_age_at_immigration.R`, `07b_djn_aggregate_changes_for_paper.R`, `17_robustness.R` | `tables/tab_ross.tex`, `tables/tab_robustness_{multiplier,threshold}.tex`, `data/age_at_immigration.csv` + console numbers for hand-coded tables and the S2.1 Method 1 inline stat |
@@ -162,31 +161,15 @@ pdflatex supplementary.tex && pdflatex supplementary.tex
 The `.tex` sources reference figures/tables via relative paths
 (`../figures/...`, `../tables/...`).
 
-## Hand-coded tables (numbers confirmed by pipeline console output)
+## Tables typeset from console output
 
-Several SI tables are typeset with hand-entered numbers rather than
-auto-generated. Two of these ship as prebuilt `.tex` files under
-`tables/` (so the PDF compile finds them); the other three are inlined
-directly in `supplementary.tex`. In every case the pipeline prints the
-corresponding values to the console so a reader can verify each cell.
+Every table the SI `\input`s is written by the pipeline. Two remain that the
+SI typesets inline from console figures rather than reading from a file:
 
-Prebuilt hand-coded `.tex` files shipped with the package:
-- `tables/tab_bunmd_by_origin.tex` — BUNMD regression estimated
-  separately within each origin. Verify against console /
-  `data/bunmd_by_origin_summary.csv` from `14c_bunmd_by_origin.R`.
-- `tables/tab_zip_missing_changers.tex` — English-changer rates among
-  ZIP-missing records. Verify against console "Wide comparison" block
-  from `15c_zip_missing_changers.R` (which also writes
-  `data/zip_missing_changers.csv`).
+- `tab:bounds` — maternal-adjusted bounds, from `10_mother_lname.R`.
+  Currently commented out in the SI.
+- `tab:djn_by_origin` — surname outcomes for DJN-father immigrants, from
+  `07b_djn_aggregate_changes_for_paper.R`, which also writes
+  `data/djn_xyz_summary.csv`.
 
-Inlined in `supplementary.tex`:
-- `tab:bounds` — Method 3 maternal-adjusted bounds. Source: console
-  output of `10_mother_lname.R`.
-- `tab:overlap` — share of non-English surname profile dropped by
-  England-1851 overlap cleaning. Source: console output of
-  `02_process_many_names.R` ("Dropping England-1851 overlap from origin
-  profiles" block).
-- `tab:djn_by_origin` — DJN-father outcome breakdown by country of
-  birth. Source: console output of `07b_djn_aggregate_changes_for_paper.R`.
-
-One SI table (`tab:djn_list`) is static (list of 36 DJN names, no data).
+One SI table (`tab:djn_list`) is static: the list of 36 DJN names, no data.

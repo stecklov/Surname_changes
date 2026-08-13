@@ -4,7 +4,7 @@
 ##
 ## Input:  data/usa_00218.xml + .dat.gz (IPUMS 1930 5% with county)
 ##         data/many_countries_classified.csv (SS-5 father names for profiles)
-##         data/all_texts.csv (England 1851 census surnames)
+##         data/english_reference.csv (England 1851 census surnames)
 ## Output: data/census_1930_regression_ready.csv
 
 library(data.table)
@@ -92,8 +92,8 @@ cat("\nLoading SS-5 classified data for profile building...\n")
 ss5 <- fread("data/many_countries_classified.csv",
              select = c("father_lname", "origin"))
 
-all_texts_eng <- fread("data/all_texts.csv")
-eng_names <- clean_last_names(all_texts_eng[origin == "england_1851"]$lname)
+eng_ref <- fread("data/english_reference.csv")
+eng_names <- clean_last_names(eng_ref[origin == "england_1851"]$lname)
 eng_names <- eng_names[!is.na(eng_names)]
 
 classify_origins <- unique(dt$work_origin)
@@ -117,7 +117,7 @@ full_db <- textcat_profile_db(unlist(profile_texts))
 
 cat("\n=== ENI + n-gram classification ===\n")
 
-eng_names_dt <- all_texts_eng[origin == "england_1851"]
+eng_names_dt <- eng_ref[origin == "england_1851"]
 eng_names_dt[, lname := clean_last_names(lname)]
 eng_names_dt <- eng_names_dt[!is.na(lname)]
 

@@ -8,8 +8,8 @@
 ## size of the england_1851 reference (82,095) so the two are swappable.
 ##
 ## Input:  data/usa_00225.xml + .dat.gz  (IPUMS USA 1880 1% sample)
-##         data/all_texts.csv            (existing reference; england_1851 rows replaced)
-## Output: data/all_texts_1880ref.csv    (same schema; england_1851 rows = 1880 US-born)
+##         data/english_reference.csv            (existing reference; england_1851 rows replaced)
+## Output: data/english_reference_1880.csv    (same schema; england_1851 rows = 1880 US-born)
 
 library(data.table)
 library(ipumsr)
@@ -56,17 +56,17 @@ if (nrow(d) < TARGET) stop(sprintf("Only %d names available, need %d", nrow(d), 
 ref_1880 <- d[sample(.N, TARGET)]
 cat(sprintf("  trimmed to: %d (matches england_1851)\n", nrow(ref_1880)))
 
-## ---- assemble parallel all_texts file ----
+## ---- assemble the parallel reference file ----
 ## Keep every non-english_1851 origin from the original file unchanged; replace
 ## the england_1851 rows with the 1880 US-born surnames, keeping the SAME tag so
 ## all downstream classifier code (which keys on "england_1851") works unchanged.
-at <- fread("data/all_texts.csv")
+at <- fread("data/english_reference.csv")
 at_other <- at[origin != "england_1851"]
 new_eng  <- data.table(origin = "england_1851", lname = ref_1880$lname)
 out <- rbind(at_other, new_eng)
 
-fwrite(out, "data/all_texts_1880ref.csv")
-cat(sprintf("\nWrote data/all_texts_1880ref.csv: %d rows (%d tagged england_1851 = 1880 US-born)\n",
+fwrite(out, "data/english_reference_1880.csv")
+cat(sprintf("\nWrote data/english_reference_1880.csv: %d rows (%d tagged england_1851 = 1880 US-born)\n",
             nrow(out), nrow(new_eng)))
 
 ## quick sanity: most common 1880 reference surnames

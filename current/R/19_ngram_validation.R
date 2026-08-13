@@ -30,8 +30,8 @@ set.seed(123)
 
 ## ---- inputs ----
 dt_cls <- fread("data/many_countries_classified.csv")
-all_texts <- fread("data/all_texts.csv")
-eng_names <- all_texts[origin == "england_1851", lname]
+eng_ref <- fread("data/english_reference.csv")
+eng_names <- eng_ref[origin == "england_1851", lname]
 eng_names <- gsub("\\?+", "", eng_names)   # strip IPUMS transcriber ?
 eng_names <- eng_names[!is.na(eng_names) & nchar(eng_names) > 2]
 

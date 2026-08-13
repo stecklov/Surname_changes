@@ -16,7 +16,7 @@
 ## are dropped from each origin profile, so that a German SMITH is not treated
 ## as evidence that SMITH looks German. Table S4 reports how much this removes.
 ##
-## Input:   data/bunmd_foreign.csv, data/all_texts.csv
+## Input:   data/bunmd_foreign.csv, data/english_reference.csv
 ## Output:  data/many_countries_classified.csv -- adds eni, origin_hat,
 ##          origin_tilde and a four-way change_type per applicant
 ##          data/ngram_profile_db.rds, data/eni_vectors.rds -- the fitted
@@ -38,10 +38,10 @@ set.seed(20240617)
 ## alternative run take a "_1880ref" suffix so the two never overwrite.
 NAME_REF <- Sys.getenv("NAME_REF", "1851")
 if (NAME_REF == "1880") {
-    ref_file   <- "data/all_texts_1880ref.csv"
+    ref_file   <- "data/english_reference_1880.csv"
     out_suffix <- "_1880ref"
 } else {
-    ref_file   <- "data/all_texts.csv"
+    ref_file   <- "data/english_reference.csv"
     out_suffix <- ""
 }
 cat(sprintf("=== Reference: %s  (file: %s) ===\n", NAME_REF, ref_file))
@@ -105,8 +105,8 @@ classify_origins <- dt[origin != "Ireland", unique(origin)]
 cat("\n=== Building n-gram profiles for", length(classify_origins), "origins ===\n")
 
 ## English/native reference corpus (1851 English, or 1880 US-born if NAME_REF=1880)
-all_texts_eng <- fread(ref_file)
-eng_names <- clean_last_names(all_texts_eng[origin == "england_1851"]$lname)
+eng_ref <- fread(ref_file)
+eng_names <- clean_last_names(eng_ref[origin == "england_1851"]$lname)
 eng_names <- eng_names[!is.na(eng_names) & nchar(eng_names) > 2]
 
 ## build ALL profiles together so textcat options match
@@ -175,7 +175,7 @@ cat(sprintf("Saved n-gram profile DB: data/ngram_profile_db%s.rds\n", out_suffix
 cat("\n=== Computing ENI + n-gram ===\n")
 
 ## england_1851 name list for ENI pooling
-eng_names_dt <- all_texts_eng[origin == "england_1851"]
+eng_names_dt <- eng_ref[origin == "england_1851"]
 
 dt[, eni := NA_real_]
 dt[, eni_origin_hat := NA_character_]

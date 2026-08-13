@@ -4,7 +4,7 @@
 ## surname pools overlap the England-1851 list, both by token and by unique
 ## name, which is what the overlap cleaning in 02_process_many_names.R removes.
 ##
-## Input:   data/bunmd_foreign.csv, data/all_texts.csv
+## Input:   data/bunmd_foreign.csv, data/english_reference.csv
 ## Output:  data/overlap_shares_tokens.csv, data/overlap_shares_unique.csv
 ##
 ## Run from `current/` with Rscript R/02b_overlap_shares.R
@@ -27,7 +27,7 @@ clean_last_names <- function(w) {
 dt[, father_lname := clean_last_names(father_lname)]
 dt <- dt[!is.na(father_lname)]
 
-eng <- fread("data/all_texts.csv")
+eng <- fread("data/english_reference.csv")
 eng_set <- unique(eng[origin == "england_1851" & !is.na(lname) & nchar(lname) > 2]$lname)
 
 ## 11 analysis origins (drop Ireland, consistent with 02_process_many_names.R)

@@ -4,7 +4,7 @@
 ## to be rebuilt every time.
 ##
 ## Input:  data/many_countries_classified.csv (SS-5 classified names)
-##         data/all_texts.csv (England 1851 census surnames)
+##         data/english_reference.csv (England 1851 census surnames)
 ## Output: data/ngram_profile_db.rds
 ##         data/eni_vectors.rds
 
@@ -15,8 +15,8 @@ cat("Loading SS-5 classified data...\n")
 dt <- fread("data/many_countries_classified.csv",
             select = c("father_lname", "origin", "lname"))
 
-all_texts_eng <- fread("data/all_texts.csv")
-eng_names <- all_texts_eng[origin == "england_1851"]$lname
+eng_ref <- fread("data/english_reference.csv")
+eng_names <- eng_ref[origin == "england_1851"]$lname
 eng_names <- eng_names[!is.na(eng_names) & nchar(eng_names) > 1]
 
 classify_origins <- dt[origin != "Ireland", unique(origin)]
@@ -45,7 +45,7 @@ cat("Saved: data/ngram_profile_db.rds\n")
 ## ENI vectors (name -> P(English) for each origin)
 ## ============================================================
 
-eng_names_dt <- all_texts_eng[origin == "england_1851"]
+eng_names_dt <- eng_ref[origin == "england_1851"]
 
 eni_vectors <- list()
 for (org in classify_origins) {
