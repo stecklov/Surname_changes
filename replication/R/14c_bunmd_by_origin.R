@@ -84,3 +84,80 @@ etable(fits, digits = "r3", digits.stats = "r3",
 
 fwrite(tab, "data/bunmd_by_origin_summary.csv")
 cat("\nWrote data/bunmd_by_origin_summary.csv\n")
+
+## ============================================================
+## Emit tables/tab_bunmd_by_origin.tex
+## ============================================================
+## This table used to be typeset by hand from the console output above,
+## because etable() lays models out as columns and this table wants them as
+## rows -- eleven columns wide is unusable on a page. The cost of doing it by
+## hand was that the .tex silently went stale: the published version was typed
+## in April and never re-typed after the June pipeline corrections.
+##
+## Layout follows current/CLAUDE.md: one D{.}{.}{-1} cell per number, pairs
+## separated by @{\hspace{0.4em}}, stars in math mode inside the dcolumn
+## (0.012^{**}, not $0.012^{**}$), SEs inline, three decimals, [H] float.
+
+star_tex <- function(s) {
+    ## coeftable stars -> LaTeX superscripts; "." (p<0.10) becomes \dagger.
+    ## Exact match, not sequential sub(): substituting "***" then "**" would
+    ## re-match inside the text just inserted and nest the superscripts.
+    switch(s,
+           "***" = "^{***}",
+           "**"  = "^{**}",
+           "*"   = "^{*}",
+           "."   = "^{\\dagger}",
+           "")
+}
+## split "0.012**" into number and stars, then re-render
+coef_tex <- function(x) {
+    num <- sub("[*.]+$", "", x)
+    sta <- substring(x, nchar(num) + 1L)
+    paste0(num, if (nzchar(sta)) star_tex(sta) else "")
+}
+big <- function(n) formatC(n, format = "d", big.mark = "{,}")
+
+body <- vapply(seq_len(nrow(tab)), function(i) {
+    r <- tab[i]
+    sprintf("%-8s & %8s & %.3f & %-16s & %-8s & %-16s & %-8s & %-16s & %-8s \\\\",
+            r$origin, big(r$N), r$mean_y,
+            coef_tex(r$age),       r$age_se,
+            coef_tex(r$own_share), r$own_share_se,
+            coef_tex(r$zip_ben),   r$zip_ben_se)
+}, character(1))
+
+tex <- c(
+"\\begin{table}[H]",
+"\\caption{\\label{tab:bunmd_by_origin} English-changer regression, estimated separately within each origin.}",
+"\\bigskip",
+"\\centering",
+"\\small",
+paste0("\\begin{tabular}{l r D{.}{.}{-1} D{.}{.}{-1} @{\\hspace{0.4em}} ",
+       "D{.}{.}{-1} D{.}{.}{-1} @{\\hspace{0.4em}} D{.}{.}{-1} D{.}{.}{-1} ",
+       "@{\\hspace{0.4em}} D{.}{.}{-1}}"),
+"\\toprule",
+paste0("         &         & \\multicolumn{1}{c}{Mean}  & \\multicolumn{2}{c}{Age}",
+       "        & \\multicolumn{2}{c}{Own-origin share} & \\multicolumn{2}{c}{Zip benefit} \\\\"),
+paste0("Origin   & \\multicolumn{1}{c}{$N$} & \\multicolumn{1}{c}{outcome} & ",
+       "\\multicolumn{2}{c}{(per decade)} & \\multicolumn{2}{c}{(\\%-ile)} & ",
+       "\\multicolumn{2}{c}{(\\%-ile)} \\\\"),
+"\\midrule",
+body,
+"\\bottomrule",
+"\\end{tabular}",
+"",
+"\\par \\raggedright",
+"\\footnotesize",
+paste0("Separate linear probability models within each origin. Outcome: ",
+       "indicator for English-changer (father-son surname mismatch where son's ",
+       "surname classified as English; pre-hidden dropped)."),
+"Each regression controls for 5-year application cohort and census division via fixed effects.",
+"Standard errors in parentheses, clustered by zip-3.",
+paste0("Own-origin share is the within-origin percentile rank of co-ethnic ",
+       "concentration in the applicant's zip-3; zip benefit is the pooled ",
+       "percentile rank of 2005 OASDI retirement benefit by zip-5."),
+"Significance: $^{\\dagger}\\!p<0.10$, $^{*}\\!p<0.05$, $^{**}\\!p<0.01$, $^{***}\\!p<0.001$.",
+"\\end{table}")
+
+writeLines(tex, "tables/tab_bunmd_by_origin.tex")
+cat("Wrote tables/tab_bunmd_by_origin.tex\n")
