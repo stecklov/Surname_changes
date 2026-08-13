@@ -16,7 +16,7 @@ library(ipumsr)
 
 set.seed(20260619)  # reproducible trim
 
-## ---- same name cleaning as R/02_process_many_names.R ----
+## ---- same name cleaning as R/02_classify_surnames.R ----
 clean_last_names <- function(w) {
     w[w == "" | w == "UNK" | w == "UNKNOWN"] <- NA
     w <- gsub(" (JR|SR|II|III|IV|MD)$", "", w)

@@ -83,7 +83,7 @@ cat(sprintf("\nForeign-born, 11 origins: %d (zip_present %d, zip_missing %d)\n",
             nrow(bunmd), sum(!bunmd$zip_missing), sum(bunmd$zip_missing)))
 
 ## ============================================================
-## Clean names identically to 02_process_many_names.R
+## Clean names identically to 02_classify_surnames.R
 ## ============================================================
 clean_last_names <- function(w) {
     w[w == "" | w == "UNK" | w == "UNKNOWN"] <- NA

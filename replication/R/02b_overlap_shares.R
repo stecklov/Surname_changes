@@ -2,7 +2,7 @@
 ##
 ## Diagnostic, not part of the main results. Reports how far the origin
 ## surname pools overlap the England-1851 list, both by token and by unique
-## name, which is what the overlap cleaning in 02_process_many_names.R removes.
+## name, which is what the overlap cleaning in 02_classify_surnames.R removes.
 ##
 ## Input:   data/bunmd_foreign.csv, data/english_reference.csv
 ## Output:  data/overlap_shares_tokens.csv, data/overlap_shares_unique.csv
@@ -30,7 +30,7 @@ dt <- dt[!is.na(father_lname)]
 eng <- fread("data/english_reference.csv")
 eng_set <- unique(eng[origin == "england_1851" & !is.na(lname) & nchar(lname) > 2]$lname)
 
-## 11 analysis origins (drop Ireland, consistent with 02_process_many_names.R)
+## 11 analysis origins (drop Ireland, consistent with 02_classify_surnames.R)
 analysis_origins <- setdiff(unique(dt$origin), "Ireland")
 
 out <- dt[origin %in% analysis_origins,

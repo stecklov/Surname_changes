@@ -19,7 +19,7 @@ dt <- dt[origin != "Ireland" &
 dt <- dt[!is.na(mother_lname) & nchar(mother_lname) > 2]
 
 ## ============================================================
-## Build n-gram profiles (same as 02_process_many_names.R)
+## Build n-gram profiles (same as 02_classify_surnames.R)
 ## ============================================================
 
 eng_ref <- fread("data/english_reference.csv")

@@ -67,7 +67,7 @@ run("00_build_english_corpus.R")
 ## Writes: data/bunmd_foreign.csv, data/many_countries_classified.csv,
 ##         data/ngram_profile_db.rds, data/eni_vectors.rds
 run("01_bunmd_data_prep.R")
-run("02_process_many_names.R")
+run("02_classify_surnames.R")
 
 ## ============================================================
 ## Stage B — Main-text figures

@@ -1,4 +1,4 @@
-## 02_process_many_names.R
+## 02_classify_surnames.R
 ##
 ## Step 2 of the pipeline, and the heart of the analysis. Decides, for each
 ## father-son surname pair, whether the son's surname reads as English.
@@ -16,9 +16,20 @@
 ## are dropped from each origin profile, so that a German SMITH is not treated
 ## as evidence that SMITH looks German. Table S4 reports how much this removes.
 ##
+## Each applicant then gets one of four change types:
+##   no_change            father and son share a surname that reads as ethnic
+##   ethnicity_retaining  surname changed, but still reads as ethnic
+##   ethnicity_hiding     surname changed to one that reads as English
+##   pre_hidden           father and son share a surname that reads as English,
+##                        so any change happened before the father's record
+##
+## The mother's maiden name is classified the same way. It is a name the
+## family did not choose at this point, so it serves as a check on whether
+## pre_hidden cases are genuine; 10c_ross_ratio.R uses it for the adjustment.
+##
 ## Input:   data/bunmd_foreign.csv, data/english_reference.csv
 ## Output:  data/many_countries_classified.csv -- adds eni, origin_hat,
-##          origin_tilde and a four-way change_type per applicant
+##          origin_tilde, change_type and the mother-name equivalents
 ##          data/ngram_profile_db.rds, data/eni_vectors.rds -- the fitted
 ##          classifier, reused by 15c and the census scripts
 ##          tables/tab_overlap.tex (SI Table S4)
@@ -81,21 +92,6 @@ tt = dt[, .(N = .N,
             pct_changed = round(100 * mean(mismatch), 1)),
         by = origin][order(pct_changed)]
 print(tt)
-## === Mismatch rates by origin ===
-##      origin     N pct_changed
-##      <char> <int>       <num>
-##  1: Ireland 12975         3.8
-##  2:   Italy 53963         7.4
-##  3:   Japan  1808         9.4
-##  4: Germany 37622        11.4
-##  5:  Poland 34776        16.8
-##  6: Austria  5391        16.9
-##  7: Hungary 10916        17.7
-##  8:  Russia 17366        19.2
-##  9:    Iran  1380        20.1
-## 10:  Greece 16058        21.6
-## 11:   Egypt  2057        21.9
-## 12:   China 13230        34.3
 
 ## ============================================================
 ## -- ENI + n-gram classification (all origins except Ireland)
@@ -308,17 +304,12 @@ for (org in classify_origins) {
     }
 }
 
-## Ireland: just mismatch, no classification
+## Ireland is carried through the file but not classified: English-language
+## surnames make the English/ethnic distinction meaningless there, so it is
+## excluded from every analysis in the paper. Its changers are tagged
+## unclassified_change, which downstream scripts filter out.
 dt[origin == "Ireland" & mismatch == FALSE, change_type := "no_change"]
 dt[origin == "Ireland" & mismatch == TRUE,  change_type := "unclassified_change"]
-
-## ============================================================
-## -- Race filter for Asian origins
-## ============================================================
-## White (race_first==1) and Black (race_first==2) in Asian origins
-## are colonial Europeans / US military, not ethnic locals.
-## Already dropped Blacks from all origins and Whites from Japan/China
-## in 01_bunmd_data_prep.R, so this may be redundant — but flag for safety.
 
 ## ============================================================
 ## -- Summary table
@@ -345,8 +336,8 @@ for (i in seq_len(nrow(tab))) {
                 tab[i, pct_hiding_total]))
 }
 
-## Ireland summary (mismatch only)
-cat(sprintf("\n%-12s %7d %9.1f%%     --  %9s %7s %7s  (prefix analysis separate)\n",
+## Ireland: mismatch rate only, since its surnames are not classified
+cat(sprintf("\n%-12s %7d %9.1f%%     --  %9s %7s %7s  (not analysed)\n",
             "Ireland", nrow(dt[origin == "Ireland"]),
             round(100 * mean(dt[origin == "Ireland"]$mismatch == FALSE), 1),
             "--", "--", "--"))
@@ -354,87 +345,3 @@ cat(sprintf("\n%-12s %7d %9.1f%%     --  %9s %7s %7s  (prefix analysis separate)
 ## save
 fwrite(dt, sprintf("data/many_countries_classified%s.csv", out_suffix))
 cat(sprintf("\nWrote data/many_countries_classified%s.csv: %d rows\n", out_suffix, nrow(dt)))
-
-
-## === Results (4-category classification) ===
-
-## Origin             N  Unchanged  Pre-hid  Retaining   Hiding    Total
-## ---------------------------------------------------------------------- 
-## Austria         5391      80.1%     2.9%      10.0%     6.9%     9.8%
-## Russia         17366      78.0%     2.8%      14.3%     4.9%     7.7%
-## Germany        37622      84.8%     3.8%       7.7%     3.7%     7.5%
-## Poland         34776      81.2%     2.0%      11.4%     5.4%     7.4%
-## Iran            1380      77.8%     2.1%      15.9%     4.1%     6.2%
-## Hungary        10916      80.9%     1.3%      13.2%     4.5%     5.9%
-## Egypt           2057      76.9%     1.2%      18.0%     3.9%     5.2%
-## Greece         16058      77.0%     1.4%      18.2%     3.4%     4.8%
-## Japan           1808      88.9%     1.7%       8.4%     1.1%     2.8%
-## China          13230      65.3%     0.3%      33.6%     0.7%     1.0%
-## Italy          53963      92.2%     0.3%       6.9%     0.6%     0.9%
-
-## Ireland        12975      96.2%     --         --      --      --  (prefix analysis separate)
-
-
-## ============================================================
-## -- Irish prefix analysis (O', Mc, Mac)
-## ============================================================
-cat("\n=== Irish prefix analysis ===\n")
-
-ire <- dt[origin == "Ireland"]
-changers <- ire[mismatch == TRUE]
-
-cat("Ireland total:", nrow(ire), "\n")
-cat("Mismatches:", nrow(changers), "(", round(100 * mean(ire$mismatch), 1), "%)\n\n")
-
-## O-prefix: father has O + X, son has X (or vice versa)
-changers[, o_drop := grepl("^O", father_lname) &
-         sub("^O", "", father_lname) == lname]
-changers[, o_add := grepl("^O", lname) &
-         sub("^O", "", lname) == father_lname]
-
-## MC-prefix
-changers[, mc_drop := grepl("^MC", father_lname) &
-         sub("^MC", "", father_lname) == lname]
-changers[, mc_add := grepl("^MC", lname) &
-         sub("^MC", "", lname) == father_lname]
-
-## MAC-prefix
-changers[, mac_drop := grepl("^MAC", father_lname) &
-         sub("^MAC", "", father_lname) == lname]
-changers[, mac_add := grepl("^MAC", lname) &
-         sub("^MAC", "", lname) == father_lname]
-
-changers[, prefix_drop := o_drop | mc_drop | mac_drop]
-changers[, prefix_add  := o_add  | mc_add  | mac_add]
-changers[, prefix_any  := prefix_drop | prefix_add]
-
-N_ire <- nrow(ire)
-N_mismatch <- nrow(changers)
-
-cat(sprintf("\n%-40s %6d\n", "Total Irish immigrants", N_ire))
-cat(sprintf("%-40s %6d  (%4.1f%%)\n", "Any name mismatch", N_mismatch,
-            100 * N_mismatch / N_ire))
-cat(strrep("-", 55), "\n")
-cat(sprintf("%-40s %6d  (%4.1f%%)\n", "O' dropped (OSULLIVAN -> SULLIVAN)",
-            sum(changers$o_drop), 100 * sum(changers$o_drop) / N_ire))
-cat(sprintf("%-40s %6d  (%4.1f%%)\n", "O' added   (SULLIVAN -> OSULLIVAN)",
-            sum(changers$o_add), 100 * sum(changers$o_add) / N_ire))
-cat(sprintf("%-40s %6d  (%4.1f%%)\n", "Mc dropped (MCCARTHY -> CARTHY)",
-            sum(changers$mc_drop), 100 * sum(changers$mc_drop) / N_ire))
-cat(sprintf("%-40s %6d  (%4.1f%%)\n", "Mc added   (CARTHY -> MCCARTHY)",
-            sum(changers$mc_add), 100 * sum(changers$mc_add) / N_ire))
-cat(sprintf("%-40s %6d  (%4.1f%%)\n", "Mac dropped",
-            sum(changers$mac_drop), 100 * sum(changers$mac_drop) / N_ire))
-cat(sprintf("%-40s %6d  (%4.1f%%)\n", "Mac added",
-            sum(changers$mac_add), 100 * sum(changers$mac_add) / N_ire))
-cat(strrep("-", 55), "\n")
-cat(sprintf("%-40s %6d  (%4.1f%%)\n", "Total prefix changes",
-            sum(changers$prefix_any), 100 * sum(changers$prefix_any) / N_ire))
-cat(sprintf("%-40s %6d  (%4.1f%%)\n", "  of which: de-Gaelicization (dropped)",
-            sum(changers$prefix_drop), 100 * sum(changers$prefix_drop) / N_ire))
-cat(sprintf("%-40s %6d  (%4.1f%%)\n", "  of which: re-Gaelicization (added)",
-            sum(changers$prefix_add), 100 * sum(changers$prefix_add) / N_ire))
-cat(sprintf("%-40s %6d  (%4.1f%%)\n", "Other mismatches (not prefix)",
-            N_mismatch - sum(changers$prefix_any),
-            100 * (N_mismatch - sum(changers$prefix_any)) / N_ire))
-

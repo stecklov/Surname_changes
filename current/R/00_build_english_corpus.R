@@ -22,7 +22,7 @@
 ##   corpus on read, stripping "?" and dropping tokens under three characters.
 ##
 ##   Only the england_1851 corpus is built here. The origin-side n-gram
-##   profiles are not corpus-based at all: 02_process_many_names.R builds them
+##   profiles are not corpus-based at all: 02_classify_surnames.R builds them
 ##   from BUNMD father surnames within each origin.
 
 library(data.table)

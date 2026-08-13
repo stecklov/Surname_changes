@@ -8,7 +8,7 @@
 ##       under ENI thresholds 0.25, 0.5, 0.75 (multiplier fixed at 1.5).
 ##
 ## Re-uses the already-classified ENI vectors and n-gram origin_hat
-## from 02_process_many_names.R — does not recompute the underlying
+## from 02_classify_surnames.R — does not recompute the underlying
 ## language profiles.
 ##
 ## Output:
