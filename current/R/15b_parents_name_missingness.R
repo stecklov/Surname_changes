@@ -7,6 +7,9 @@
 
 library(data.table)
 
+## Input locations (BUNMD_CSV, OASDI_CSV) -- see R/config.R
+source("R/config.R")
+
 myvars <- c("ssn", "lname", "byear", "dyear",
             "socstate", "sex", "bpl", "bpl_string",
             "father_lname", "father_fname",
@@ -15,7 +18,7 @@ myvars <- c("ssn", "lname", "byear", "dyear",
             "age_first_application")
 
 cat("Loading BUNMD v2...\n")
-bunmd <- fread("~/Data/bunmd/bunmd_v2/bunmd_v2.csv", select = myvars)
+bunmd <- fread(BUNMD_CSV, select = myvars)
 
 ## Restrict to n2: male, first SS-5 application in 1936-1970
 bunmd <- bunmd[sex == 1]

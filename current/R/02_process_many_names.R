@@ -25,9 +25,11 @@ cat(sprintf("=== Reference: %s  (file: %s) ===\n", NAME_REF, ref_file))
 dt <- fread("data/bunmd_foreign.csv")
 
 
-## n-gram profiles database
-db = source("data/clean_language_profiles_to_source.Rdata")$value
-
+## Note: earlier versions loaded a precomputed textcat profile database from
+## data/clean_language_profiles_to_source.Rdata here. It was never used --
+## all classification below runs on `full_db`, built from the reference
+## corpus and BUNMD father surnames further down -- so the load has been
+## removed and the file dropped.
 
 ## -- clean the names
 
@@ -75,7 +77,7 @@ print(tt)
 ## 10:  Greece 16058        21.6
 ## 11:   Egypt  2057        21.9
 ## 12:   China 13230        34.3
-## Sourced file ~/Documents/research/name_changes/many_countries/2_process_many_names.R
+## Sourced file ~/Documents/research/name_changes/many_countries/02_process_many_names.R
 
 ## ============================================================
 ## -- ENI + n-gram classification (all origins except Ireland)

@@ -8,13 +8,16 @@
 
 library(data.table)
 
+## Input locations (BUNMD_CSV, OASDI_CSV) -- see R/config.R
+source("R/config.R")
+
 myvars <- c("ssn", "zip_residence", "lname", "fname", "byear",
             "socstate", "sex", "bpl", "bpl_string", "socstate_string",
             "father_lname", "father_fname", "race_first",
             "mother_lname", "age_first_application")
 
 cat("Loading BUNMD v2...\n")
-bunmd <- fread("~/Data/bunmd/bunmd_v2/bunmd_v2.csv", select = myvars)
+bunmd <- fread(BUNMD_CSV, select = myvars)
 
 n0 <- nrow(bunmd)
 cat(sprintf("n0 (raw BUNMD v2): %d\n", n0))
@@ -52,7 +55,7 @@ cat(sprintf("n4 (+foreign-born): %d\n", n4))
 ## Per-bpl_string counts (pre-race-drop, post-race-drop)
 ## ============================================================
 
-## origin grouping (same as 1_data_prep.R)
+## origin grouping (same as 01_data_prep.R)
 bunmd[bpl_string == "Iran",                 origin := "Iran"]
 bunmd[bpl_string == "Egypt/United Arab Rep.", origin := "Egypt"]
 bunmd[bpl_string == "Italy",                origin := "Italy"]
@@ -68,7 +71,7 @@ bunmd[bpl_string == "Japan",                origin := "Japan"]
 bunmd[bpl_string == "China",                origin := "China"]
 bunmd[bpl_string == "Ireland",              origin := "Ireland"]
 
-## race-based drops (mirrors 1_data_prep.R):
+## race-based drops (mirrors 01_data_prep.R):
 ## drop Blacks from all origins; drop Whites from Japan/China
 bunmd[, todrop := FALSE]
 bunmd[race_first == 2, todrop := TRUE]

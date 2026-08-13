@@ -31,7 +31,7 @@ cat(sprintf("Mean of outcome: %.4f\n", mean_y))
 ## ============================================================
 ## Single model. Each covariate maps to one term in the identity-choice
 ## framework (see Framework section of main.tex):
-##   Zip benefit (%-ile)     ~ w_1 p - w_0  (material payoff to passing)
+##   Zip benefit (%-ile)     ~ w' - w       (material gain from passing)
 ##   Japan / China dummies   ~ low p        (visible minorities)
 ##   Co-ethnic share (%-ile) ~ B            (identity value of belonging)
 ##   Father's name length    ~ c            (net transaction cost)
@@ -103,7 +103,7 @@ etable(m,
        title = "Name Americanization in BUNMD: All Covariates",
        label = "tab:bunmd_regression",
        notes = c("Linear probability model. Outcome: indicator for English-changer (father-son surname mismatch where son's surname classified as English).",
-                 "Sample: 1st-generation male immigrants from 11 selected origins (matches Figure~1; excludes Ireland and Netherlands), BUNMD v2, SS-5 application 1936--1970. Drops pre-hidden (unchanged same-father-son names classified as English).",
+                 "Sample: 1st-generation male immigrants from 11 selected origins (matches Figure~1), BUNMD v2, SS-5 application 1936--1970. Drops pre-changers (unchanged same-father-son names classified as English).",
                  "Reference origin: Italy. Reference cohort: 1936--40.",
                  "Zip3-level shares computed on full male BUNMD denominator.",
                  "Zip benefit: 2005 OASDI retirement benefit by zip5, pooled percentile rank (0--1).",

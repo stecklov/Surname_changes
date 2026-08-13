@@ -1,9 +1,9 @@
-## 2b_overlap_shares.R
+## 02b_overlap_shares.R
 ## Per-origin share of BUNMD father-surname tokens that also appear in
 ## the 1851 England household-head surname list.  Feeds the "Share
 ## dropped" table in SI section S3.
 ##
-## Run from `current/` with Rscript R/2b_overlap_shares.R
+## Run from `current/` with Rscript R/02b_overlap_shares.R
 
 library(data.table)
 
@@ -26,7 +26,7 @@ dt <- dt[!is.na(father_lname)]
 eng <- fread("data/all_texts.csv")
 eng_set <- unique(eng[origin == "england_1851" & !is.na(lname) & nchar(lname) > 2]$lname)
 
-## 11 analysis origins (drop Ireland, consistent with 2_process_many_names.R)
+## 11 analysis origins (drop Ireland, consistent with 02_process_many_names.R)
 analysis_origins <- setdiff(unique(dt$origin), "Ireland")
 
 out <- dt[origin %in% analysis_origins,

@@ -1,4 +1,4 @@
-## 7b_djn_aggregate_changes_for_paper.R
+## 07b_djn_aggregate_changes_for_paper.R
 ##
 ## Calculate X, Y, Z for the DJN passage in main.tex:
 ##   X = % of DJN-father applicants who retain their father's name
@@ -6,7 +6,7 @@
 ##   Z = % who change to an English-sounding name
 ##
 ## DJN list (36 names) is from Chiswick (2009) / Sheskin (1998), same list
-## used in 7_distinctive_jewish_names.R.
+## used in 07_distinctive_jewish_names.R.
 ##
 ## For the DJN subsample we do NOT apply the "pre_hidden" covert-changer
 ## heuristic that is used for the full-population figure. Inspection of the

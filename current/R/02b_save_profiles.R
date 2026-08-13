@@ -1,4 +1,4 @@
-## 2b_save_profiles.R
+## 02b_save_profiles.R
 ## Build and save n-gram profile DB and ENI vectors from SS-5 father names.
 ## These are reused by census classification (12b) so they don't need
 ## to be rebuilt every time.

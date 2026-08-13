@@ -6,7 +6,10 @@
 
 library(data.table)
 
-b <- fread("~/Data/bunmd/bunmd_v2/bunmd_v2.csv",
+## Input locations (BUNMD_CSV, OASDI_CSV) -- see R/config.R
+source("R/config.R")
+
+b <- fread(BUNMD_CSV,
            select = c("byear","sex","age_first_application","death_age"))
 cat(sprintf("Full BUNMD rows loaded: %d\n", nrow(b)))
 

@@ -11,7 +11,7 @@
 ##   (5) origin-adjusted predicted rate by cohort
 ##   (6) FIGURE: cohort coefficients with 95% CIs (raw vs origin-adjusted)
 ##
-## Sample = EXACTLY the Figure 1 sample (see 3_figure.R):
+## Sample = EXACTLY the Figure 1 sample (see 03_figure.R):
 ##   data/many_countries_classified.csv, 11 origins (drop Ireland/Netherlands),
 ##   non-missing change_type.
 ##

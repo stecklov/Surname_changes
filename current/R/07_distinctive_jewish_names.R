@@ -1,4 +1,4 @@
-## 7_distinctive_jewish_names.R
+## 07_distinctive_jewish_names.R
 ## Stacked bar chart of name-change categories for DJN holders over time
 ## Uses same color scheme / category labels as main figures
 

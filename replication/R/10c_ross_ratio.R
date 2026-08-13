@@ -115,9 +115,7 @@ body <- vapply(seq_len(nrow(ross)), function(i) {
 tex <- c(
     "\\begin{table}[H]",
     "\\centering",
-    "\\caption{ROSS ratios by origin: observed changers",
-    "  ($N^{\\text{obs}}_i$), unobserved changers ($N^{\\text{unobs}}_i$),",
-    "  and ratios before and after the maternal-name adjustment.}",
+    "\\caption{ROSS ratios by origin.}",
     "\\label{tab:ross}",
     "\\begin{tabular}{lrrrrr}",
     "\\toprule",

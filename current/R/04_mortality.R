@@ -1,4 +1,4 @@
-## 4_mortality.R
+## 04_mortality.R
 ## Mortality analysis: death_age ~ name_cat * origin + as.factor(byear)
 ## Restricted to deaths over age 65 occurring 1988-2005
 

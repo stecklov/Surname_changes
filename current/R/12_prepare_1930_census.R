@@ -1,6 +1,6 @@
 ## 12_prepare_1930_census.R
 ## 1930 census: classify last names using ENI + n-gram hybrid
-## (same method as 2_process_many_names.R), then build analysis variables.
+## (same method as 02_process_many_names.R), then build analysis variables.
 ##
 ## Input:  data/usa_00218.xml + .dat.gz (IPUMS 1930 5% with county)
 ##         data/many_countries_classified.csv (SS-5 father names for profiles)

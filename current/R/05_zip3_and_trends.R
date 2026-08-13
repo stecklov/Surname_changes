@@ -1,4 +1,4 @@
-## 5_zip3_and_trends.R
+## 05_zip3_and_trends.R
 ## (A) Zip3 analysis: does co-ethnic concentration predict hiding?
 ## (B) Time trends: hiding rate by year_first_application, controlling for origin
 

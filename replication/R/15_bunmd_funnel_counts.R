@@ -8,13 +8,16 @@
 
 library(data.table)
 
+## Input locations (BUNMD_CSV, OASDI_CSV) -- see R/config.R
+source("R/config.R")
+
 myvars <- c("ssn", "zip_residence", "lname", "fname", "byear",
             "socstate", "sex", "bpl", "bpl_string", "socstate_string",
             "father_lname", "father_fname", "race_first",
             "mother_lname", "age_first_application")
 
 cat("Loading BUNMD v2...\n")
-bunmd <- fread("data/bunmd_v2.csv", select = myvars)
+bunmd <- fread(BUNMD_CSV, select = myvars)
 
 n0 <- nrow(bunmd)
 cat(sprintf("n0 (raw BUNMD v2): %d\n", n0))
@@ -144,11 +147,11 @@ panel_b <- data.table(
                    "Ireland", "Philippines", "Portugal", "Yugoslavia",
                    "Czechoslovakia", "Netherlands"),
     reason = c(
-        "Spanish surname convention (paternal$+$maternal)",
+        "Spanish surname convention (paternal $+$ maternal)",
         "Majority English-speaking",
         "Spanish surname convention",
         "Reference population defining ``English''",
-        "English-speaking; analyzed separately via O${'}$/Mc prefix drops",
+        "English-speaking",
         "Hispanic-origin naming following Spanish colonization",
         "No $n$-gram profile built; small analytic cell",
         "Heterogeneous multi-ethnic origin",
@@ -171,14 +174,7 @@ tex <- c(
     "\\begin{table}[!htbp]",
     "\\centering",
     "\\small",
-    paste0("\\caption{Foreign-born male SS-5 applicants (1936--1970) ",
-           "in the BUNMD, by country of birth. Counts are after basic ",
-           "cleaning (non-missing birthplace, race, residence ZIP, and ",
-           "parental-name fields) and race-based drops (Blacks from all ",
-           "origins; Whites from Japan/China, which are BUNMD--IPUMS ",
-           "race-code artifacts). The 11 origins shown in panel (a) are ",
-           "those covered by the main analysis; panel (b) lists major ",
-           "foreign-born origins in BUNMD that we chose not to analyze.}"),
+    "\\caption{Foreign-born male SS-5 applicants (1936--1970), by country of birth.}",
     "\\label{tab:bunmd_counts}",
     "\\begin{tabular}{lrp{0.45\\columnwidth}}",
     "\\toprule",

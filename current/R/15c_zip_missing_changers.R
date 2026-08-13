@@ -20,6 +20,9 @@
 library(data.table)
 library(textcat)
 
+## Input locations (BUNMD_CSV, OASDI_CSV) -- see R/config.R
+source("R/config.R")
+
 stopifnot(file.exists("data/ngram_profile_db.rds"),
           file.exists("data/eni_vectors.rds"))
 
@@ -29,7 +32,7 @@ myvars <- c("ssn", "zip_residence", "lname", "fname", "byear",
             "mother_lname", "age_first_application")
 
 cat("Loading BUNMD v2...\n")
-bunmd <- fread("~/Data/bunmd/bunmd_v2/bunmd_v2.csv", select = myvars)
+bunmd <- fread(BUNMD_CSV, select = myvars)
 
 bunmd <- bunmd[sex == 1]
 bunmd[, year_first_application := byear + age_first_application]
@@ -52,7 +55,7 @@ cat(sprintf("After n3-without-ZIP: %d (zip_present %d, zip_missing %d)\n",
 ## foreign-born
 bunmd <- bunmd[bpl >= 15000]
 
-## origin grouping (same as 1_data_prep.R / 15_bunmd_funnel_counts.R)
+## origin grouping (same as 01_data_prep.R / 15_bunmd_funnel_counts.R)
 bunmd[bpl_string == "Iran",                 origin := "Iran"]
 bunmd[bpl_string == "Egypt/United Arab Rep.", origin := "Egypt"]
 bunmd[bpl_string == "Italy",                origin := "Italy"]
@@ -80,7 +83,7 @@ cat(sprintf("\nForeign-born, 11 origins: %d (zip_present %d, zip_missing %d)\n",
             nrow(bunmd), sum(!bunmd$zip_missing), sum(bunmd$zip_missing)))
 
 ## ============================================================
-## Clean names identically to 2_process_many_names.R
+## Clean names identically to 02_process_many_names.R
 ## ============================================================
 clean_last_names <- function(w) {
     w[w == "" | w == "UNK" | w == "UNKNOWN"] <- NA

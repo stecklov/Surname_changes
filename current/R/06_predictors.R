@@ -1,4 +1,4 @@
-## 6_predictors.R
+## 06_predictors.R
 ## Linguistic predictors of name changes: awkwardness vs. foreignness
 ##
 ## Awkwardness = difficulty for English speakers (spelling, pronunciation)

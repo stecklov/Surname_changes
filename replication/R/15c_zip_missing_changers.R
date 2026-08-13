@@ -20,6 +20,9 @@
 library(data.table)
 library(textcat)
 
+## Input locations (BUNMD_CSV, OASDI_CSV) -- see R/config.R
+source("R/config.R")
+
 stopifnot(file.exists("data/ngram_profile_db.rds"),
           file.exists("data/eni_vectors.rds"))
 
@@ -29,7 +32,7 @@ myvars <- c("ssn", "zip_residence", "lname", "fname", "byear",
             "mother_lname", "age_first_application")
 
 cat("Loading BUNMD v2...\n")
-bunmd <- fread("data/bunmd_v2.csv", select = myvars)
+bunmd <- fread(BUNMD_CSV, select = myvars)
 
 bunmd <- bunmd[sex == 1]
 bunmd[, year_first_application := byear + age_first_application]

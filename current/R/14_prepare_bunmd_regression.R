@@ -15,13 +15,16 @@
 ##   (6) Add cohort bin, census division FE. Save.
 ##
 ## Input:
-##   ~/Data/bunmd/bunmd_v2/bunmd_v2.csv
+##   BUNMD v2 (see R/config.R)
 ##   data/many_countries_classified.csv  (needs ssn — rerun 1 + 2 first)
-##   ~/Data/oasdi_by_zip/oasdi_zip05_combined_new.csv
+##   OASDI by ZIP (see R/config.R)
 ## Output:
 ##   data/bunmd_regression_ready.csv
 
 library(data.table)
+
+## Input locations (BUNMD_CSV, OASDI_CSV) -- see R/config.R
+source("R/config.R")
 
 OUTFILE <- "data/bunmd_regression_ready.csv"
 
@@ -38,7 +41,7 @@ myvars <- c("ssn",
             "age_first_application", "death_age", "ccweight")
 
 cat("Loading BUNMD v2...\n")
-bunmd <- fread("~/Data/bunmd/bunmd_v2/bunmd_v2.csv", select = myvars)
+bunmd <- fread(BUNMD_CSV, select = myvars)
 cat(sprintf("Raw rows: %d\n", nrow(bunmd)))
 
 ## Men only, 1936-1970 first application, required fields non-missing
@@ -127,7 +130,7 @@ cls <- fread("data/many_countries_classified.csv",
 
 if (!"ssn" %in% names(cls)) {
     stop("many_countries_classified.csv has no ssn column. ",
-         "Rerun scripts 1 and 2 after adding ssn to myvars in 1_data_prep.R.")
+         "Rerun scripts 1 and 2 after adding ssn to myvars in 01_data_prep.R.")
 }
 
 ## Dedupe any ssn repeats (shouldn't happen but be safe)
@@ -176,7 +179,7 @@ reg[, black_share_pctl   := rank(black_share,   ties.method = "average") / .N]
 ## ============================================================
 
 cat("\nLoading zip_ben...\n")
-oasdi <- fread("~/Data/oasdi_by_zip/oasdi_zip05_combined_new.csv",
+oasdi <- fread(OASDI_CSV,
                select = c("zip", "zip_ben"))
 oasdi <- oasdi[!is.na(zip)]
 setnames(oasdi, "zip", "zip5")

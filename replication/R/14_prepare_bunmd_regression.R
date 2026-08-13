@@ -15,13 +15,16 @@
 ##   (6) Add cohort bin, census division FE. Save.
 ##
 ## Input:
-##   data/bunmd_v2.csv
+##   BUNMD v2 (see R/config.R)
 ##   data/many_countries_classified.csv  (needs ssn — rerun 1 + 2 first)
-##   data/oasdi_zip05_combined_new.csv
+##   OASDI by ZIP (see R/config.R)
 ## Output:
 ##   data/bunmd_regression_ready.csv
 
 library(data.table)
+
+## Input locations (BUNMD_CSV, OASDI_CSV) -- see R/config.R
+source("R/config.R")
 
 OUTFILE <- "data/bunmd_regression_ready.csv"
 
@@ -38,7 +41,7 @@ myvars <- c("ssn",
             "age_first_application", "death_age", "ccweight")
 
 cat("Loading BUNMD v2...\n")
-bunmd <- fread("data/bunmd_v2.csv", select = myvars)
+bunmd <- fread(BUNMD_CSV, select = myvars)
 cat(sprintf("Raw rows: %d\n", nrow(bunmd)))
 
 ## Men only, 1936-1970 first application, required fields non-missing
@@ -176,7 +179,7 @@ reg[, black_share_pctl   := rank(black_share,   ties.method = "average") / .N]
 ## ============================================================
 
 cat("\nLoading zip_ben...\n")
-oasdi <- fread("data/oasdi_zip05_combined_new.csv",
+oasdi <- fread(OASDI_CSV,
                select = c("zip", "zip_ben"))
 oasdi <- oasdi[!is.na(zip)]
 setnames(oasdi, "zip", "zip5")

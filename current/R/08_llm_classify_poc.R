@@ -1,4 +1,4 @@
-## 8_llm_classify_poc.R
+## 08_llm_classify_poc.R
 ## Proof-of-concept: compare n-gram pipeline vs LLM classification
 ## on the Table 1 name-change cases from the paper.
 ##

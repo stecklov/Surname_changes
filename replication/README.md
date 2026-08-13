@@ -10,13 +10,38 @@ entrypoint script (`run_all.R`).
 replication/
 ├── run_all.R              Single entrypoint — sources all R scripts in order
 ├── README.md              This file
-├── R/                     Curated R scripts (see "Pipeline" below)
+├── MANIFEST               What ships here, and where it comes from
+├── build_replication.sh   Assembles this directory from ../current
+├── R/                     Analysis scripts (generated — see below)
 ├── data/                  Raw inputs + pipeline-generated derived files
 ├── figures/               Figures written by the pipeline + static SS-5 image
 ├── tables/                LaTeX tables written by the pipeline
 └── text/                  Paper source (main.tex, supplementary.tex,
                             table1.tex, bibliography, PNAS style files)
 ```
+
+### This directory is generated, not hand-maintained
+
+`../current/R` is the single canonical pipeline: those scripts are what write
+the figures and tables the paper `\input`s. `R/`, `tables/` and `figures/` here
+are copied from it by `build_replication.sh`, selecting the subset named in
+`MANIFEST`.
+
+```sh
+cd replication
+./build_replication.sh            # refresh from ../current
+./build_replication.sh --check    # report drift, exit 1 if any (for CI)
+```
+
+**Do not edit `replication/R` directly.** These used to be two independently
+maintained copies, and 16 of 19 shared scripts drifted apart — including a
+missing `set.seed()` that made this package non-deterministic, and a robustness
+script 67 lines behind the one that generated the published table.
+
+The only principled difference between the two copies was where the large
+external inputs live. That is now handled by `R/config.R`, which resolves
+BUNMD and OASDI paths from an environment variable, else `data/`, else the
+developer location under `~/Data` — so one script works in both layouts.
 
 ## Required data inputs
 

@@ -1,4 +1,4 @@
-## 2c_build_1880_reference.R
+## 02c_build_1880_reference.R
 ## PNAS revision (Reviewer 1, comment 3): build an alternative reference
 ## surname distribution from the US-native-born 1880 census, to replace the
 ## 1851 English census reference used in the main classifier.
@@ -16,7 +16,7 @@ library(ipumsr)
 
 set.seed(20260619)  # reproducible trim
 
-## ---- same name cleaning as R/2_process_many_names.R ----
+## ---- same name cleaning as R/02_process_many_names.R ----
 clean_last_names <- function(w) {
     w[w == "" | w == "UNK" | w == "UNKNOWN"] <- NA
     w <- gsub(" (JR|SR|II|III|IV|MD)$", "", w)

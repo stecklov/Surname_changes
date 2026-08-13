@@ -7,7 +7,10 @@
 
 library(data.table)
 
-bunmd_head <- fread("data/bunmd_v2.csv",
+## Input locations (BUNMD_CSV, OASDI_CSV) -- see R/config.R
+source("R/config.R")
+
+bunmd_head <- fread(BUNMD_CSV,
                     nrows = 1000)
 
 
@@ -26,7 +29,7 @@ myvars <- c("ssn",
             "death_age")
 
 if(!exists("bunmd_orig"))
-    bunmd_orig <- fread("data/bunmd_v2.csv",
+    bunmd_orig <- fread(BUNMD_CSV,
                         select = myvars)
 
 ## now restrict

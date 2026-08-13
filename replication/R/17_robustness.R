@@ -123,6 +123,73 @@ writeLines(lines, "tables/tab_robustness_multiplier.tex")
 cat("Wrote tables/tab_robustness_multiplier.tex\n")
 
 ## ============================================================
+## (a2) Empirically-grounded bounds on the multiplier.
+##      Instead of arbitrary multipliers, bound the uniform
+##      adjustment by the multipliers implied by the origins with
+##      the LOWEST and HIGHEST maternal-adjusted Ross ratios
+##      (Table tab:ross). multiplier = 1 + RATIO_i.
+##      Addresses R1's concern that a single uniform 1.5x hides
+##      cross-origin heterogeneity.
+## ============================================================
+ross <- fread("data/ross_ratios.csv")
+i_lo <- which.min(ross$ratio_adj)
+i_hi <- which.max(ross$ratio_adj)
+mult_lo <- 1 + ross$ratio_adj[i_lo]
+mult_hi <- 1 + ross$ratio_adj[i_hi]
+org_lo  <- ross$origin[i_lo]
+org_hi  <- ross$origin[i_hi]
+cat(sprintf(paste0("\n=== Ross-ratio bounds on the multiplier ===\n",
+                   "Low  = %.3fx (%s, adj. ratio %.3f)\n",
+                   "High = %.3fx (%s, adj. ratio %.3f)\n"),
+            mult_lo, org_lo, ross$ratio_adj[i_lo],
+            mult_hi, org_hi, ross$ratio_adj[i_hi]))
+
+bound_wide <- data.table(origin = base_rates$origin, N = base_rates$N,
+                         raw = base_rates$pct_hiding_raw)
+bound_wide[, `:=`(lo  = raw * mult_lo,
+                  mid = raw * 1.5,
+                  hi  = raw * mult_hi)]
+bound_wide <- bound_wide[match(origin_order, origin)]
+cat("\n=== (a2) Ross-ratio bounded ethnicity-hiding rates (%) ===\n")
+print(bound_wide)
+max_hi <- max(bound_wide$hi)
+cat(sprintf("Max rate under HIGH bound: %.1f%% (%s)\n",
+            max_hi, bound_wide$origin[which.max(bound_wide$hi)]))
+
+lines_b <- c(
+    "\\begin{table}[H]",
+    "\\centering",
+    "\\caption{\\rev{Bounds on the English-changer rate from the observed range of Ross ratios.}}",
+    "\\label{tab:robustness_ross_bounds}",
+    "{\\color{purple}",
+    "\\begin{tabular}{l r r r r r}",
+    "\\toprule",
+    sprintf(paste0("Origin & $N$ & $1.0\\times$ & Low ($%.2f\\times$) & ",
+                   "$1.5\\times$ & High ($%.2f\\times$) \\\\"),
+            mult_lo, mult_hi),
+    "\\midrule"
+)
+for (i in seq_len(nrow(bound_wide))) {
+    r <- bound_wide[i]
+    lines_b <- c(lines_b,
+        sprintf("%s & %s & %.1f & %.1f & %.1f & %.1f \\\\",
+                r$origin, formatC(r$N, big.mark = ","),
+                r$raw, r$lo, r$mid, r$hi))
+}
+note_b <- sprintf(paste0(
+    "{\\footnotesize \\rev{\\textit{Note:} The Low ($%.2f\\times$, %s) and ",
+    "High ($%.2f\\times$, %s) columns apply the extreme origin-specific ",
+    "multipliers ($1+\\text{RATIO}_i$, Table~\\ref{tab:ross}) uniformly to ",
+    "all origins; the central column is the main-text $1.5\\times$. Even at ",
+    "the highest observed ratio, every origin stays below %.0f\\%% and the ",
+    "ranking is unchanged.}}"),
+    mult_lo, org_lo, mult_hi, org_hi, ceiling(max_hi))
+lines_b <- c(lines_b,
+    "\\bottomrule", "\\end{tabular}", "}", "", "\\smallskip", note_b, "\\end{table}")
+writeLines(lines_b, "tables/tab_robustness_ross_bounds.tex")
+cat("Wrote tables/tab_robustness_ross_bounds.tex\n")
+
+## ============================================================
 ## (b) ENI threshold sensitivity
 ##     (multiplier fixed at 1.5; threshold varies)
 ## ============================================================
