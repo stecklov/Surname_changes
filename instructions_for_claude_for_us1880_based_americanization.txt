@@ -1,0 +1,10 @@
+Goal: show rebustness of original findings using different reference population (USA native born from 1880 rather than 1851 English sample -- see comment by reviewer in notmuch as sent by guy that suggests this).
+
+1. use 1880 full count of US born, trimmed down to size of 1851 english sample.
+
+2. redo entire pipeline -- using appropriate, newly defined british surname index (BSI) and n-gram dictionaries but this time using the 1880 native USA sample.
+
+3. redo figure 1 totals and report back a table with english changer rates by origin and their correlation.
+
+Note: we don't want to replace anything in the paper for now, just
+create new materials for possible inclusion in SI. Include a full report of what yo ufind in a new latex document called: robustness results when english-sample is replaced with early US sample

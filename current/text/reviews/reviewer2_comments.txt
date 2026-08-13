@@ -1,0 +1,46 @@
+PNAS
+Ms. #: 2026-14209
+
+29 May 2026
+
+Comments for the Author(s) of
+“From Brzezinski to Brzezinski: How 20th Century Immigrants Didn’t Have to Change their
+Last Names in Order to Become American”
+Summary:
+Americans told tales of name changes upon arrival in the USA for generations, yet the existence
+of millions of people with names not found among the signers of the Declaration of
+Independence, such as Brzezinski, suggests that many kept their original names. This study
+uses applications for Social Security cards recorded in the first 35 years of the program to
+quantify the prevalence of name changing among American men.
+Evaluation:
+This research contradicts a common trope about name changes among immigrants to the US
+during the immigration wave of 1880-1914. Debunking public misperceptions is valuable. So
+too is showing that immigrants from different countries had different rates of name change:
+Italian- and Asian-origin men were less likely to change their names than men from Austria,
+Russia, Poland, and Hungary. This lends some insight into the costs and benefits of changing
+one’s name.
+1. The text is unclear about whether the son used form SS-5 to apply for a social security
+number or for social security benefits. Please clarify.
+2. From the son’s age and the date of application you can approximate year of birth to
+within a year plus or minus common errors. Does that reach far enough back into the
+19th c to cover the immigration wave of greatest interest?
+3. Antisemitism and prejudice research of the 1950s and 1960s (Allport, Lipset, others)
+noted that it correlated with anti-Black prejudice, especially in the South. You might cite
+some of that research in discussing your map (Fig 2).
+4. Fig 1 is pretty inefficient. At a minimum, drop the % unchanged for each group. It’s
+implied by the other two bars. That would allow you to shrink the figure to a single
+column so the text could be in the other column on the same page, making reading along
+much easier.
+5. More geography: The 3-digit zipcode geography might suffice to classify men by a density
+measure. The Census Bureau defined metropolitan areas by 1950. You might consider a
+central city, suburban ring, non-metro urban, and rural classification, retro-fitting that
+scheme onto addresses recorded prior to 1950. There would be some measurement error,
+but it would offer another test of your propositions about costs (Bδ).
+6. Waters & Lieberson, From Many Strands, 1988, go to some lengths to quantify the
+Jewish population. Your analysis of surnames complements their use of Yiddish or Hebrew
+mother tongue (which they noted worked better for Russians than Germans because
+German Jews were less likely to use Yiddish at home). Maybe this is a digression. But it’s
+hard to doubt that the benefits of changing one’s name were less for people who spoke
+Yiddish than others.
+
+

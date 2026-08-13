@@ -1,0 +1,240 @@
+%% claude_intro_restructured.tex
+%%
+%% Restructured front matter (significance, abstract, intro) for the
+%% name-changes PNAS submission.  Standalone draft for Josh's review.
+%%
+%% Structural principles applied (from the PNAS sample of Feir 2025,
+%% Alba 2024, Grosjean 2025, Card 2022, Abramitzky & Boustan 2024):
+%%
+%%  1. Sig and abstract do DIFFERENT work.
+%%     - Sig: cultural/policy framing + broader implications
+%%       (incl. record-linkage implications).
+%%     - Abstract: data, method, exact numbers, subgroup results.
+%%
+%%  2. Headline finding stated three times at different altitudes:
+%%     qualitative in sig, exact-numbers in abstract, qualitative in intro.
+%%     Intro defers exact percentages to Results.
+%%
+%%  3. Intro order: hook -> received view -> gap -> what we do
+%%     -> scope/origins -> framework predictions (verbal) -> transition.
+%%     NOT: hook -> headline -> lit review (current draft).
+%%
+%%  4. Formal model ($w_1 p - w_0 > B\delta + c$) moved to SI.  Only
+%%     the four verbal predictions remain up front, because they
+%%     structure Results.
+%%
+%%  5. Cut the computational-methods paragraph from the intro (belongs
+%%     in Methods); fold first-vs-last-names distinction into a clause.
+
+\documentclass[9pt,twocolumn,twoside]{pnas-new}
+\templatetype{pnasresearcharticle}
+
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{From Brzezinski to Brzezinski: How 20th Century Immigrants Didn't
+  Have to Change their Last Names in Order to Become American \\
+  \large [Restructured front matter --- draft for review]}
+
+\author[a]{Joshua R. Goldstein}
+\author[b]{Guy Stecklov}
+\affil[a]{Department of Demography, University of California, Berkeley}
+\affil[b]{Department of Sociology, University of British Columbia}
+\leadauthor{Goldstein}
+
+%% ======================================================================
+%% SIGNIFICANCE STATEMENT
+%% ======================================================================
+%% Does: states the received view, our headline, and two implications
+%% (cultural/historical + methodological).  NO data source, NO exact
+%% numbers, NO subgroup ranking -- those are the abstract's job.
+%% ~115 words.
+\significancestatement{Historical accounts of American immigration
+  often portray the mass-migration generations as routinely shedding
+  foreign-sounding surnames to integrate into a white-Anglo-Saxon
+  mainstream.  Measuring the extent of this practice at the
+  population level has not been possible before, because the linked
+  records and legal archives used to study it capture only
+  fragments.  We show that surname change was in fact rare, even
+  among the groups thought to have concealed their ethnicity most
+  aggressively, and that most changes preserved rather than hid
+  ethnic origin.  The received view of a wholesale anglicization
+  does not survive direct measurement.  Because historical research
+  now relies heavily on name-based linkage of administrative data,
+  the finding also suggests such linkages are more robust than this
+  story has implied.}
+
+\keywords{ethnicity $|$ immigration $|$ name changes $|$
+  assimilation $|$ administrative data $|$ language classification}
+
+%% ======================================================================
+%% ABSTRACT
+%% ======================================================================
+%% Does: data source, sample, method, exact numbers, subgroup ranking,
+%% secondary analysis.  Technical and empirical.  NO "becoming white"
+%% framing -- that belongs in the sig.
+%% ~190 words.
+\begin{abstract}
+  Social Security Application (SS-5) records make surname
+  transmission across generations directly observable: each applicant
+  reported his own surname alongside his father's full name.  Using
+  the Berkeley Unified Numident Mortality Database, we construct an
+  analytic sample of 195{,}368 foreign-born male applicants from 11
+  European, Middle Eastern, and Asian origins whose first SS-5 was
+  filed between 1936 and 1970.  More than 80 percent retained their
+  father's surname.  We classify the minority who changed using a
+  hybrid name-frequency and $n$-gram classifier, distinguishing
+  changes that preserved ethnic origin (Papadopoulos $\to$ Pappas)
+  from de-ethnicizing changes to English-sounding names
+  (Papadopoulos $\to$ Pope); after adjustment for unobserved
+  father--son co-changes, only about 5 percent of immigrants made
+  the latter kind of change.  Jewish immigrants had the highest rate
+  of de-ethnicizing change; Italian, Japanese, and Chinese
+  immigrants the lowest.  Within-sample regression links variation in
+  change rates to co-ethnic density, earnings potential, and the
+  transactional burden of a foreign surname, consistent with an
+  identity-choice framework in which passing probability,
+  ethnic-belonging value, and transaction cost jointly determine
+  whether immigrants alter a marked name.
+\end{abstract}
+
+\dates{This manuscript was compiled on \today}
+
+\maketitle
+\thispagestyle{firststyle}
+\abscontent
+
+\makeatletter
+\noindent
+\colorbox{pnasblueback}{\parbox{\dimexpr\columnwidth-2\fboxsep}{%
+  \vskip4pt
+  \sffamily\fontsize{8}{10}\selectfont
+  \textbf{Significance Statement}\par\vskip2pt
+  \@significancestatement
+  \vskip4pt
+}}
+\global\let\@significancestatement\@undefined
+\makeatother
+\vskip10pt
+
+%% ======================================================================
+%% INTRODUCTION
+%% ======================================================================
+
+%% -- Paragraph 1: HOOK (celebrities + pivot question).
+%% Kept from current draft.  Ends on a question, not on the answer.
+In the past, Marilyn Monroe was born Norma Jeane Mortenson, Kirk
+Douglas was born Issur Danielovitch, Howard Cosell was born Howard
+Cohen, and even Pat Benatar was born Patricia Mae Andrzejewski.
+Yet more recently Zbigniew Brzezinski rose to prominence without
+changing his name, and his daughter, the TV news host Mika
+Brzezinski, also did not change hers.  Do these examples represent
+a fundamental change in what it means to ``become American''?
+
+%% -- Paragraph 2: RECEIVED VIEW.
+%% Moved up from the old position after the headline, so the arc runs
+%% received view -> our evidence rather than headline -> lit review.
+%% Tightens the old 99--110 block.
+The dominant historical narrative holds that early-20th-century
+immigrants routinely anglicized foreign-sounding surnames in order
+to assimilate.  H.L. Mencken described a ``wholesale anglicization
+of surnames,'' arguing that ``Smith, Brown and Miller remain in
+first, second and third places among the surnames of New York is
+surely no sound evidence of Anglo-Saxon
+survival.''\cite{mencken1919american}  Case studies of individual
+ethnic groups---Irish \cite{smith2009irish}, Greek
+\cite{alatis1955greek}, Polish \cite{brzezinski1963polish}, Italian
+\cite{fucilla1943italian}---catalog the changes that did occur, and
+Fermaglich's \cite{fermaglich2018rosenberg} study of New York City
+court petitions gives the most comprehensive quantitative picture
+to date.  But legal petitions capture only a fraction of actual
+changes---American common law did not require a court
+proceeding---and petition-based studies cannot count immigrants who
+kept their names \cite{fermaglich2018rosenberg, baker2021legalname}.
+Whether surname change was rare or pervasive at the population
+level has therefore remained an open empirical question.
+
+%% -- Paragraph 3: GAP -> WHAT WE DO.
+%% Directly answers the question raised above.  Replaces the redundant
+%% "measurement challenges" subsection of the current draft; pushes
+%% computational-methods detail out of the intro entirely.
+Social Security Application (SS-5) records let us close it.  Each
+form was filled out by the applicant, who reported his own surname
+alongside his father's full name, making surname transmission
+directly observable.  For foreign-born men---whose surnames, unlike
+women's, do not typically change at marriage---comparison of the
+two diagnoses whether a change occurred between generations.
+Unlike linked census records and legal archives, the SS-5 covers
+essentially every applicant, applies a uniform reporting instrument,
+and does not rely on external nominal matching.
+
+%% -- Paragraph 4: HEADLINE (qualitative, not numeric).
+%% The sig and abstract have already delivered the numbers.  This
+%% paragraph earns them rhetorically without repeating them.
+Our findings show that the Brzezinskis were always the rule, not
+the exception.  The vast majority of immigrants retained their
+fathers' surnames; of the minority who did change, most made
+orthographic simplifications (Papadopoulos $\to$ Pappas, Rosenberg
+$\to$ Rosen) that preserved rather than hid ethnic origin.  Outright
+de-ethnicizing change---Papadopoulos $\to$ Pope, Rosenberg $\to$
+Ross---was the rare exception, even among groups for whom the
+literature has most insistently claimed the opposite.
+
+%% -- Paragraph 5: SCOPE (origin selection).
+%% Tightened from 132--153.  First-names vs. last-names distinction
+%% (old 120--125) folded into a single clause at the end.
+Our analysis covers 11 non-English-speaking origins chosen for their
+range along the hierarchy of 20\textsuperscript{th}-century
+nativist discourse: Eastern European and Mediterranean groups
+classified as racially inferior by contemporary theorists but not
+subject to formal legal exclusion; Germans, who faced anti-German
+hostility during the two World Wars; and Asian and Middle Eastern
+immigrants, who were the targets of racial legal exclusion and, in
+the model below, had the weakest expected return to a surname
+change because visible appearance already marked them.\footnote{We
+  omit Spanish-speaking immigrants, whose dual paternal/maternal
+  surname practice requires different methods, and African-origin
+  immigrants, whose multi-language origins provide no single ethnic
+  naming signal.  A literature on the more widely studied change of
+  first (``given'') names \cite{goldstein2016patrick,
+    abramitzky2020assimilate, fouka2019backlash} is adjacent to
+  ours; last names differ in that they are inherited, so a change
+  marks a family decision rather than an individual one.}
+
+%% -- Paragraph 6: FRAMEWORK PREVIEW.
+%% Keeps the four predictions verbal -- they structure Results.
+%% Formal cost-benefit equation + Akerlof/Kranton/Goffman/Fryer--Levitt
+%% apparatus relocated to SI (new section to add).
+We interpret our findings through an identity-choice framework in
+the spirit of Akerlof and Kranton, combining Goffman's distinction
+between marked and unmarked social categories with Fryer and
+Levitt's \cite{fryer2004black} treatment of passing probability for
+distinctive names.  Formally, an immigrant changes his surname when
+the expected material gain from being read as unmarked exceeds the
+sum of the identity cost of abandoning co-ethnic belonging and the
+transaction cost of the change itself (SI Section SX gives the
+formal statement).  Four predictions follow:
+\begin{enumerate}
+\item Change is rare when visible appearance, accent, or language
+  precludes passing, so visible minorities should change their
+  names less, regardless of the material reward.
+\item For a fixed passing probability, change rates rise with the
+  economic return to being unmarked.
+\item Change falls with the density and value of co-ethnic
+  community.
+\item Change rises with the day-to-day transaction cost of carrying
+  a foreign surname (spelling, pronunciation, mispronunciation by
+  others).
+\end{enumerate}
+These predictions structure the analysis that follows.
+
+%% -- No standalone "Challenges of measurement" subsection.
+%% Its content (why linked census records and court petitions don't
+%% work, why the SS-5 does) has been folded into paragraph 3.
+
+\section*{Results}
+
+%% Existing Results content continues from main.tex.
+
+\end{document}

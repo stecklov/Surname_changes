@@ -1,0 +1,153 @@
+Dear Josh
+I think this is good news despite editor letter? Reviewers are basically very positive.
+Sent from my iPhone
+
+Begin forwarded message:
+
+From: adeskins@pnas.nas.edu
+Date: June 9, 2026 at 9:37:27 PM GMT+2
+To: "Stecklov, Guy" <guy.stecklov@ubc.ca>
+Subject: PNAS MS# 2026-14209 Decision Notification
+Reply-To: adeskins@pnas.nas.edu
+
+﻿
+[CAUTION: Non-UBC Email]
+PNAS
+
+June 9, 2026
+
+Title: "From Brzezinski to Brzezinski: How 20th Century Immigrants Didn't Have to Change their Last Names in Order to Become American"
+Tracking #: 2026-14209
+Authors: Joshua and Stecklov
+
+Dear Dr. Stecklov,
+
+The expert who is serving as editor for your manuscript has obtained 2 reviews, which are included below. In its present form, the article is not acceptable for PNAS. However, the editor felt you should have an opportunity to submit a revised manuscript that addresses the reviewer comments. Please note that multiple revisions are rarely permitted and there is no guarantee that the paper will be accepted.
+
+
+PNAS allows 60 days to submit a revision. Your revision is due by August 8, 2026. If you need additional time, please contact the PNAS office. Add this due date to your calendar using the attached invitation.
+
+The revised submission must include a point-by-point response to the reviewers' comments, along with individual publication-ready files (e.g., Word file for manuscript text; EPS, TIFF, or high-resolution PDF for figures; Word file for tables; etc.)
+
+All materials, data, and associated protocols, including code and scripts, must be made available to readers in a public repository upon publication. Authors may use supporting information to show all necessary materials if deposition in a public repository is not possible. See the materials and data availability policy<https://www.pnas.org/author-center/editorial-and-journal-policies#materials-and-data-availability> for more information.
+
+Submit your revised manuscript here: https://www.pnascentral.org/cgi-bin/main.plex?el=A2B1FCXc1A4OeEn1I4A9ftdmqwwHlXjowQQIUwHkMWKIgZ.
+
+***Adding, removing, or reordering your author list requires approval from all coauthors before submission of your revised manuscript.***
+
+Thank you for submitting to PNAS. We look forward to receiving your revision.
+
+Yours,
+
+May R. Berenbaum
+Editor-in-Chief, PNAS
+(e) pnaseic@nas.edu
+
+PNAS<https://www.pnas.org>
+PNAS Nexus<https://www.pnasnexus.org>
+
+
+*********************
+Editorial Board Member Comments:
+
+Thank you for sending PNAS your paper on this important topic. Two expert reviewers and I find much to like, and they offer friendly suggestions for revision, which will improve an already good paper. I look forward to seeing your revision. Please include a detailed cover letter with your revision when you resubmit.
+
+Reviewer Comments:
+Reviewer #1:
+
+Suitable Quality?:
+Yes
+
+Sufficient General Interest?:
+Yes
+
+Conclusions Justified?:
+Yes
+
+Clearly Written?:
+Yes
+
+Procedures Described?:
+Yes
+
+Supplemental Material Warranted?:
+Yes
+
+Sufficient data/samples?:
+Yes
+
+Statistical or Methodological Comments:
+
+
+Comments on Significance Statement:
+Please see my comments on the interpretation of the mechanisms for the outcome in my comments to the authors. Otherwise it is well written.
+
+
+This paper uses Social Security application records linked through the Berkeley Unified Numident Mortality database (BUNMD) to estimate rates of surname retention and surname change among twentieth-century immigrants to the United States. The manuscript makes two central claims: 1) that most immigrants retained their surnames, and 2) that relatively few adopted English-sounding surnames intended to conceal ethnic origins. The paper further interprets these findings as evidence against strong assimilationist narratives emphasizing the necessity of ethnic concealment for incorporation into the American mainstream. I found this manuscript to be ambitious and important. However, I have a few concerns regarding the measurement strategy and theoretical interpretation.
+
+The first concern is on the interpretation of the results. I found the weakest part of this manuscript to be the explanation of why immigrants were unlikely to change their surnames. The manuscript offers a set of post hoc interpretations on the observed low rates of name change, including: 1) Europeans were "white on arrival," 2) visible minorities could not successful "pass" anyway, and 3) ethnic community attachments made name retention valuable. While these mechanisms are plausible and consistent with existing theories, they are not strongly identified by the empirical evidence presented in the paper. The concern is that the observed descriptive patterns are compatible with a much wider set of mechanisms that are not systematically evaluated. These could include, for example, legal and documentation costs associated with formal name changes, low salience of surnames in everyday forms of discrimination, family naming obligations and intergenerational continuity, literacy and bureaucratic constraints, or persistent naming conventions that reduce the perceived need for change. The current design is not structured to distinguish among these alternative explanations. As a result, the manuscript sometimes appears to move from descriptive findings to mechanistic claims. At times, the outcomes are interpreted as evidence for specific underlying mechanisms without fully addressing alternative causal pathways.
+
+The second concern with the manuscript focuses on the justification for adjusting the share of English-changers by 1.5. The demographic and "Ross ratio" arguments are strong, but I am not fully convinced that a uniform correction is correct. This is important because the headline finding that only about 5% of immigrants concealed ethnic origins depends heavily on this adjustment. First, the child-immigrant approach relies on strong assumptions, namely that all child-family surname changes are unobserved and that child and adult immigrant families changed surnames at similar rates. These assumptions are plausible, but they should be acknowledged more explicitly as modeling assumptions rather than treated as neutral demographic facts. Second, the Ross ratios suggest substantial cross-origin heterogeneity. The adjusted ratios vary considerably across groups (e.g., German ~ .54, Poland ~ .41, Italy ~.11, etc.), raising questions about whether a common hidden-change process can reasonably be assumed. The evidence presented in Table S3 appears more consistent with an origin-specific adjustment than with a single global multiplier. Finally, while the robustness exercises using larger multipliers are useful, I do not find the claim that the substantive conclusions remain unchanged because all groups stay below 20% to be fully persuasive. The 20% threshold is somewhat arbitrary, and moving from estimates in the 5-8% range to estimates approaching 13-18% materially changes the interpretation of how uncommon ethnic concealment actually was. The rankings across groups remain stable, but the substantive magnitude of surname concealment becomes considerably less trivial under higher assumptions about unobserved changers.
+
+A third concern relates to the British Surname Index. This is an intuitive comparison, but how closely do surname frequencies in the 1851 British census map onto perceptions of ethnic legibility in mid-twentieth-century America? An alternative and potentially more directly relevant benchmark would be to construct the reference distribution from U.S.-born surnames and a complete-count census prior to the major immigration waves, such as the 1880 census. Such a reference would more closely reflect the set of surnames that constituted the baseline "American" naming environment into which later immigrants were assimilating, including earlier-established Irish and German surnames into which later immigrants were assimilating. Using a U.S.-based pre-migration benchmark could therefore provide a more substantively grounded measure of ethnic assimilation and would help assess the robustness of the findings to alternative definitions of "English-sounding" surnames.
+
+Finally, the Southern pattern is intriguing and potentially important because it complicates the paper's broader argument. However, the manuscript largely speculates about anti-immigrant sentiment rather than systematically analyzing this regional pattern and more attention could be paid to this matter.
+
+Overall, I found this manuscript very interesting and I believe it will stimulate a lot of new research.
+
+
+AI Disclosure:
+I did not use AI software during preparation of this review.
+
+AI Disclosure Statement:
+
+
+Reviewer #2:
+
+Suitable Quality?:
+Yes
+
+Sufficient General Interest?:
+Yes
+
+Conclusions Justified?:
+Yes
+
+Clearly Written?:
+Yes
+
+Procedures Described?:
+Yes
+
+Supplemental Material Warranted?:
+Yes
+
+Sufficient data/samples?:
+Yes
+
+Statistical or Methodological Comments:
+
+
+Comments on Significance Statement:
+
+
+Comments:
+I will upload comments to the authors in a PDF.
+
+AI Disclosure:
+I did not use AI software during preparation of this review.
+
+AI Disclosure Statement:
+
+
+*********************
+
+ADDITIONAL INFORMATION
+
+No specific feature within an image may be enhanced, obscured, moved, removed, or introduced. The grouping or consolidation of images from multiple sources must be made explicit by the arrangement of the figure and in the figure legend. Adjustments of brightness, contrast, or color balance are acceptable if they are applied to the whole image and if they do not obscure, eliminate, or misrepresent any information present in the original, including backgrounds. Please note delays may occur if figures are not in compliance with our figure policy. High resolution figure files are required. For more information on submitting high resolution figures please review the PNAS digital art guidelines.
+
+We recommend that authors use ORCID IDs<https://orcid.org/register>. If you provide your ORCID when you submit your manuscript, you can opt in to have your ORCID record automatically updated if your article is published. For proper authentication, authors must provide their ORCID at submission and are not permitted to add ORCIDs on proofs. Watch for an email from Crossref<https://www.crossref.org/01company/02history.html> in your ORCID inbox requesting permission to access your ORCID record.
+PNAS Nexus on X/Twitter
+Join PNAS<https://bsky.app/profile/pnas.org> and PNAS Nexus<https://bsky.app/profile/pnasnexus.org> on Bluesky
+Find PNAS<https://www.facebook.com/PNASNews> and PNAS Nexus<https://www.facebook.com/pnasnexus> on Facebook
+Connect with PNAS<https://www.linkedin.com/showcase/pnas-news> and PNAS Nexus<https://www.linkedin.com/showcase/pnas-nexus> on LinkedIn
