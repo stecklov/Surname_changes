@@ -6,10 +6,11 @@
 data/bunmd_v2.csv
 data/oasdi_raw_2005/
 # NOTE: data/oasdi_zip05_combined_new.csv is deliberately TRACKED, not ignored.
-# It is public-domain SSA data (2.6 MB), and its exact vintage determines
-# whether Table S10 reproduces -- a different assembly of the same source
-# gives 169,821 observations instead of the published 169,819. Shipping the
-# precise file is the only way to guarantee a byte-exact reproduction.
+# It is public-domain SSA data (2.6 MB). Fifteen ZIPs have zero retired
+# beneficiaries, so their per-retiree benefit is a division by zero and must
+# be NA; an assembly that yields Inf instead silently adds those ZIPs to the
+# percentile rank as the highest benefits in the country. Shipping the exact
+# file avoids that. See README and the guard in 14_prepare_bunmd_regression.R.
 data/usa_00218.xml
 data/usa_00218.dat.gz
 

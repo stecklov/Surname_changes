@@ -184,6 +184,23 @@ oasdi <- fread(OASDI_CSV,
 oasdi <- oasdi[!is.na(zip)]
 setnames(oasdi, "zip", "zip5")
 
+## Guard: zip_ben is a per-retiree average, so any ZIP with zero retired
+## beneficiaries divides by zero. Those must arrive as NA, which drops them
+## from the percentile rank below. Some assemblies of the SSA file instead
+## carry Inf, and because is.na(Inf) is FALSE those ZIPs are silently kept
+## and rank as the HIGHEST benefit in the country -- inflating .N and
+## shifting every percentile. That is a two-observation difference in the
+## estimation sample and it is invisible in the output, so fail loudly.
+bad_ben <- oasdi[!is.na(zip_ben) & !is.finite(zip_ben)]
+if (nrow(bad_ben) > 0) {
+    stop(sprintf(paste0("%d ZIP(s) in %s have a non-finite zip_ben ",
+                        "(e.g. %s). These are divide-by-zero results for ZIPs ",
+                        "with no retired beneficiaries and must be NA, not Inf. ",
+                        "Rebuild the OASDI file so empty denominators yield NA."),
+                 nrow(bad_ben), OASDI_CSV,
+                 paste(utils::head(bad_ben$zip5, 5), collapse = ", ")))
+}
+
 reg <- merge(reg, oasdi, by = "zip5", all.x = TRUE)
 cat(sprintf("Unmatched zip_ben: %d (%.1f%%)\n",
             sum(is.na(reg$zip_ben)),
