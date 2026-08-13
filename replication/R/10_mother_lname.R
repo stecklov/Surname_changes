@@ -12,7 +12,7 @@ library(textcat)
 dt <- fread("data/many_countries_classified.csv")
 dt <- dt[origin != "Ireland" &
          change_type %in% c("no_change", "pre_hidden")]
-dt <- dt[!is.na(mother_lname) & nchar(mother_lname) > 1]
+dt <- dt[!is.na(mother_lname) & nchar(mother_lname) > 2]
 
 ## ============================================================
 ## Build n-gram profiles (same as 2_process_many_names.R)
@@ -20,7 +20,8 @@ dt <- dt[!is.na(mother_lname) & nchar(mother_lname) > 1]
 
 all_texts_eng <- fread("data/all_texts.csv")
 eng_names <- all_texts_eng[origin == "england_1851"]$lname
-eng_names <- eng_names[!is.na(eng_names) & nchar(eng_names) > 1]
+eng_names <- gsub("\\?+", "", eng_names)   # strip IPUMS transcriber ?
+eng_names <- eng_names[!is.na(eng_names) & nchar(eng_names) > 2]
 
 classify_origins <- dt[, unique(origin)]
 
@@ -29,7 +30,7 @@ profile_texts[["england_1851"]] <- paste(eng_names, collapse = " ")
 
 for (org in classify_origins) {
     father_names <- dt[origin == org]$father_lname
-    father_names <- father_names[!is.na(father_names) & nchar(father_names) > 1]
+    father_names <- father_names[!is.na(father_names) & nchar(father_names) > 2]
     if (length(father_names) > 10000) father_names <- sample(father_names, 10000)
     profile_texts[[org]] <- paste(father_names, collapse = " ")
 }

@@ -32,7 +32,8 @@ set.seed(123)
 dt_cls <- fread("data/many_countries_classified.csv")
 all_texts <- fread("data/all_texts.csv")
 eng_names <- all_texts[origin == "england_1851", lname]
-eng_names <- eng_names[!is.na(eng_names) & nchar(eng_names) > 1]
+eng_names <- gsub("\\?+", "", eng_names)   # strip IPUMS transcriber ?
+eng_names <- eng_names[!is.na(eng_names) & nchar(eng_names) > 2]
 
 origins <- c("Italy", "Germany", "Poland", "Russia", "Greece", "Hungary",
              "Austria", "China", "Japan", "Egypt", "Iran")
@@ -118,11 +119,17 @@ split_pool <- function(nm_vec, test_prob = 0.1) {
 }
 
 eng_split <- split_pool(eng_names)
+eng_pool_set <- unique(eng_names)
 
 origin_splits <- list()
 for (org in origins) {
     fns <- dt_cls[origin == org, father_lname]
-    fns <- fns[!is.na(fns) & nchar(fns) > 1]
+    fns <- fns[!is.na(fns) & nchar(fns) > 2]
+    ## Drop any surname that also appears in the 1851 English corpus.
+    ## Origin = country of birth, not ancestry, so Japan-born children of
+    ## American expats (MILLS, SMITH, etc.) would otherwise count as
+    ## "truly Japanese" ground-truth and inflate alpha.
+    fns <- fns[!(fns %in% eng_pool_set)]
     origin_splits[[org]] <- split_pool(fns)
 }
 
@@ -301,7 +308,7 @@ tex_e <- c(
 "\\label{tab:misclass_examples}",
 "\\begin{tabular}{l l l}",
 "\\toprule",
-"Origin & Origin $\\to$ English & English $\\to$ Origin \\\\",
+"Origin & Ethnic names misclassified as English & English names misclassified as ethnic \\\\",
 "\\midrule",
 body_e,
 "\\bottomrule",

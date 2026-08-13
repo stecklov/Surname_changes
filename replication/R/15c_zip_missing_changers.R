@@ -87,8 +87,9 @@ clean_last_names <- function(w) {
     w <- gsub(" (JR|SR|II|III|IV|MD)$", "", w)
     w <- gsub("(JR|SR|II|III|IV|MD)$", "", w)
     w <- gsub("[-'/*%]", "", w)
+    w <- gsub("\\?+", "", w)
     w <- gsub(" ", "", w)
-    w[!is.na(w) & nchar(w) < 2] <- NA
+    w[!is.na(w) & nchar(w) < 3] <- NA
     w
 }
 

@@ -17,8 +17,9 @@ clean_last_names <- function(w)
     w <- gsub(" (JR|SR|II|III|IV|MD)$", "", w)
     w <- gsub("(JR|SR|II|III|IV|MD)$", "", w)
     w <- gsub("[-'/*%]", "", w)  # dash, apostrophe, slash, asterisk, percent
+    w <- gsub("\\?+", "", w)     # ? marks (IPUMS transcriber uncertainty)
     w <- gsub(" ", "", w)        # remove spaces
-    w[!is.na(w) & nchar(w) < 2] <- NA
+    w[!is.na(w) & nchar(w) < 3] <- NA
     w
 }
 
@@ -65,8 +66,8 @@ cat("\n=== Building n-gram profiles for", length(classify_origins), "origins ===
 
 ## England 1851 reference corpus
 all_texts_eng <- fread("data/all_texts.csv")
-eng_names <- all_texts_eng[origin == "england_1851"]$lname
-eng_names <- eng_names[!is.na(eng_names) & nchar(eng_names) > 1]
+eng_names <- clean_last_names(all_texts_eng[origin == "england_1851"]$lname)
+eng_names <- eng_names[!is.na(eng_names) & nchar(eng_names) > 2]
 
 ## build ALL profiles together so textcat options match
 profile_texts <- list()
@@ -74,7 +75,7 @@ profile_texts[["england_1851"]] <- paste(eng_names, collapse = " ")
 
 for (org in classify_origins) {
     father_names <- dt[origin == org]$father_lname
-    father_names <- father_names[!is.na(father_names) & nchar(father_names) > 1]
+    father_names <- father_names[!is.na(father_names) & nchar(father_names) > 2]
     if (length(father_names) > 10000) father_names <- sample(father_names, 10000)
     profile_texts[[org]] <- paste(father_names, collapse = " ")
 }
