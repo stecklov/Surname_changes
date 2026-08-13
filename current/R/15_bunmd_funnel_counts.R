@@ -71,11 +71,9 @@ bunmd[bpl_string == "Japan",                origin := "Japan"]
 bunmd[bpl_string == "China",                origin := "China"]
 bunmd[bpl_string == "Ireland",              origin := "Ireland"]
 
-## Race-based drops, mirroring 01_bunmd_data_prep.R: Blacks from all origins,
-## Whites from Japan and China. Both remove people born abroad to American
-## parents -- military personnel, expatriates, missionaries -- rather than
-## immigrants from that origin. Their surnames are already English, so
-## counting them in an origin group would inflate its English-changer rate.
+## Race-based drops, mirroring 01_bunmd_data_prep.R: records that are often
+## American expatriates, missionaries and servicemen abroad rather than
+## immigrants; their English surnames would inflate the origin's change rate.
 bunmd[, todrop := FALSE]
 bunmd[race_first == 2, todrop := TRUE]
 bunmd[origin %in% c("Japan", "China") & race_first == 1, todrop := TRUE]

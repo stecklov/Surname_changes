@@ -119,19 +119,9 @@ bunmd[bpl_string %in% c("Greece", "Turkey Greece"), origin := "Greece"]
 
 n5 = nrow(bunmd[!is.na(origin) & origin != "Ireland"])
 
-## Race-based exclusions. Both drops remove the same kind of person: someone
-## born abroad to American parents rather than an immigrant from that origin.
-## Being born in Germany or Japan makes you foreign-born in these records
-## whether your parents were German, or American servicemen and expatriates
-## stationed there.
-##
-## Black applicants are dropped from every origin, and White applicants from
-## Japan and China, because in each case they are largely the children of
-## American military personnel, expatriates and missionaries abroad. Their
-## surnames are already English, so leaving them in would count them as
-## members of the origin group and inflate its apparent English-changer rate.
-##
-## race_first codes: 1 = White, 2 = Black, 3 = Asian, 4/5/6 = other.
+## Drop records that are often American expatriates, missionaries and
+## servicemen abroad rather than immigrants; their English surnames would
+## inflate the origin's change rate. race_first: 1 = White, 2 = Black.
 
 bunmd[, todrop := FALSE]
 bunmd[race_first == 2, todrop := TRUE]
