@@ -27,13 +27,30 @@ Before running the pipeline, place the following files in `data/`:
 | `data/bunmd_v2.csv` | Berkeley Unified Numident Mortality Database v2 (CenSoc). Request access at <https://censoc.berkeley.edu/> |
 | `data/oasdi_zip05_combined_new.csv` | SSA OASDI beneficiaries by ZIP (5-digit). Built from the SSA public release "OASDI Beneficiaries by State and ZIP Code, 2005" (<https://www.ssa.gov/policy/docs/statcomps/oasdi_zip/2005/>). Run `Rscript R/build_oasdi.R` once to fetch and assemble it; see the script header for details. |
 | *(IPUMS 1930 5% extract)* | Fetched automatically by `R/10b_age_at_immigration.R` via the IPUMS API. Requires a free IPUMS account and `IPUMS_API_KEY` in the environment (generate at <https://account.ipums.org/api_keys>, then add `IPUMS_API_KEY=...` to `~/.Renviron`). If you already have a compatible extract (any `data/usa_*.xml` + `.dat.gz` with variables `AGE`, `BPL`, `YRSUSA1`, `PERWT`), drop it under `data/` and the API call is skipped. |
+| *(IPUMS International GB 1851 2% extract)* | Fetched automatically by `R/00_build_corpus.R` via the IPUMS API, sample `uk1851c`, variables `NAMELAST` and `RELATE`. Needs the same `IPUMS_API_KEY`, plus an approved IPUMS International project (<https://international.ipums.org/international/>). If you already have a compatible extract (any `data/ipumsi_*.xml` + `.dat.gz` carrying `NAMELAST` and `RELATE`), drop it under `data/` and the API call is skipped. |
 
-Two static inputs ship with the package and are already in place:
+### The reference corpus
 
-| File | Description |
-|---|---|
-| `data/all_texts.csv` | Name-profile training corpus (England 1851 household-head surnames plus origin-specific corpora) |
-| `data/clean_language_profiles_to_source.Rdata` | Precomputed n-gram profile object (ASCII `dput`) |
+`data/all_texts.csv` is **built, not shipped**. `R/00_build_corpus.R` derives it
+from the IPUMS Great Britain 1851 2% sample (Schürer & Woollard): the surname of
+every household head (`RELATE == 1`), tokenised on whitespace.
+
+The tokenisation is deliberate. Raw `NAMELAST` values carry honorifics and
+transcription marks — `ABBOT SR`, `ASHWORTH ?` — and splitting on spaces turns
+each into several corpus entries. This reproduces the corpus used for the
+published results exactly: 81,774 household heads → 82,095 tokens, verified as
+an identical sorted multiset. The resulting junk tokens are harmless, since
+every consumer cleans the corpus on read (stripping `?` and dropping tokens
+under three characters).
+
+Earlier versions of this package shipped `all_texts.csv` as a static file
+carrying 14 additional origin-specific corpora (Italy, Germany, Poland, …).
+Nothing read them — every consumer subsets to `origin == "england_1851"`, and
+the origin-side n-gram profiles are built from BUNMD father surnames in
+`02_process_many_names.R`. They are no longer generated.
+
+A second static input, `data/clean_language_profiles_to_source.Rdata`, has been
+removed: it was loaded into an unused variable and never referenced.
 
 ## Software requirements
 
@@ -71,6 +88,7 @@ To re-run only a subset, comment out the corresponding `run(...)` lines in
 
 | Stage | Script(s) | Output |
 |---|---|---|
+| 0. Reference corpus | `00_build_corpus.R` | `data/all_texts.csv` |
 | A. Classification | `01_data_prep.R`, `02_process_many_names.R` | `data/many_countries_classified.csv` (+ profile db) |
 | B. Main figures | `03_figure.R`, `usa_map_of_english_changing.R` | `figures/many_countries_bar.pdf`, `figures/usa_map_of_english_changing.pdf` |
 | C. SI tables from classified | `10c_ross_ratio.R`, `10_mother_lname.R`, `10b_age_at_immigration.R`, `07b_djn_aggregate_changes_for_paper.R`, `17_robustness.R` | `tables/tab_ross.tex`, `tables/tab_robustness_{multiplier,threshold}.tex`, `data/age_at_immigration.csv` + console numbers for hand-coded tables and the S2.1 Method 1 inline stat |

@@ -5,9 +5,11 @@ library(textcat)
 dt <- fread("data/bunmd_foreign.csv")
 
 
-## n-gram profiles database
-db = source("data/clean_language_profiles_to_source.Rdata")$value
-
+## Note: earlier versions loaded a precomputed textcat profile database from
+## data/clean_language_profiles_to_source.Rdata here. It was never used --
+## all classification below runs on `full_db`, built from the corpus and
+## BUNMD father surnames further down -- so the load has been removed and
+## the file dropped from the package.
 
 ## -- clean the names
 

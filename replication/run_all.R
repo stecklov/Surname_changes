@@ -12,14 +12,16 @@
 ##   data/bunmd_v2.csv                      (CenSoc BUNMD v2)
 ##   data/oasdi_zip05_combined_new.csv      (SSA OASDI benefits by ZIP)
 ##
-## IPUMS USA 1930 5% is fetched on demand by R/10b_age_at_immigration.R
-## via the IPUMS API (requires IPUMS_API_KEY in the environment). If you
-## already have a 1930 5% extract containing AGE, BPL, YRSUSA1, PERWT,
-## place the .xml + .dat.gz under data/ and the API fetch is skipped.
+## Two IPUMS extracts are fetched on demand via the IPUMS API (requires
+## IPUMS_API_KEY in the environment):
 ##
-## Included with the package:
-##   data/all_texts.csv                          (name-profile training corpus)
-##   data/clean_language_profiles_to_source.Rdata
+##   IPUMS International GB 1851 2% (uk1851c), by R/00_build_corpus.R --
+##     the England-1851 reference corpus for the surname classifier.
+##     Requires an approved IPUMS International project.
+##   IPUMS USA 1930 5% (us1930b), by R/10b_age_at_immigration.R.
+##
+## If you already hold either extract, place its .xml + .dat.gz under data/
+## and the corresponding API fetch is skipped.
 
 ## ------------------------------------------------------------
 ## Working-directory sanity check
@@ -33,9 +35,7 @@ if (!file.exists("R/01_data_prep.R") || !dir.exists("data")) {
 ## Check that user-supplied inputs are in place
 ## ------------------------------------------------------------
 required_raw <- c("data/bunmd_v2.csv",
-                  "data/oasdi_zip05_combined_new.csv",
-                  "data/all_texts.csv",
-                  "data/clean_language_profiles_to_source.Rdata")
+                  "data/oasdi_zip05_combined_new.csv")
 missing <- required_raw[!file.exists(required_raw)]
 if (length(missing) > 0) {
     stop("Missing required input files:\n  ",
@@ -52,6 +52,13 @@ run <- function(script) {
     cat(strrep("=", 72), "\n\n", sep = "")
     source(file.path("R", script), echo = FALSE)
 }
+
+## ============================================================
+## Stage 0 — Reference corpus
+## ============================================================
+## Reads:  IPUMS International uk1851c extract (fetched if absent)
+## Writes: data/all_texts.csv
+run("00_build_corpus.R")
 
 ## ============================================================
 ## Stage A — BUNMD classification
