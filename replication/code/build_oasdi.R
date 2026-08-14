@@ -1,5 +1,5 @@
 ## build_oasdi.R
-## One-off data-acquisition script: reconstruct data/oasdi_zip05_combined_new.csv
+## One-off data-acquisition script: reconstruct data/raw/oasdi_zip05_combined_new.csv
 ## from the SSA public release "OASDI Beneficiaries by State and ZIP Code".
 ##
 ## Source: https://www.ssa.gov/policy/docs/statcomps/oasdi_zip/2005/
@@ -10,8 +10,8 @@
 ## Wayback Machine (web.archive.org) instead, which has archived copies
 ## of the full 2005 release and is scriptable.
 ##
-## This script is NOT called by run_all.R.  Run it once to populate
-## data/oasdi_zip05_combined_new.csv, then the regression pipeline can
+## This script is NOT called by main.R.  Run it once to populate
+## data/raw/oasdi_zip05_combined_new.csv, then the regression pipeline can
 ## use it.  Downstream only reads columns `zip` and `zip_ben`, where
 ##   zip_ben = retired_benefits / retired_number
 ## i.e. the average monthly retirement benefit (in thousands of USD)
@@ -19,11 +19,11 @@
 ##
 ## Usage:
 ##   cd replication/
-##   Rscript R/build_oasdi.R
+##   Rscript code/build_oasdi.R
 ##
 ## If the SSA site rate-limits or 403s, increase SLEEP or run via a
 ## browser once manually and drop the per-state HTML files into
-## data/oasdi_raw_2005/ before re-running.
+## data/raw/oasdi_raw_2005/ before re-running.
 
 library(data.table)
 library(rvest)
@@ -32,8 +32,8 @@ library(xml2)
 YEAR       <- 2005
 SSA_BASE   <- sprintf("https://www.ssa.gov/policy/docs/statcomps/oasdi_zip/%d", YEAR)
 WAYBACK    <- "https://web.archive.org/web/2020"  # any recent snapshot year works
-RAW_DIR    <- sprintf("data/oasdi_raw_%d", YEAR)
-OUT_FILE   <- "data/oasdi_zip05_combined_new.csv"
+RAW_DIR    <- sprintf("data/raw/oasdi_raw_%d", YEAR)
+OUT_FILE   <- "data/raw/oasdi_zip05_combined_new.csv"
 SLEEP      <- 2.0  # seconds between Wayback requests — be polite
 
 dir.create(RAW_DIR, showWarnings = FALSE, recursive = TRUE)
@@ -129,7 +129,7 @@ raw[, is_zip := grepl("^[0-9]{5}$", stub)]
 ## ---- Step 4: compute zip_ben and write final CSV ----
 ## zip_ben = retired_benefits / retired_number  (avg monthly retired-worker
 ## benefit in $000s).  This matches the column used downstream in
-## 14_prepare_bunmd_regression.R.
+## 03_analysis.R.
 final <- raw[is_zip == TRUE, .(
     .id = state, place = "", zip = stub, place_of_total = "",
     total_number, retired_number, disabled_number,
@@ -143,4 +143,4 @@ cat(sprintf("  retained %d ZIP-level rows across %d states\n",
 
 fwrite(final, OUT_FILE)
 cat(sprintf("\nWrote %s (%d rows)\n", OUT_FILE, nrow(final)))
-cat("Downstream (14_prepare_bunmd_regression.R) reads columns: zip, zip_ben.\n")
+cat("Downstream (03_analysis.R) reads columns: zip, zip_ben.\n")

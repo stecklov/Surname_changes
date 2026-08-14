@@ -67,7 +67,7 @@
 
 \begin{figure}[h]
   \centering
-  \includegraphics[width=\linewidth]{../figures/example_ss5_devorkin.jpg}
+  \includegraphics[width=\linewidth]{../output/figures/example_ss5_devorkin.jpg}
   \caption{Example SS-5 Application for a Social Security Account
     Number, filed in 1952 by Sam Devorkin (b.\ 1890, Brestovich,
     Poland).  The form records the applicant's own name, parents'
@@ -122,7 +122,7 @@ small-$N$ European origins for which we did not build $n$-gram profiles
 (Portugal, Czechoslovakia, Netherlands), or multi-ethnic groupings
 (Yugoslavia).
 
-\input{../tables/tab_bunmd_counts}
+\input{../output/tables/tab_bunmd_counts}
 
 \subsection{Is the ZIP-residence filter selecting on name-changing?}
 \label{sec:zipcheck}
@@ -148,7 +148,7 @@ mildly \textit{inflates} our headline rates rather than
 suppressing them, so the ZIP filter is not masking hidden
 name-changers.
 
-\input{../tables/tab_zip_missing_changers}
+\input{../output/tables/tab_zip_missing_changers}
 
 \section{Estimating Unobserved Changers}
 \label{sec:unobserved}
@@ -215,7 +215,7 @@ the ratios cluster below $0.5$ (median $0.38$, mean $0.30$), implying
 that for most origins the $1.5\times$ multiplier is if anything a
 slight overstatement (Table~\ref{tab:ross}).
 
-\input{../tables/tab_ross.tex}
+\input{../output/tables/tab_ross.tex}
 
 \subsection{Method 3: maternal maiden name validation}
 
@@ -380,7 +380,7 @@ operates on observed population frequencies in a large reference
 corpus, its classifications are essentially ground-truth; the bulk
 of the misclassification risk lies in the $n$-gram branch.
 
-\input{../tables/tab_classification_methods.tex}
+\input{../output/tables/tab_classification_methods.tex}
 
 \subsection{Held-out validation}
 
@@ -430,7 +430,7 @@ Corrected total English-changer rates are typically within one
 percentage point of the observed rate, and the cross-origin spread
 (Austria highest, China and Japan lowest) is unchanged.
 
-\input{../tables/tab_validation.tex}
+\input{../output/tables/tab_validation.tex}
 
 \subsection{Illustrative misclassifications}
 
@@ -445,7 +445,7 @@ short, generic, or occur in multiple European languages (e.g.,
 often rare English surnames whose character trigrams overlap with
 the origin's naming conventions.
 
-\input{../tables/tab_misclass_examples.tex}
+\input{../output/tables/tab_misclass_examples.tex}
 
 \section{Distinctive Jewish Names}
 \label{sec:djn}
@@ -589,7 +589,7 @@ Japan and China show English-change probabilities flat or near
 zero relative to Italy, consistent with visible-minority status
 suppressing the return to passing.
 
-\input{../tables/tab_bunmd_regression.tex}
+\input{../output/tables/tab_bunmd_regression.tex}
 
 \subsection{Heterogeneity by origin}
 
@@ -602,7 +602,7 @@ negative own-share effect.  For Japan and China the zip-benefit
 point estimate is near zero, consistent with low passing probability
 dampening the return to English-changing.
 
-\input{../tables/tab_bunmd_by_origin.tex}
+\input{../output/tables/tab_bunmd_by_origin.tex}
 
 \section{Robustness of the English-Changer Rate}
 \label{sec:robustness}
@@ -624,7 +624,7 @@ and Hungary remain at the top; Italy, China, and Japan at the
 bottom.  Even at $2.5\times$, English-changer shares stay below
 20\% for every origin except Austria.
 
-\input{../tables/tab_robustness_multiplier.tex}
+\input{../output/tables/tab_robustness_multiplier.tex}
 
 \subsection{Sensitivity to the BSI classification threshold}
 
@@ -639,7 +639,7 @@ point across the range (e.g., Austria: 10.9\% at 0.25, 10.8\% at
 0.5, 10.3\% at 0.75), reflecting that most BSI values sit at the
 extremes of $[0,1]$.
 
-\input{../tables/tab_robustness_threshold.tex}
+\input{../output/tables/tab_robustness_threshold.tex}
 
 \section{Code and Data Availability}
 \label{sec:availability}
