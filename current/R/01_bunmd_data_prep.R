@@ -96,11 +96,11 @@ tt = table(bunmd$bpl_string)
 ## are matched by pattern, Austria-Hungary is assigned to Hungary, and Turkey
 ## Greece joins Greece.
 ##
-## Ireland and Netherlands are labelled here but excluded from the analysis
-## downstream -- Ireland because English-language surnames make the
-## English/ethnic distinction meaningless, Netherlands for the same reason to
-## a lesser degree. Keeping them labelled at this stage lets the later scripts
-## drop them explicitly rather than silently.
+## Ireland and Netherlands are deliberately not labelled. Irish surnames are
+## English-language, and Dutch ones overlap heavily with German and English,
+## so the English/ethnic distinction the classifier draws is not meaningful
+## for either. SI Table S1 reports both alongside the other excluded origins;
+## it is built by 15_bunmd_funnel_counts.R, which reads the BUNMD directly.
 bunmd[bpl_string == "Iran", origin := "Iran"]
 bunmd[bpl_string == "Egypt/United Arab Rep.", origin := "Egypt"]
 bunmd[bpl_string == "Italy", origin := "Italy"]
@@ -110,14 +110,12 @@ bunmd[bpl_string == "Poland", origin := "Poland"]
 bunmd[bpl_string == "Austria-Hungary", origin := "Hungary"]
 bunmd[bpl_string == "Austria", origin := "Austria"]
 bunmd[grepl("Russia", bpl_string), origin := "Russia"]
-bunmd[bpl_string == "Netherlands", origin := "Netherlands"]
 ## bunmd[bpl_string == "Mexico", origin := "Mexico"], dropped because too complicated
 bunmd[bpl_string == "Japan", origin := "Japan"]
 bunmd[bpl_string == "China", origin := "China"]
-bunmd[bpl_string == "Ireland", origin := "Ireland"]
 bunmd[bpl_string %in% c("Greece", "Turkey Greece"), origin := "Greece"]
 
-n5 = nrow(bunmd[!is.na(origin) & origin != "Ireland"])
+n5 = nrow(bunmd[!is.na(origin)])
 
 ## Drop records that are often American expatriates, missionaries and
 ## servicemen abroad rather than immigrants; their English surnames would

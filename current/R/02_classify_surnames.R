@@ -94,10 +94,10 @@ tt = dt[, .(N = .N,
 print(tt)
 
 ## ============================================================
-## -- ENI + n-gram classification (all origins except Ireland)
+## -- ENI + n-gram classification
 ## ============================================================
 
-classify_origins <- dt[origin != "Ireland", unique(origin)]
+classify_origins <- dt[, unique(origin)]
 cat("\n=== Building n-gram profiles for", length(classify_origins), "origins ===\n")
 
 ## English/native reference corpus (1851 English, or 1880 US-born if NAME_REF=1880)
@@ -136,11 +136,10 @@ for (org in classify_origins) {
 }
 
 ## Write SI Table S4: how much of each origin profile the overlap cleaning
-## removes. Netherlands is computed above but excluded from the table, as it
-## is not one of the 11 analysis origins. Only the 1851 reference run emits
-## the table, so a NAME_REF=1880 run cannot overwrite it.
+## removes. Only the 1851 reference run emits the table, so a NAME_REF=1880
+## run cannot overwrite it.
 if (out_suffix == "") {
-    ov <- rbindlist(overlap)[origin != "Netherlands"][order(pct)]
+    ov <- rbindlist(overlap)[order(pct)]
     tex <- c(
     "\\begin{table}[h]",
     "\\centering",
@@ -304,13 +303,6 @@ for (org in classify_origins) {
     }
 }
 
-## Ireland is carried through the file but not classified: English-language
-## surnames make the English/ethnic distinction meaningless there, so it is
-## excluded from every analysis in the paper. Its changers are tagged
-## unclassified_change, which downstream scripts filter out.
-dt[origin == "Ireland" & mismatch == FALSE, change_type := "no_change"]
-dt[origin == "Ireland" & mismatch == TRUE,  change_type := "unclassified_change"]
-
 ## ============================================================
 ## -- Summary table
 ## ============================================================
@@ -335,12 +327,6 @@ for (i in seq_len(nrow(tab))) {
                 tab[i, pct_retaining], tab[i, pct_hiding],
                 tab[i, pct_hiding_total]))
 }
-
-## Ireland: mismatch rate only, since its surnames are not classified
-cat(sprintf("\n%-12s %7d %9.1f%%     --  %9s %7s %7s  (not analysed)\n",
-            "Ireland", nrow(dt[origin == "Ireland"]),
-            round(100 * mean(dt[origin == "Ireland"]$mismatch == FALSE), 1),
-            "--", "--", "--"))
 
 ## save
 fwrite(dt, sprintf("data/many_countries_classified%s.csv", out_suffix))
