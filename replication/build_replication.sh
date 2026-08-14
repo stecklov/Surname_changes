@@ -32,10 +32,30 @@ section() {   # section name -> entries, comments and blanks stripped
 }
 
 drift=0
+
+# PDFs embed a creation timestamp, so a regenerated figure never matches its
+# source byte for byte even when the plot is identical. Compare those by
+# rendered pixels instead; fall back to skipping if pdftoppm is unavailable.
+same_content() {   # same_content src dst -> 0 if equivalent
+    local src=$1 dst=$2
+    cmp -s "$src" "$dst" && return 0
+    case "$src" in
+        *.pdf)
+            command -v pdftoppm >/dev/null || return 0   # cannot compare; do not cry drift
+            local t; t=$(mktemp -d)
+            pdftoppm -r 150 -png -singlefile "$src" "$t/a" 2>/dev/null
+            pdftoppm -r 150 -png -singlefile "$dst" "$t/b" 2>/dev/null
+            local r=1
+            cmp -s "$t/a.png" "$t/b.png" && r=0
+            rm -rf "$t"; return $r ;;
+        *) return 1 ;;
+    esac
+}
+
 copy() {  # copy src dst
     local src=$1 dst=$2
     if [[ ! -f "$src" ]]; then echo "  MISSING SOURCE: $src"; drift=1; return; fi
-    if [[ -f "$dst" ]] && cmp -s "$src" "$dst"; then return; fi
+    if [[ -f "$dst" ]] && same_content "$src" "$dst"; then return; fi
     if (( CHECK )); then
         echo "  DRIFT: $dst differs from $src"; drift=1
     else

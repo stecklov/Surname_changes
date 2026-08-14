@@ -232,8 +232,8 @@ cat("\n=== Aggregating to name × origin level ===\n")
 name_dt <- dt[, .(
     N = .N,
     n_change = sum(mismatch),
-    n_ethnic_change = sum(change_type == "ethnicity_retaining"),
-    n_english_change = sum(change_type == "ethnicity_hiding"),
+    n_ethnic_change = sum(change_type == "ethnic_changer"),
+    n_english_change = sum(change_type == "english_changer"),
     ## features (constant within father_lname × origin)
     name_len = name_len[1],
     scrab_per_char = scrab_per_char[1],

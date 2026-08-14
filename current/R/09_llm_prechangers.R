@@ -14,13 +14,13 @@ set.seed(42)
 
 dt <- fread("data/many_countries_classified.csv")
 dt <- dt[origin != "Ireland" & mismatch == FALSE &
-         change_type %in% c("no_change", "pre_hidden")]
+         change_type %in% c("no_change", "pre_changer")]
 
 ## unique (origin, surname, change_type) — one row per name per origin
 names_dt <- unique(dt[, .(origin, lname, change_type)])
 
 ## Pre-hidden: all from small origins, sample from large
-pre <- names_dt[change_type == "pre_hidden"]
+pre <- names_dt[change_type == "pre_changer"]
 small_origins <- pre[, .N, by = origin][N <= 60]$origin
 large_origins <- pre[, .N, by = origin][N > 60]$origin
 
@@ -135,7 +135,7 @@ results <- rbindlist(all_results)
 cat("Successfully classified:", nrow(results), "/", nrow(sample_dt), "names\n\n")
 
 ## Map pipeline labels to comparable terms
-results[, pipeline_label := ifelse(change_type == "pre_hidden", "english", "ethnic")]
+results[, pipeline_label := ifelse(change_type == "pre_changer", "english", "ethnic")]
 
 ## Agreement
 results[, agree := pipeline_label == llm_label |

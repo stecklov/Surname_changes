@@ -1,5 +1,5 @@
 ## 11_llm_changers.R
-## LLM validation of changer classification (ethnicity_retaining vs ethnicity_hiding)
+## LLM validation of changer classification (ethnic_changer vs english_changer)
 ## Balanced sample: ~500 hiding + ~500 retaining, unique triplets
 
 library(data.table)
@@ -13,13 +13,13 @@ set.seed(42)
 
 dt <- fread("data/many_countries_classified.csv")
 changers <- dt[origin != "Ireland" & mismatch == TRUE &
-               change_type %in% c("ethnicity_retaining", "ethnicity_hiding")]
+               change_type %in% c("ethnic_changer", "english_changer")]
 
 trips <- unique(changers[, .(origin, father_lname, lname, change_type)])
 
 ## Hiding: all from small origins, sample from large
-hide <- trips[change_type == "ethnicity_hiding"]
-ret  <- trips[change_type == "ethnicity_retaining"]
+hide <- trips[change_type == "english_changer"]
+ret  <- trips[change_type == "ethnic_changer"]
 
 cat("Unique hiding triplets:", nrow(hide), "\n")
 cat("Unique retaining triplets:", nrow(ret), "\n\n")
@@ -129,7 +129,7 @@ if (nchar(old_key) > 0) Sys.setenv(ANTHROPIC_API_KEY = old_key)
 results <- rbindlist(all_results)
 cat("Successfully classified:", nrow(results), "/", nrow(sample_dt), "cases\n\n")
 
-results[, pipeline_label := ifelse(change_type == "ethnicity_hiding", "hiding", "retaining")]
+results[, pipeline_label := ifelse(change_type == "english_changer", "hiding", "retaining")]
 
 cat("=== CROSSTAB: Pipeline vs LLM ===\n\n")
 print(table(Pipeline = results$pipeline_label, LLM = results$llm_label))

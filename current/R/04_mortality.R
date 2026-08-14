@@ -19,8 +19,8 @@ dt[change_type == "unclassified_change", name_cat := NA]  # drop Ireland changer
 
 ## drop NAs
 dt <- dt[!is.na(name_cat)]
-dt[, name_cat := factor(name_cat, levels = c("no_change", "ethnicity_retaining",
-                                              "ethnicity_hiding", "pre_hidden"))]
+dt[, name_cat := factor(name_cat, levels = c("no_change", "ethnic_changer",
+                                              "english_changer", "pre_changer"))]
 dt[, origin := factor(origin)]
 dt[, byear_f := as.factor(byear)]
 

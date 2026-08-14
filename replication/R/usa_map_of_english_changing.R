@@ -17,7 +17,7 @@ library(dplyr)
 
 dt <- fread("data/many_countries_classified.csv")
 dt <- dt[!origin %in% c("Ireland", "Netherlands") & change_type != "unclassified_change"]
-dt[, hiding := as.integer(change_type %in% c("ethnicity_hiding", "pre_hidden"))]
+dt[, hiding := as.integer(change_type %in% c("english_changer", "pre_changer"))]
 
 division_lookup <- data.table(
     state = c(

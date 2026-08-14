@@ -15,7 +15,7 @@ library(textcat)
 
 dt <- fread("data/many_countries_classified.csv")
 dt <- dt[origin != "Ireland" &
-         change_type %in% c("no_change", "pre_hidden")]
+         change_type %in% c("no_change", "pre_changer")]
 dt <- dt[!is.na(mother_lname) & nchar(mother_lname) > 2]
 
 ## ============================================================
@@ -97,10 +97,10 @@ tab <- dt[, .(
 tab_wide <- dcast(tab, origin ~ change_type, value.var = c("N", "pct_mother_english"))
 
 setnames(tab_wide, c("origin",
-                      "N_no_change", "N_pre_hidden",
-                      "pct_mother_english_no_change", "pct_mother_english_pre_hidden"))
+                      "N_no_change", "N_pre_changer",
+                      "pct_mother_english_no_change", "pct_mother_english_pre_changer"))
 
-tab_wide <- tab_wide[order(-pct_mother_english_pre_hidden)]
+tab_wide <- tab_wide[order(-pct_mother_english_pre_changer)]
 
 cat(sprintf("%-14s %7s %6s   %10s %10s\n",
             "Origin", "N_nochg", "N_pre", "Mum_eng_%_nochg", "Mum_eng_%_pre"))
@@ -109,9 +109,9 @@ for (i in seq_len(nrow(tab_wide))) {
     cat(sprintf("%-14s %7d %6d   %10.1f%% %10.1f%%\n",
                 tab_wide[i, origin],
                 tab_wide[i, N_no_change],
-                tab_wide[i, N_pre_hidden],
+                tab_wide[i, N_pre_changer],
                 tab_wide[i, pct_mother_english_no_change],
-                tab_wide[i, pct_mother_english_pre_hidden]))
+                tab_wide[i, pct_mother_english_pre_changer]))
 }
 
 ## ============================================================
@@ -125,15 +125,15 @@ dt_full <- dt_full[origin != "Ireland" & change_type != "unclassified_change"]
 main <- dt_full[, .(
     N = .N,
     no_change  = round(100 * mean(change_type == "no_change"), 1),
-    eth_retain = round(100 * mean(change_type == "ethnicity_retaining"), 1),
-    eng_chg    = round(100 * mean(change_type == "ethnicity_hiding"), 1),
-    pre_chg    = round(100 * mean(change_type == "pre_hidden"), 1)
+    eth_retain = round(100 * mean(change_type == "ethnic_changer"), 1),
+    eng_chg    = round(100 * mean(change_type == "english_changer"), 1),
+    pre_chg    = round(100 * mean(change_type == "pre_changer"), 1)
 ), by = origin]
 
 ## Compute bounds from maternal name rates
 mother_tab <- dt[, .(
     base_eng = 100 * mean(mother_english[change_type == "no_change"]),
-    pre_eng  = 100 * mean(mother_english[change_type == "pre_hidden"])
+    pre_eng  = 100 * mean(mother_english[change_type == "pre_changer"])
 ), by = origin]
 
 main <- merge(main, mother_tab, by = "origin")

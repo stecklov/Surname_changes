@@ -48,9 +48,9 @@ reclassify <- function(dt, thresh) {
         dt[origin == org & mismatch == FALSE & origin_tilde_t == org,
            change_type_t := "no_change"]
         dt[origin == org & mismatch == TRUE & origin_tilde_t == org,
-           change_type_t := "ethnicity_retaining"]
+           change_type_t := "ethnic_changer"]
         dt[origin == org & mismatch == TRUE & origin_tilde_t == "england_1851",
-           change_type_t := "ethnicity_hiding"]
+           change_type_t := "english_changer"]
 
         pre_rows <- which(dt$origin == org & dt$mismatch == FALSE &
                           dt$origin_tilde_t == "england_1851")
@@ -58,7 +58,7 @@ reclassify <- function(dt, thresh) {
             is_pre <- dt[pre_rows]$lname %in% dest_names |
                       (dt[pre_rows]$eni_origin_hat_t == "england_1851" &
                        !is.na(dt[pre_rows]$eni_origin_hat_t))
-            dt[pre_rows[is_pre],  change_type_t := "pre_hidden"]
+            dt[pre_rows[is_pre],  change_type_t := "pre_changer"]
             dt[pre_rows[!is_pre], change_type_t := "no_change"]
         }
     }
@@ -68,9 +68,9 @@ reclassify <- function(dt, thresh) {
 summarise_rates <- function(dt, label) {
     out <- dt[, .(
         N = .N,
-        pct_retaining   = 100 * mean(change_type_t == "ethnicity_retaining",
+        pct_retaining   = 100 * mean(change_type_t == "ethnic_changer",
                                      na.rm = TRUE),
-        pct_hiding_raw  = 100 * mean(change_type_t == "ethnicity_hiding",
+        pct_hiding_raw  = 100 * mean(change_type_t == "english_changer",
                                      na.rm = TRUE)
     ), by = origin]
     out[, setting := label]

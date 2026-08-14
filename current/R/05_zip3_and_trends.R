@@ -26,8 +26,8 @@ dt[, n_zip3 := .N, by = zip3]
 dt[, n_own_origin_zip3 := .N, by = .(zip3, origin)]
 dt[, origin_prop := n_own_origin_zip3 / n_zip3]
 
-## hiding indicator (hiding + pre_hidden)
-dt[, hiding := as.integer(change_type %in% c("ethnicity_hiding", "pre_hidden"))]
+## hiding indicator (hiding + pre_changer)
+dt[, hiding := as.integer(change_type %in% c("english_changer", "pre_changer"))]
 
 ## pooled model
 cat("--- Pooled model: hiding ~ origin + origin_prop ---\n")
@@ -86,7 +86,7 @@ for (i in time_rows) {
 
 ## retaining rate trends
 cat("\n--- Pooled: retaining ~ origin + year_first_application ---\n")
-dt[, retaining := as.integer(change_type == "ethnicity_retaining")]
+dt[, retaining := as.integer(change_type == "ethnic_changer")]
 m_ret <- lm(retaining ~ origin_fac + year_first_application, data = dt)
 cf <- coef(summary(m_ret))
 i <- which(rownames(cf) == "year_first_application")
@@ -245,7 +245,7 @@ library(nnet)
 
 ## 4-category outcome
 dt[, outcome := factor(change_type,
-     levels = c("no_change", "ethnicity_retaining", "pre_hidden", "ethnicity_hiding"))]
+     levels = c("no_change", "ethnic_changer", "pre_changer", "english_changer"))]
 
 ## year_bin as factor
 dt[, year_bin_fac := factor(year_bin)]
@@ -285,7 +285,7 @@ n_per_period <- dt[, .(N = .N), by = year_bin][order(year_bin)]
 
 ## --- Plotting helper ---
 plot_stacked_bar <- function(props_dt, n_dt, main_title) {
-    cats <- c("no_change", "ethnicity_retaining", "pre_hidden", "ethnicity_hiding")
+    cats <- c("no_change", "ethnic_changer", "pre_changer", "english_changer")
     cat_labels <- c("Ethnic keepers", "Ethnic changers",
                     "English (pre)changers", "English changers")
     cat_cols <- c("#2D6A2E", "#5CB85C", "#F0AD4E", "#D9534F")

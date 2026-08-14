@@ -27,7 +27,7 @@ dt[, djn := as.integer(father_lname %in% djn_names)]
 dt[, djn_share := mean(djn), by = .(origin, year_bin)]
 
 dt[, outcome := factor(change_type,
-     levels = c("no_change", "ethnicity_retaining", "pre_hidden", "ethnicity_hiding"))]
+     levels = c("no_change", "ethnic_changer", "pre_changer", "english_changer"))]
 
 ## --- Raw proportions ---
 raw <- dt[, .N, by = .(year_bin, outcome)]
@@ -70,9 +70,9 @@ both[, panel := factor(panel, levels = c("Unadjusted", "Adjusted (multinomial)")
 
 ## Category labels
 cat_map <- c(no_change = "Ethnic keepers",
-             ethnicity_retaining = "Ethnic changers",
-             pre_hidden = "English (pre)changers",
-             ethnicity_hiding = "English changers")
+             ethnic_changer = "Ethnic changers",
+             pre_changer = "English (pre)changers",
+             english_changer = "English changers")
 both[, category := factor(cat_map[as.character(outcome)],
       levels = c("Ethnic keepers", "Ethnic changers",
                  "English (pre)changers", "English changers"))]

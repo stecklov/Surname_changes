@@ -42,8 +42,8 @@ build_row <- function(org, fn, disp) {
     if (nrow(sub) == 0) return(NULL)
 
     n_keep <- sum(sub$lname == fn)
-    n_eth  <- sum(sub$change_type == "ethnicity_retaining")
-    n_eng  <- sum(sub$change_type == "ethnicity_hiding")
+    n_eth  <- sum(sub$change_type == "ethnic_changer")
+    n_eng  <- sum(sub$change_type == "english_changer")
     denom  <- n_keep + n_eth + n_eng
     if (denom == 0) return(NULL)
 
@@ -51,9 +51,9 @@ build_row <- function(org, fn, disp) {
     pct_eth  <- round(100 * n_eth  / denom)
     pct_eng  <- round(100 * n_eng  / denom)
 
-    eth_tab <- sub[change_type == "ethnicity_retaining",
+    eth_tab <- sub[change_type == "ethnic_changer",
                    .N, by = lname][order(-N)]
-    eng_tab <- sub[change_type == "ethnicity_hiding",
+    eng_tab <- sub[change_type == "english_changer",
                    .N, by = lname][order(-N)]
 
     keep_str <- sprintf("\\textbf{%s}~(%d)", disp, n_keep)

@@ -10,7 +10,7 @@
 ##   (3) Filter to 1st-gen immigrants from 11 selected origins
 ##       (drop Ireland; apply race-based drops from script 1).
 ##   (4) Merge change_type from many_countries_classified.csv on ssn.
-##       Build english_changer outcome. Drop pre_hidden.
+##       Build english_changer outcome. Drop pre_changer.
 ##   (5) Merge zip_ben (OASDI retirement benefits by zip5, 2005).
 ##   (6) Add cohort bin, census division FE. Save.
 ##
@@ -142,12 +142,12 @@ cat(sprintf("Unmatched to classification: %d (%.1f%%)\n",
             n_unmatched, 100 * n_unmatched / nrow(reg)))
 reg <- reg[!is.na(change_type)]
 
-## Drop pre_hidden (ambiguous: father-son names match but English-looking)
-reg <- reg[change_type != "pre_hidden"]
-cat(sprintf("After dropping pre_hidden: %d\n", nrow(reg)))
+## Drop pre_changer (ambiguous: father-son names match but English-looking)
+reg <- reg[change_type != "pre_changer"]
+cat(sprintf("After dropping pre_changer: %d\n", nrow(reg)))
 
 ## Outcome
-reg[, english_changer := as.integer(change_type == "ethnicity_hiding")]
+reg[, english_changer := as.integer(change_type == "english_changer")]
 
 cat("\n=== English-changer rate by origin ===\n")
 print(reg[, .(N = .N,

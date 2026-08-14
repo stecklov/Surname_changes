@@ -6,7 +6,7 @@ library(data.table)
 dt <- fread("data/many_countries_classified.csv")
 dt <- dt[origin != "Ireland" & change_type != "unclassified_change"]
 dt[, origin_fac := relevel(factor(origin), ref = "Netherlands")]
-dt[, hiding := as.integer(change_type %in% c("ethnicity_hiding", "pre_hidden"))]
+dt[, hiding := as.integer(change_type %in% c("english_changer", "pre_changer"))]
 dt[, year_bin := floor(year_first_application / 5) * 5]
 
 ## DJN names

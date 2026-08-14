@@ -16,16 +16,18 @@
 ## are dropped from each origin profile, so that a German SMITH is not treated
 ## as evidence that SMITH looks German. Table S4 reports how much this removes.
 ##
-## Each applicant then gets one of four change types:
-##   no_change            father and son share a surname that reads as ethnic
-##   ethnicity_retaining  surname changed, but still reads as ethnic
-##   ethnicity_hiding     surname changed to one that reads as English
-##   pre_hidden           father and son share a surname that reads as English,
-##                        so any change happened before the father's record
+## Each applicant then gets one of four change types, named as the paper
+## names them (main text, Estimation section):
+##
+##   no_change        father and son share a surname that reads as ethnic
+##   ethnic_changer   surname changed, but still reads as ethnic
+##   english_changer  surname changed to one that reads as English
+##   pre_changer      father and son share a surname that already reads as
+##                    English, so any change predates the father's record
 ##
 ## The mother's maiden name is classified the same way. It is a name the
 ## family did not choose at this point, so it serves as a check on whether
-## pre_hidden cases are genuine; 10c_ross_ratio.R uses it for the adjustment.
+## pre_changer cases are genuine; 10c_ross_ratio.R uses it for the adjustment.
 ##
 ## Input:   data/bunmd_foreign.csv, data/english_reference.csv
 ## Output:  data/many_countries_classified.csv -- adds eni, origin_hat,
@@ -287,9 +289,9 @@ for (org in classify_origins) {
     dt[origin == org & mismatch == FALSE & origin_tilde == org,
        change_type := "no_change"]
     dt[origin == org & mismatch == TRUE & origin_tilde == org,
-       change_type := "ethnicity_retaining"]
+       change_type := "ethnic_changer"]
     dt[origin == org & mismatch == TRUE & origin_tilde == "england_1851",
-       change_type := "ethnicity_hiding"]
+       change_type := "english_changer"]
 
     ## pre-hidden: unchanged but English-looking
     pre_rows <- which(dt$origin == org & dt$mismatch == FALSE &
@@ -298,7 +300,7 @@ for (org in classify_origins) {
         is_pre <- dt[pre_rows]$lname %in% dest_names |
                   (dt[pre_rows]$eni_origin_hat == "england_1851" &
                    !is.na(dt[pre_rows]$eni_origin_hat))
-        dt[pre_rows[is_pre],  change_type := "pre_hidden"]
+        dt[pre_rows[is_pre],  change_type := "pre_changer"]
         dt[pre_rows[!is_pre], change_type := "no_change"]
     }
 }
@@ -310,11 +312,11 @@ cat("\n=== Results (4-category classification) ===\n")
 tab <- dt[origin %in% classify_origins,
           .(N = .N,
             pct_unchanged = round(100 * mean(change_type == "no_change"), 1),
-            pct_prehidden = round(100 * mean(change_type == "pre_hidden"), 1),
-            pct_retaining = round(100 * mean(change_type == "ethnicity_retaining"), 1),
-            pct_hiding    = round(100 * mean(change_type == "ethnicity_hiding"), 1),
+            pct_prehidden = round(100 * mean(change_type == "pre_changer"), 1),
+            pct_retaining = round(100 * mean(change_type == "ethnic_changer"), 1),
+            pct_hiding    = round(100 * mean(change_type == "english_changer"), 1),
             pct_hiding_total = round(100 * mean(change_type %in%
-                               c("ethnicity_hiding", "pre_hidden")), 1)),
+                               c("english_changer", "pre_changer")), 1)),
           by = origin][order(-pct_hiding_total)]
 
 cat(sprintf("\n%-12s %7s %10s %8s %10s %8s %8s\n",

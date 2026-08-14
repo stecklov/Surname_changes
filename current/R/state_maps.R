@@ -3,8 +3,8 @@
 ## 6 maps: 3 outcomes × 2 (raw, origin-adjusted)
 ##
 ## Outcomes:
-##   1. English-hiding (ethnicity_hiding + pre_hidden)
-##   2. Ethnic-retaining (ethnicity_retaining)
+##   1. English-hiding (english_changer + pre_changer)
+##   2. Ethnic-retaining (ethnic_changer)
 ##   3. Any change (mismatch)
 ##
 ## Adjustment: residualize on origin FE, add back grand mean
@@ -19,8 +19,8 @@ dt <- fread("data/many_countries_classified.csv")
 dt <- dt[origin != "Ireland" & change_type != "unclassified_change"]
 
 ## outcome indicators
-dt[, hiding    := as.integer(change_type %in% c("ethnicity_hiding", "pre_hidden"))]
-dt[, retaining := as.integer(change_type == "ethnicity_retaining")]
+dt[, hiding    := as.integer(change_type %in% c("english_changer", "pre_changer"))]
+dt[, retaining := as.integer(change_type == "ethnic_changer")]
 ## mismatch already exists as 0/1
 
 ## origin factor for adjustment

@@ -43,14 +43,14 @@ fmt_pct <- function(x, d = 1) formatC(100 * x, digits = d, format = "f")
 ## ============================================================
 ## (1) Classification method breakdown: BSI vs n-gram
 ## ============================================================
-## Restricted to the mismatched-changer population (ethnicity_hiding +
-## ethnicity_retaining) -- the subset whose son's surname classification
+## Restricted to the mismatched-changer population (english_changer +
+## ethnic_changer) -- the subset whose son's surname classification
 ## actually drives the English-changer rate.  This makes the BSI% here
 ## equal to w_BSI in the validation table, so the descriptive split and
 ## the misclassification correction line up on the same denominator.
 method_tab <- dt_cls[origin %in% origins & mismatch == TRUE &
-                     change_type %in% c("ethnicity_hiding",
-                                        "ethnicity_retaining"),
+                     change_type %in% c("english_changer",
+                                        "ethnic_changer"),
                      .(n_people    = .N,
                        n_unique    = uniqueN(lname),
                        n_people_BSI = sum(!is.na(eni)),
@@ -191,10 +191,10 @@ validation_rows <- rbindlist(lapply(origins, function(org) {
 ## Observed share is rescaled to % of all father-son pairs by multiplying
 ## by the origin-specific mismatch rate m = Pr(son changes surname).
 changers <- dt_cls[origin %in% origins & mismatch == TRUE &
-                   change_type %in% c("ethnicity_hiding",
-                                      "ethnicity_retaining"),
+                   change_type %in% c("english_changer",
+                                      "ethnic_changer"),
                    .(n_changers = .N,
-                     p_obs = mean(change_type == "ethnicity_hiding"),
+                     p_obs = mean(change_type == "english_changer"),
                      w_BSI = mean(!is.na(eni))),
                    by = origin]
 

@@ -15,9 +15,9 @@
 ## DJN list (36 names) is from Chiswick (2009) / Sheskin (1998), same list
 ## used in 07_distinctive_jewish_names.R.
 ##
-## For the DJN subsample we do NOT apply the "pre_hidden" covert-changer
+## For the DJN subsample we do NOT apply the "pre_changer" covert-changer
 ## heuristic that is used for the full-population figure. Inspection of the
-## 18 pre_hidden cases among DJN-holders shows they are all matching
+## 18 pre_changer cases among DJN-holders shows they are all matching
 ## father-son pairs (GOODMAN->GOODMAN, LEVY->LEVY, etc.) where the name
 ## merely happens to overlap with the English name distribution. They
 ## represent retention, not covert change, and are treated as retainers here.
@@ -39,11 +39,11 @@ djn_names <- c("BERMAN", "CAPLAN", "COHEN", "EPSTEIN", "FELDMAN",
 djn <- dt[father_lname %in% djn_names]
 
 ## Collapse to three categories: retain / ethnic change / English change.
-## pre_hidden is folded into retain (see header comment).
+## pre_changer is folded into retain (see header comment).
 djn[, category := fcase(
-    change_type %in% c("no_change", "pre_hidden"), "retain",
-    change_type == "ethnicity_retaining",          "ethnic_change",
-    change_type == "ethnicity_hiding",             "english_change"
+    change_type %in% c("no_change", "pre_changer"), "retain",
+    change_type == "ethnic_changer",          "ethnic_change",
+    change_type == "english_changer",             "english_change"
 )]
 
 n_total <- nrow(djn)

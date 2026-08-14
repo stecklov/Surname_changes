@@ -15,7 +15,7 @@
 ##   data/many_countries_classified.csv, 11 origins (drop Ireland/Netherlands),
 ##   non-missing change_type.
 ##
-## Outcome of interest = change_type == "ethnicity_hiding"  (English-changer).
+## Outcome of interest = change_type == "english_changer"  (English-changer).
 ## The 1.5x multiplier on the hiding rate accounts for undetectable
 ## "pre-changers" (see paper Section "unobserved"); applied only where labelled.
 ##
@@ -39,8 +39,8 @@ fig <- dt[!origin %in% c("Ireland", "Netherlands") & !is.na(change_type)]
 fig[, age_first_application  := as.numeric(age_first_application)]
 fig[, year_first_application := as.numeric(year_first_application)]
 
-fig[, hiding    := as.integer(change_type == "ethnicity_hiding")]
-fig[, retaining := as.integer(change_type == "ethnicity_retaining")]
+fig[, hiding    := as.integer(change_type == "english_changer")]
+fig[, retaining := as.integer(change_type == "ethnic_changer")]
 
 cat(sprintf("\nFigure 1 sample N = %d\n", nrow(fig)))
 cat(sprintf("Overall raw English-changer rate = %.2f%% (%.2f%% adjusted x%.1f)\n",
@@ -66,16 +66,16 @@ cat("\n=== [1a] Change-type breakdown by birth cohort (5-level) ===\n")
 tab5 <- fig[, .(N = .N,
                 pct_of_sample  = round(100 * .N / nrow(fig), 2),
                 kept_unchanged = round(100 * mean(change_type == "no_change"), 1),
-                ethnic_change  = round(100 * mean(change_type == "ethnicity_retaining"), 1),
-                english_change = round(100 * mean(change_type == "ethnicity_hiding"), 2),
-                pre_hidden     = round(100 * mean(change_type == "pre_hidden"), 1)),
+                ethnic_change  = round(100 * mean(change_type == "ethnic_changer"), 1),
+                english_change = round(100 * mean(change_type == "english_changer"), 2),
+                pre_changer     = round(100 * mean(change_type == "pre_changer"), 1)),
             keyby = cohort]
 print(tab5)
 
 cat("\n=== [1b] Finer view of the small pre-1900 cells ===\n")
 tabf <- fig[, .(N = .N,
-                english_change = round(100 * mean(change_type == "ethnicity_hiding"), 2),
-                ethnic_change  = round(100 * mean(change_type == "ethnicity_retaining"), 1)),
+                english_change = round(100 * mean(change_type == "english_changer"), 2),
+                ethnic_change  = round(100 * mean(change_type == "ethnic_changer"), 1)),
             keyby = cohort_fine]
 print(tabf)
 

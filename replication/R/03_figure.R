@@ -15,9 +15,9 @@ cls <- dt[!origin %in% c("Ireland", "Netherlands") & !is.na(change_type)]
 ## Compute raw rates
 tab <- cls[, .(
     N = .N,
-    pct_retaining  = 100 * mean(change_type == "ethnicity_retaining"),
-    pct_hiding_raw = 100 * mean(change_type == "ethnicity_hiding"),
-    pct_prehidden  = 100 * mean(change_type == "pre_hidden")
+    pct_retaining  = 100 * mean(change_type == "ethnic_changer"),
+    pct_hiding_raw = 100 * mean(change_type == "english_changer"),
+    pct_prehidden  = 100 * mean(change_type == "pre_changer")
 ), by = origin]
 
 ## Adjusted English-changer rate = raw hiding rate * 1.5
