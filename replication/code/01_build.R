@@ -104,7 +104,7 @@ n3_nozip <- nrow(bunmd)
 ## sides of the ZIP requirement, for the selection check in Table S2.
 zipmiss <- bunmd[bpl >= FOREIGN_BPL_MIN]
 assign_origin(zipmiss)
-zipmiss <- drop_on_race(zipmiss)
+zipmiss <- in_census_division(drop_on_race(zipmiss))
 zipmiss <- zipmiss[origin %in% ORIGINS_11,
                    .(ssn, origin, lname, father_lname, zip_missing)]
 fwrite(zipmiss, "data/derived/bunmd_zipmissing.csv")
@@ -134,9 +134,7 @@ denom[, zip5 := suppressWarnings(as.numeric(substr(zip_residence, 1, 5)))]
 denom[, zip3 := suppressWarnings(as.numeric(substr(zip_residence, 1, 3)))]
 denom <- denom[!is.na(zip3)]
 
-## NOTE: turkey_greece = FALSE reproduces the published regression sample.
-## See README, "Known inconsistency".
-assign_origin(denom, turkey_greece = FALSE)
+assign_origin(denom)
 
 zip3_shares <- denom[, .(n_zip3 = .N,
                          n_foreign = sum(bpl >= FOREIGN_BPL_MIN),
@@ -152,7 +150,7 @@ fwrite(own_counts, "data/derived/zip3_own_counts.csv")
 ## Regression base: the 11 origins, after the race exclusions. The
 ## classification merge, percentile ranks and benefit merge happen in
 ## 03_analysis.R, because the ranks are defined on the post-merge sample.
-reg_base <- drop_on_race(denom[origin %in% ORIGINS_11])
+reg_base <- in_census_division(drop_on_race(denom[origin %in% ORIGINS_11]))
 fwrite(reg_base[, .(ssn, origin, zip3, zip5, socstate, socstate_string,
                     father_lname, byear, race_first,
                     age_first_application, year_first_application)],
@@ -172,15 +170,24 @@ assign_origin(bunmd)
 bunmd[, kept := !(race_first == 2 |
                   (origin %in% c("Japan", "China") & race_first == 1))]
 
+## Panel (b) of Table S1 and the foreign-born total describe who is in the
+## data, so they count every foreign-born applicant.
 bpl_counts <- bunmd[, .(n_pre_race_drop = .N, n_post_race_drop = sum(kept)),
                     by = .(bpl_string, origin)][order(-n_pre_race_drop)]
+
+## Panel (a) describes the analysis sample, so it also applies the
+## census-division requirement.
+bunmd[, in_analysis := kept & socstate_string %in% DIVISION_LOOKUP$state]
 origin_counts <- bunmd[!is.na(origin),
-                       .(n_pre_race_drop = .N, n_post_race_drop = sum(kept)),
+                       .(n_pre_race_drop = .N,
+                         n_post_race_drop = sum(in_analysis)),
                        by = origin][order(-n_pre_race_drop)]
 
 n5_pre  <- nrow(bunmd[origin %in% ORIGINS_11])
-n5_post <- nrow(bunmd[origin %in% ORIGINS_11 & kept])
-cat(sprintf("n5 (11 origins): %d pre race drops, %d post\n", n5_pre, n5_post))
+n5_post <- nrow(bunmd[origin %in% ORIGINS_11 & in_analysis])
+n_territory <- nrow(bunmd[origin %in% ORIGINS_11 & kept & !in_analysis])
+cat(sprintf("n5 (11 origins): %d pre drops, %d in analysis (%d in territories)\n",
+            n5_pre, n5_post, n_territory))
 
 fwrite(data.table(
     stage = c("n0_raw", "n1_male", "n2_app_1936_70", "n3_complete_info",
@@ -193,8 +200,8 @@ fwrite(bpl_counts, "data/derived/bunmd_origin_counts.csv")
 ## The classification sample. Row order matters: 02_classify.R takes the
 ## origins in order of first appearance, and that order feeds the seeded
 ## subsample that builds the n-gram profiles.
-bunmd_foreign <- bunmd[kept & origin %in% ORIGINS_11]
-bunmd_foreign[, kept := NULL]
+bunmd_foreign <- bunmd[in_analysis & origin %in% ORIGINS_11]
+bunmd_foreign[, c("kept", "in_analysis") := NULL]
 fwrite(bunmd_foreign, "data/derived/bunmd_foreign.csv")
 cat(sprintf("Wrote data/derived/bunmd_foreign.csv: %d applicants, %d origins\n",
             nrow(bunmd_foreign), uniqueN(bunmd_foreign$origin)))
@@ -236,7 +243,7 @@ panel_b <- merge(panel_b, bpl_counts[, .(bpl_string, N = n_post_race_drop)],
                  by = "bpl_string", sort = FALSE)[order(-N)]
 
 total_foreign <- sum(bpl_counts$n_post_race_drop)
-other_N    <- total_foreign - subtotal_a - sum(panel_b$N)
+other_N    <- total_foreign - subtotal_a - sum(panel_b$N) - n_territory
 subtotal_b <- total_foreign - subtotal_a
 
 tex <- c(
@@ -259,6 +266,12 @@ tex <- c(
     "\\midrule",
     paste0(panel_b$bpl_string, " & ", fmt_int(panel_b$N), " & ",
            panel_b$reason, " \\\\"),
+    ## These are from the 11 analysis origins but applied outside the 50
+    ## states and DC, so they get their own row rather than being folded
+    ## silently into "Other" and leaving the panels not adding up.
+    paste0("\\quad \\textit{of the 11 origins, applied from a US territory} & ",
+           fmt_int(n_territory),
+           " & No census division \\\\"),
     paste0("Other foreign-born & ", fmt_int(other_N),
            " & Remaining smaller national-origin groups \\\\"),
     "[2pt]",

@@ -5,8 +5,8 @@
 ##   Figure 1  stacked bars of change type by origin
 ##   Figure 2  English-changing rate by census division
 ##   Figure 3  regression estimates, plotted
-##   Table S10 the main regression
-##   Table S11 the same regression fit within each origin
+##   Table S11 the main regression
+##   Table S12 the same regression fit within each origin
 ##   plus the console figures for the Distinctive Jewish Name passage
 ##
 ## Reads:  data/derived/many_countries_classified.csv, reg_sample_base.csv,
@@ -16,7 +16,8 @@
 ##         output/figures/many_countries_bar.pdf
 ##         output/figures/usa_map_of_english_changing.pdf
 ##         output/figures/fig_bunmd_regression_v2.pdf
-##         output/tables/tab_bunmd_regression.tex, tab_bunmd_by_origin.tex
+##         output/tables/tab_bunmd_regression.tex, tab_bunmd_by_origin.tex,
+##         tab_djn_by_origin.tex
 
 library(data.table)
 library(fixest)
@@ -108,8 +109,7 @@ cat("Wrote output/figures/many_countries_bar.pdf\n")
 geo <- merge(cls, DIVISION_LOOKUP, by.x = "socstate_string", by.y = "state",
              all.x = TRUE)
 geo[, hiding := as.integer(change_type %in% c("english_changer", "pre_changer"))]
-div_rates <- geo[!is.na(census_division),
-                 .(rate = 100 * mean(hiding), N = .N), by = census_division]
+div_rates <- geo[, .(rate = 100 * mean(hiding), N = .N), by = census_division]
 setnames(div_rates, "census_division", "division")
 
 ## State polygons, Albers projection, contiguous states only.
@@ -164,7 +164,7 @@ print(div_rates[order(-rate)])
 ## ============================================================
 ## Distinctive Jewish Names
 ## ============================================================
-## Console figures for the DJN passage in the main text and SI Table S13.
+## Console figures for the DJN passage in the main text and SI Table S10.
 ##
 ## For this subsample we do NOT apply the pre_changer heuristic used for the
 ## full population. Inspection of the pre_changer cases among DJN holders
@@ -188,12 +188,49 @@ X <- get_pct("retain"); Y <- get_pct("ethnic_change"); Z <- get_pct("english_cha
 cat(sprintf("X (retain) = %.1f%%   Y (ethnic change) = %.1f%%   Z (English change) = %.1f%%\n",
             X, Y, Z))
 
+djn_by_origin <- djn[, .(N = .N,
+                         pct_retain  = 100 * mean(category == "retain"),
+                         pct_ethnic  = 100 * mean(category == "ethnic_change"),
+                         pct_english = 100 * mean(category == "english_change")),
+                     by = origin][order(-N)]
 cat("\n--- DJN holders by origin ---\n")
-print(djn[, .(N = .N,
-              pct_retain  = round(100 * mean(category == "retain"), 1),
-              pct_ethnic  = round(100 * mean(category == "ethnic_change"), 1),
-              pct_english = round(100 * mean(category == "english_change"), 1)),
-          by = origin][order(-N)])
+print(djn_by_origin)
+
+## ---- Table S10 -------------------------------------------------------
+## Origins with fewer than 20 DJN-father applicants are too small to report a
+## breakdown for, so they are omitted from the rows but kept in the pooled
+## total. The caption names whichever origins that turns out to be.
+MIN_DJN_N <- 20
+shown   <- djn_by_origin[N >= MIN_DJN_N]
+omitted <- djn_by_origin[N < MIN_DJN_N]$origin
+
+writeLines(c(
+"\\begin{table}[!htbp]",
+"\\centering",
+"\\small",
+paste0("\\caption{Outcome breakdown for immigrants with a DJN father, by ",
+       "country of birth. ``Retain'' includes a small number of father--son ",
+       "pairs where the son's surname happens to overlap with the English ",
+       "name distribution but the surname itself is unchanged (e.g., ",
+       "GOODMAN$\\to$GOODMAN); these are father-name retainers, not covert ",
+       sprintf("changers. Rows below $N = %d$ (%s) are omitted from the table ",
+               MIN_DJN_N, paste(omitted, collapse = ", ")),
+       "but are included in the pooled total.}"),
+"\\label{tab:djn_by_origin}",
+"\\begin{tabular}{lrrrr}",
+"\\toprule",
+"Country of birth & $N$ & \\% retain & \\% ethnic change & \\% English change \\\\",
+"\\midrule",
+sprintf("%-8s & %3s & %4.1f & %4.1f & %4.1f \\\\",
+        shown$origin, fmt_int(shown$N), shown$pct_retain,
+        shown$pct_ethnic, shown$pct_english),
+"\\midrule",
+sprintf("Pooled total & %s & %.1f & %.1f & %.1f \\\\",
+        fmt_int_tex(nrow(djn)), X, Y, Z),
+"\\bottomrule",
+"\\end{tabular}",
+"\\end{table}"), "output/tables/tab_djn_by_origin.tex")
+cat("Wrote output/tables/tab_djn_by_origin.tex\n")
 
 cat("\n--- Top destination names among DJN changers ---\n")
 print(djn[category == "ethnic_change",  .N, by = lname][order(-N)][1:15])
@@ -289,7 +326,7 @@ print(reg[, .(N = .N, pct_english = round(100 * mean(english_changer), 1)),
           by = origin][order(pct_english)])
 
 ## ============================================================
-## Table S10 and Figure 3: the main regression
+## Table S11 and Figure 3: the main regression
 ## ============================================================
 ## A linear probability model with census-division fixed effects and standard
 ## errors clustered by zip3. Each covariate maps onto one term of the
@@ -299,14 +336,9 @@ print(reg[, .(N = .N, pct_english = round(100 * mean(english_changer), 1)),
 ##   Co-ethnic share (%-ile) ~ B        identity value of belonging
 ##   Father's name Scrabble  ~ c        net transaction cost
 
-## The 86 applicants in territories -- Puerto Rico, Guam, American Samoa, the
-## US Virgin Islands -- match no census division. The published estimates keep
-## them as their own fixed-effect group rather than dropping them: the old
-## pipeline wrote the file above and read it back, and the empty division field
-## returned as "" rather than NA, which feols treats as a level. Kept
-## explicitly so the published N of 169,819 reproduces. See README,
-## "Known inconsistencies".
-reg[is.na(census_division), census_division := ""]
+## Every applicant has a census division: 01_build.R restricted the sample to
+## the 50 states and DC.
+stopifnot(!anyNA(reg$census_division))
 
 reg[, origin := factor(origin, levels = ORIGINS_11)]
 reg[, app_bin5 := factor(as.character(app_bin5),
@@ -506,7 +538,7 @@ cat(sprintf("Scrabble Q1=%g, Q3=%g, IQR=%g; IQR effect = %.3f pp\n",
             100 * scenarios[1, coef]))
 
 ## ============================================================
-## Table S11: the same regression within each origin
+## Table S12: the same regression within each origin
 ## ============================================================
 ## etable() lays models out as columns, which would be eleven columns wide,
 ## so the rows are assembled by hand. Cohort and geography are absorbed as

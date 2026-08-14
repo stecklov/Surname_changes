@@ -22,10 +22,10 @@
 ## Writes: data/derived/many_countries_classified.csv
 ##         data/derived/ngram_profile_db.rds, eni_vectors.rds
 ##         data/derived/validation_accuracy.csv
-##         output/tables/tab_overlap.tex                 (Table S4)
-##         output/tables/tab_classification_methods.tex  (Table S5)
-##         output/tables/tab_validation.tex              (Table S6)
-##         output/tables/tab_misclass_examples.tex       (Table S7)
+##         output/tables/tab_overlap.tex                 (Table S5)
+##         output/tables/tab_classification_methods.tex  (Table S6)
+##         output/tables/tab_validation.tex              (Table S7)
+##         output/tables/tab_misclass_examples.tex       (Table S8)
 
 library(data.table)
 library(textcat)
@@ -95,7 +95,7 @@ overlap <- rbindlist(overlap)
 full_db <- textcat_profile_db(unlist(profile_texts))
 saveRDS(full_db, "data/derived/ngram_profile_db.rds")
 
-## Table S4
+## Table S5
 ov <- overlap[order(pct)]
 writeLines(c(
     "\\begin{table}[h]",

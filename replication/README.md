@@ -16,8 +16,8 @@ replication/
 ├── code/
 │   ├── functions.R        Shared constants and helpers
 │   ├── 01_build.R         Raw inputs      -> analysis samples + Table S1
-│   ├── 02_classify.R      Samples         -> surname classification + S4–S7
-│   ├── 03_analysis.R      Figures 1–3, Tables S10–S11
+│   ├── 02_classify.R      Samples         -> surname classification + S6–S8
+│   ├── 03_analysis.R      Figures 1–3, Tables S10–S12
 │   └── 04_robustness.R    SI robustness and selection checks
 ├── data/
 │   ├── raw/               Inputs. Nothing in the pipeline writes here.
@@ -72,30 +72,21 @@ PNAS class and `.bst`.
 | Table 1 (main text) | static | `paper/table1.tex` |
 | Table S1 — foreign-born by birthplace | `01_build.R` | `output/tables/tab_bunmd_counts.tex` |
 | Table S2 — ZIP-missing selection check | `04_robustness.R` | `output/tables/tab_zip_missing_changers.tex` |
-| Table S3 — multiplier sensitivity | `04_robustness.R` | `output/tables/tab_robustness_multiplier.tex` |
-| Table S3b — ENI-threshold sensitivity | `04_robustness.R` | `output/tables/tab_robustness_threshold.tex` |
-| Table S4 — corpus overlap dropped | `02_classify.R` | `output/tables/tab_overlap.tex` |
-| Table S5 — BSI vs n-gram split | `02_classify.R` | `output/tables/tab_classification_methods.tex` |
-| Table S6 — held-out validation | `02_classify.R` | `output/tables/tab_validation.tex` |
-| Table S7 — misclassified examples | `02_classify.R` | `output/tables/tab_misclass_examples.tex` |
-| Table S8 — ROSS ratios | `04_robustness.R` | `output/tables/tab_ross.tex` |
-| Table S9 — ROSS-bounded rates | `04_robustness.R` | `output/tables/tab_robustness_ross_bounds.tex` |
-| Table S10 — main regression | `03_analysis.R` | `output/tables/tab_bunmd_regression.tex` |
-| Table S11 — regression by origin | `03_analysis.R` | `output/tables/tab_bunmd_by_origin.tex` |
-| S2.1 Method 1 — 33.6% arriving under 16 | `04_robustness.R` | console + `data/derived/age_at_immigration.csv` |
+| Table S3 — ROSS ratios | `04_robustness.R` | `output/tables/tab_ross.tex` |
+| Table S4 — maternal-adjusted bounds | `04_robustness.R` | `output/tables/tab_bounds.tex` |
+| Table S5 — corpus overlap dropped | hand-typed | see below |
+| Table S6 — BSI vs n-gram split | `02_classify.R` | `output/tables/tab_classification_methods.tex` |
+| Table S7 — held-out validation | `02_classify.R` | `output/tables/tab_validation.tex` |
+| Table S8 — misclassified examples | `02_classify.R` | `output/tables/tab_misclass_examples.tex` |
+| Table S9 — the 36 DJN surnames | static | in supplementary.tex |
+| Table S10 — DJN outcomes by origin | `03_analysis.R` | `output/tables/tab_djn_by_origin.tex` |
+| Table S11 — main regression | `03_analysis.R` | `output/tables/tab_bunmd_regression.tex` |
+| Table S12 — regression by origin | `03_analysis.R` | `output/tables/tab_bunmd_by_origin.tex` |
+| Table S13 — multiplier sensitivity | `04_robustness.R` | `output/tables/tab_robustness_multiplier.tex` |
+| Table S14 — ENI-threshold sensitivity | `04_robustness.R` | `output/tables/tab_robustness_threshold.tex` |
+| (not in the SI) ROSS-bounded rates | `04_robustness.R` | `output/tables/tab_robustness_ross_bounds.tex` |
+| S2.1 Method 1 — share arriving under 16 | `04_robustness.R` | console + `data/derived/age_at_immigration.csv` |
 | DJN passage — X, Y, Z | `03_analysis.R` | console + `data/derived/djn_xyz_summary.csv` |
-
-Three SI tables are typed by hand in `supplementary.tex` rather than
-`\input`ed, and the pipeline only prints their numbers:
-
-- `tab:bounds` (S12) — maternal-adjusted bounds, from `04_robustness.R`.
-  **These no longer match the pipeline**; see below.
-- `tab:djn_by_origin` (S13) — DJN outcomes by origin, from `03_analysis.R`.
-- `tab:djn_list` — the 36 DJN surnames, static, no data behind it.
-
-Two more, `tab:overlap` and `tab:bounds`, have generated counterparts under
-`output/tables/` that the SI does not read. Switching the SI to `\input` them
-would remove the drift risk.
 
 ## Rebuilding the PDFs
 
@@ -108,33 +99,46 @@ pdflatex supplementary.tex && pdflatex supplementary.tex
 Figures and tables are referenced as `../output/figures/...` and
 `../output/tables/...`.
 
-## Known inconsistencies
+## The analysis sample
 
-Three deliberate quirks are preserved so the published numbers reproduce
-exactly. Each is a candidate fix, and each changes published results.
+Two decisions define it, and both are applied in one place — `01_build.R` —
+so every downstream sample covers the same universe.
 
-**1. Turkey Greece is in Figure 1 but not in the regressions.** The origin map
-collapses the `Turkey Greece` birthplace string into Greece everywhere except
-the regression sample, which was built from a map that omitted it.
-`assign_origin(turkey_greece = FALSE)` in `01_build.R` reproduces that.
-Unifying the map would add those applicants to Tables S10–S11 and Figure 3.
+**One origin map.** `assign_origin()` in `functions.R` is the only place
+birthplace strings become origins, and it is used everywhere. An earlier
+version of the pipeline built the regression sample from a variant that
+omitted the `Turkey Greece` string, so 2,336 Greek applicants appeared in
+Figure 1 but not in Tables S11–S12 or Figure 3.
 
-**2. Territory applicants sit in an empty census-division group.** 86
-applicants in Puerto Rico, Guam, American Samoa and the US Virgin Islands
-match no census division. The old pipeline wrote `bunmd_regression_ready.csv`
-and read it back, which turned their missing division from `NA` into `""` —
-a level `feols` keeps rather than drops. `03_analysis.R` now sets that empty
-level explicitly. Dropping them instead moves the estimation sample from
-169,819 to 169,734 and flips Russia's co-ethnic-share coefficient from
-$p<0.10$ to $p<0.05$.
+**The 50 states and DC.** Census division is a regression covariate and the
+unit of Figure 2, so applicants have to be placeable in one.
+`in_census_division()` drops the 104 who applied from Puerto Rico, Guam,
+American Samoa or the US Virgin Islands. Previously they survived into the
+regression in an empty-string division group — an artefact of writing
+`bunmd_regression_ready.csv` and reading it back, which turned their `NA`
+division into `""`, a level `feols` keeps rather than drops. Table S1 gives
+them their own row so its panels still add up.
 
-**3. `tab:bounds` (S12) is stale.** The hand-typed table reports an observed
-English-changer rate of 6.9% for Austria, 3.7% for Germany and so on; the
-current pipeline gives 7.2% and 3.8%. The gap is 0.1–0.4 pp for every origin
-and predates this restructuring — the classification changed when the
-profile-subsample seed was fixed, and the table was never retyped. The
-narrative claim (both bounds fall at or below the uniform 1.5× adjustment) is
-unaffected. Letting `04_robustness.R` write the table would close this.
+## Two open editorial calls
+
+Every table the SI `\input`s is generated by the pipeline. Two loose ends are
+left, both because they need a judgement rather than a fix:
+
+**Table S5 (`tab:overlap`) is still typed by hand.** It shows five European
+origins with whole-percentage shares (Poland 4%, Russia 5%, Hungary 7%,
+Austria 10%, Germany 14%). The generated `output/tables/tab_overlap.tex`
+covers all eleven origins to one decimal and puts Germany at 12.5% rather
+than 14%. Two things to settle before swapping in the `\input`: whether the
+table should show five origins or eleven, and the sentence above it —
+"largest for Germany and Austria" holds for the five shown but not for all
+eleven, where China (22.9%) and Iran (13.5%) are larger.
+
+**`tab_robustness_ross_bounds.tex` is generated but never `\input`ed.** It
+carries `\rev{}` and `{\color{purple}}` markup, which suggests it was written
+for a revision response rather than the SI itself. Either add it to
+`supplementary.tex` or stop generating it.
+
+`tab:djn_list` (S9) is static: the 36 DJN surnames, no data behind it.
 
 ## Notes on two inputs
 

@@ -3,19 +3,20 @@
 ## Stage 4: the checks in SI Sections S2-S3, all of which ask how much the
 ## headline English-changer rate could be wrong.
 ##
-##   Table S8   ROSS ratios -- how many changers the data cannot see
-##   Table S9   bounds on the multiplier from the observed range of ratios
-##   Table S3   sensitivity to the multiplier and to the ENI threshold
+##   Table S3   ROSS ratios -- how many changers the data cannot see
+##   (unused)   bounds on the multiplier from the observed range of ratios
+##   S13, S14   sensitivity to the multiplier and to the ENI threshold
 ##   Table S2   are the records dropped for missing ZIP different?
-##   console    the maternal-maiden-name bounds behind Table S12
-##              the share arriving before age 16 behind S2.1 Method 1
+##   Table S4   maternal-adjusted bounds on the pre-changer share
+##   console    the share arriving before age 16 behind S2.1 Method 1
 ##
 ## Reads:  data/derived/many_countries_classified.csv, english_reference.csv,
 ##         bunmd_zipmissing.csv, ngram_profile_db.rds, eni_vectors.rds,
 ##         an IPUMS USA 1930 extract
 ## Writes: data/derived/ross_ratios.csv, age_at_immigration.csv,
 ##         zip_missing_changers.csv
-##         output/tables/tab_ross.tex, tab_robustness_ross_bounds.tex,
+##         output/tables/tab_ross.tex, tab_bounds.tex,
+##         tab_robustness_ross_bounds.tex,
 ##         tab_robustness_multiplier.tex, tab_robustness_threshold.tex,
 ##         tab_zip_missing_changers.tex
 
@@ -28,7 +29,7 @@ source("code/functions.R")
 cls <- fread("data/derived/many_countries_classified.csv")
 
 ## ============================================================
-## Table S8: ROSS ratios
+## Table S3: ROSS ratios
 ## ============================================================
 ## A family that changed its name before the father's record was created
 ## shows no father-son mismatch, so the observed rate understates the truth.
@@ -130,7 +131,7 @@ writeLines(c(
 cat("Wrote output/tables/tab_ross.tex\n")
 
 ## ============================================================
-## Table S3: sensitivity to the multiplier and the ENI threshold
+## Tables S13-S14: sensitivity to the multiplier and the ENI threshold
 ## ============================================================
 ## Both re-derive the change types from the ENI and n-gram scores already in
 ## the classified file; the underlying language profiles are not refitted.
@@ -179,7 +180,7 @@ writeLines(c(
     "\\end{table}"), "output/tables/tab_robustness_multiplier.tex")
 cat("Wrote output/tables/tab_robustness_multiplier.tex\n")
 
-## Table S9: rather than arbitrary multipliers, bound the uniform adjustment
+## Not in the SI: rather than arbitrary multipliers, bound the uniform adjustment
 ## by the multipliers implied by the origins with the lowest and highest
 ## maternal-adjusted ROSS ratios (multiplier = 1 + RATIO_i). This answers the
 ## objection that a single uniform 1.5x hides cross-origin heterogeneity.
@@ -326,14 +327,59 @@ main <- merge(main, mother_tab, by = "origin")
 main[, pre_low := round(pre_chg * (1 - pre_eng / 100), 1)]
 main[, excess := pmax(0, (pre_eng - base_eng) / (100 - base_eng))]
 main[, pre_high := round(pre_chg * (1 - excess), 1)]
-main <- main[order(-(eng_chg + pre_chg))]
 
-cat("\n=== Adjusted pre-changer bounds (SI Table S12) ===\n")
+cat("\n=== Adjusted pre-changer bounds ===\n")
 cat("pre_low  = pre_chg assuming all English mothers are non-ethnic births\n")
 cat("pre_high = pre_chg assuming only the excess over baseline is non-ethnic\n")
-print(main[, .(origin, no_change, eth_retain, eng_chg, pre_chg,
-               base_eng = round(base_eng, 1), pre_eng = round(pre_eng, 1),
-               pre_low, pre_high)])
+print(main[order(-eng_chg),
+           .(origin, no_change, eth_retain, eng_chg, pre_chg,
+             base_eng = round(base_eng, 1), pre_eng = round(pre_eng, 1),
+             pre_low, pre_high)])
+
+## The two ranges quoted in the SI prose, over the same seven origins the
+## bounds table below covers.
+euro <- main[origin %in% EURO_ORIGINS]
+cat(sprintf(paste0("\nMaternal English rate, %d European origins:\n",
+                   "  among non-changers          %.1f%% (%s) to %.1f%% (%s)\n",
+                   "  among unobserved candidates %.1f%% (%s) to %.1f%% (%s)\n"),
+            nrow(euro),
+            min(euro$base_eng), euro$origin[which.min(euro$base_eng)],
+            max(euro$base_eng), euro$origin[which.max(euro$base_eng)],
+            min(euro$pre_eng),  euro$origin[which.min(euro$pre_eng)],
+            max(euro$pre_eng),  euro$origin[which.max(euro$pre_eng)]))
+
+## ------------------------------------------------------------
+## Table S4: total Americanization rate under each assumption
+## ------------------------------------------------------------
+## Restricted to the seven European origins, which are the ones with curated
+## destination-surname lists above. "Observed" is the directly measured
+## English-changer rate; the two bounds add the surviving share of unobserved
+## changers; the last column is the uniform multiplier used in the main text.
+bounds <- main[origin %in% EURO_ORIGINS][order(-eng_chg)]
+bounds[, `:=`(conservative = eng_chg + pre_low,
+              generous     = eng_chg + pre_high,
+              uniform      = eng_chg * 1.5)]
+
+writeLines(c(
+    "\\begin{table}[h]",
+    "\\centering",
+    "\\caption{Total Americanization rates under alternative unobserved-changer",
+    "  assumptions, by origin.  ``Observed'' is the directly measured",
+    "  English-changer rate; ``Conservative'' and ``Generous'' are the",
+    "  maternal-adjusted bounds; ``$1.5\\times$'' is the uniform multiplier",
+    "  used in the main text.}",
+    "\\label{tab:bounds}",
+    "\\begin{tabular}{lrrrrr}",
+    "\\toprule",
+    "Origin & Observed & Unobserved (raw) & Conservative & Generous & $1.5\\times$ \\\\",
+    "\\midrule",
+    sprintf("%-7s & %4.1f\\%% & %4.1f\\%% & %4.1f\\%% & %4.1f\\%% & %4.1f\\%% \\\\",
+            bounds$origin, bounds$eng_chg, bounds$pre_chg,
+            bounds$conservative, bounds$generous, bounds$uniform),
+    "\\bottomrule",
+    "\\end{tabular}",
+    "\\end{table}"), "output/tables/tab_bounds.tex")
+cat("Wrote output/tables/tab_bounds.tex\n")
 
 ## ============================================================
 ## Age at immigration (SI S2.1, Method 1)

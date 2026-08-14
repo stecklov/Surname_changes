@@ -51,11 +51,11 @@ FOREIGN_BPL_MIN <- 15000
 ## by pattern, Austria-Hungary is assigned to Hungary, and Turkey Greece
 ## joins Greece.
 ##
-## turkey_greece = FALSE reproduces the regression sample, which was built
-## with a map that omitted the Turkey Greece string. See README (Known
-## inconsistencies) -- this is preserved deliberately so the published
-## Table S10/S11 and Figure 3 estimates reproduce.
-assign_origin <- function(dt, turkey_greece = TRUE) {
+## One map, used everywhere. An earlier version of the pipeline built the
+## regression sample from a variant that omitted the Turkey Greece string,
+## so 2,336 Greek applicants were in Figure 1 but not in Tables S10-S11 or
+## Figure 3.
+assign_origin <- function(dt) {
     dt[bpl_string == "Iran", origin := "Iran"]
     dt[bpl_string == "Egypt/United Arab Rep.", origin := "Egypt"]
     dt[bpl_string == "Italy", origin := "Italy"]
@@ -69,9 +69,16 @@ assign_origin <- function(dt, turkey_greece = TRUE) {
     dt[bpl_string == "China", origin := "China"]
     dt[bpl_string == "Ireland", origin := "Ireland"]
     dt[bpl_string == "Netherlands", origin := "Netherlands"]
-    if (turkey_greece) dt[bpl_string == "Turkey Greece", origin := "Greece"]
+    dt[bpl_string == "Turkey Greece", origin := "Greece"]
     invisible(dt)
 }
+
+## Applicants must be placeable in a census division, which is a covariate in
+## the regression and the unit of Figure 2. This keeps the 50 states and DC and
+## drops the handful who applied from Puerto Rico, Guam, American Samoa or the
+## US Virgin Islands. Applied wherever the analysis sample is defined, so every
+## downstream sample covers one universe.
+in_census_division <- function(dt) dt[socstate_string %in% DIVISION_LOOKUP$state]
 
 ## Race-based exclusions. These records are often American expatriates,
 ## missionaries and servicemen abroad rather than immigrants; their English
