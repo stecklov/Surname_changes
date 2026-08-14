@@ -26,7 +26,7 @@ replication/
 │   ├── figures/           Figures, plus the static SS-5 image
 │   └── tables/            LaTeX tables the SI \inputs
 ├── paper/                 main.tex, supplementary.tex, bib, PNAS style files
-└── sessionInfo.txt        Session the published results were produced in
+└── sessionInfo.txt        R and package versions these outputs were built with
 ```
 
 `data/raw/` is treated as immutable: the whole package can be rebuilt from
@@ -51,7 +51,7 @@ any one of them can be re-run on its own once the earlier ones have run.
 Get a free IPUMS key at <https://account.ipums.org/api_keys> and put
 `IPUMS_API_KEY=...` in `~/.Renviron`.
 
-Software: **R ≥ 4.1** (tested on 4.4) plus
+Software: **R ≥ 4.1** (tested on 4.3.3; exact package versions in `sessionInfo.txt`) plus
 
 ```
 data.table  fixest  ggplot2  patchwork  textcat  usmap  sf  dplyr  ipumsr  rvest  xml2
