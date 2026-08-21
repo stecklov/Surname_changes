@@ -1,30 +1,25 @@
-## 05_si_classifier_validation.R -- SI: is the measurement right, and how wrong
-## is it?
+## 05_si_classifier_validation.R
+## PURPOSE: SI. Measure how much of the classification each instrument does, how
+##          often the n-gram is wrong on held-out names, and correct the
+##          observed rate for that error.
+## IN:      data/derived/classified_sample.csv, bsi_by_origin.rds,
+##          english_reference.csv
+## OUT:     output/tables/tab_si_bsi_share.tex
+##          output/tables/tab_si_validation.tex
+##          output/tables/tab_si_corpus_overlap.tex
+## NOTE:    ~15s. Contains the only random draw in the package, see below.
 ##
-## Reads   data/derived/classified_sample.csv, bsi_by_origin.rds,
-##         english_reference.csv
-## Writes  output/tables/tab_si_bsi_share.tex
-##         output/tables/tab_si_validation.tex
-##         output/tables/tab_si_corpus_overlap.tex
-##
-## Second of four SI scripts (see 04 for the set). Two questions: how much of the
-## work each of the two instruments does, and how often the fallible one is
-## wrong. The answer to the second feeds a corrected rate, so this is the file
-## that says how much to trust the headline number.
-##
-## The logic throughout: BSI counts actual bearers in a large corpus, so we treat
-## it as exact. The n-gram infers from spelling, so it is the only source of
-## error. That makes the hybrid's error rate the n-gram's error rate scaled by
-## how much of the work the n-gram does.
+## BSI counts bearers in a large corpus and is treated as exact; the n-gram
+## infers from spelling and is the only source of error. The hybrid error rate is
+## therefore the n-gram error rate scaled by the share of names it decides.
 
 library(data.table)
 library(textcat)
 
 source("code/functions.R")   ## clean_last_names(), ORIGINS
 
-## The 90/10 split below is genuinely random, unlike anything in 01-03. Seeded
-## per origin inside the loop, so adding or reordering an origin cannot change
-## another origin's split.
+## The 90/10 split is seeded per origin inside the loop, so adding or reordering
+## an origin cannot change another origin's split.
 SPLIT_TEST_FRACTION <- 0.10
 
 dir.create("output/tables", recursive = TRUE, showWarnings = FALSE)
@@ -33,9 +28,9 @@ d                <- fread("data/derived/classified_sample.csv")
 bsi_by_origin    <- readRDS("data/derived/bsi_by_origin.rds")
 english_surnames <- fread("data/derived/english_reference.csv")$lname
 
-## The changers are the population that matters here: their surname
-## classification is what decides the English-changer rate. Where father and son
-## share a name, no classification was needed and none was made.
+## Changers are the relevant population: their surname classification decides
+## the English-changer rate. No classification was made where father and son
+## share a name.
 changers <- d[mismatch == TRUE]
 cat(sprintf("Changers: %s of %s applicants (%.1f%%)\n",
             format(nrow(changers), big.mark = ","),
@@ -45,9 +40,9 @@ cat(sprintf("Changers: %s of %s applicants (%.1f%%)\n",
 ## ============================================================
 ## 1. How much of the work BSI does
 ## ============================================================
-## A surname is BSI-scored if it appears in that origin's BSI vector. Reported
-## by individuals and by unique surnames, because the two differ a lot: BSI
-## covers the common names, so it reaches far more people than names.
+## A surname is BSI-scored if it appears in that origin's BSI vector. Reported by
+## individuals and by unique surnames: BSI covers the common names, so it reaches
+## more people than names.
 
 has_bsi <- function(surnames, this_origin)
     surnames %in% names(bsi_by_origin[[this_origin]])
@@ -93,17 +88,16 @@ cat("Wrote output/tables/tab_si_bsi_share.tex\n")
 ## ============================================================
 ## 2. Held-out validation of the n-gram
 ## ============================================================
-## Split unique surnames 90/10, refit the profiles on the 90%, classify the
-## held-out 10%. Unique surnames rather than people, so a common name cannot
-## appear in both training and test.
+## Unique surnames split 90/10, profiles refit on the 90%, the held-out 10%
+## classified. Unique surnames rather than people, so a common name cannot appear
+## in both training and test.
 ##
 ##   alpha = Pr(labelled English | truly origin)
 ##   beta  = Pr(labelled origin  | truly English)
 ##
-## Surnames appearing in BOTH corpora are dropped before splitting. Origin is
-## country of birth, not ancestry, so a Japan-born child of American
-## missionaries named MILLS would otherwise be "truly Japanese" ground truth and
-## inflate alpha.
+## Surnames present in both corpora are dropped before splitting. Origin is
+## country of birth, not ancestry, so a Japan-born child of American missionaries
+## named MILLS would otherwise count as truly Japanese ground truth.
 
 english_set <- unique(english_surnames)
 
@@ -114,8 +108,7 @@ split_in_two <- function(surnames, seed) {
     list(train = unique_names[!is_test], test = unique_names[is_test])
 }
 
-## The English corpus is split once and reused, so every origin is tested
-## against the same English hold-out.
+## Split once and reused, so every origin is tested against the same hold-out.
 english_split <- split_in_two(english_surnames, seed = 1)
 
 validate_one_origin <- function(this_origin) {
@@ -123,8 +116,7 @@ validate_one_origin <- function(this_origin) {
     own <- own[!is.na(own) & !(own %in% english_set)]
     own_split <- split_in_two(own, seed = 1 + match(this_origin, ORIGINS))
 
-    ## Refit on the training halves only. This is a different, smaller profile
-    ## than 02 fits -- that is the point.
+    ## Refit on the training halves only: a smaller profile than 02 fits.
     train_profiles <- textcat_profile_db(c(
         england_1851 = paste(english_split$train, collapse = " "),
         setNames(list(paste(own_split$train, collapse = " ")), this_origin)))
@@ -134,8 +126,8 @@ validate_one_origin <- function(this_origin) {
                       c(length(own_split$test), length(english_split$test)))
     predicted  <- textcat(test_names, p = train_profiles)
 
-    ## textcat returns NA when it cannot decide; those are dropped rather than
-    ## scored, so alpha and beta describe decisions actually made.
+    ## textcat returns NA when it cannot decide. Those are dropped, so alpha and
+    ## beta describe decisions actually made.
     decided <- !is.na(predicted)
     truth <- truth[decided]; predicted <- predicted[decided]
 
@@ -153,21 +145,18 @@ validation <- rbindlist(lapply(ORIGINS, validate_one_origin))
 ## ============================================================
 ## 3. Misclassification correction
 ## ============================================================
-## The n-gram's error rates apply only to the share of names it actually
-## decides, so scale them by (1 - BSI share). Then invert the observed rate:
+## The n-gram's error rates apply only to the names it decides, so they are
+## scaled by (1 - BSI share). Inverting the observed rate then gives the
+## Rogan-Gladen correction:
 ##
 ##   p_corrected = (p_observed - alpha_hybrid) / (1 - alpha_hybrid - beta_hybrid)
 ##
-## This is the Rogan-Gladen correction. alpha (origin names called English)
-## inflates the observed rate, beta (English names called origin) deflates it.
+## alpha inflates the observed rate, beta deflates it.
 ##
-## DENOMINATOR. The correction has to be applied on the population the classifier
-## actually acts on -- the CHANGERS. alpha is "given a truly-origin surname, how
-## often is it called English", and only changers ever had a surname classified.
-## Applied instead to the rate among all applicants it is nonsense: alpha_hybrid
-## for Germany is 0.117 against an all-applicant rate of 0.039, so the formula
-## returns a negative "true" rate, as though every observed changer were an
-## error. Correct among changers, then multiply back by the changer rate.
+## The correction is applied among changers, the population whose surnames were
+## classified, and then rescaled by the changer rate. Applied to the rate among
+## all applicants it returns a negative rate, because alpha_hybrid exceeds the
+## all-applicant rate.
 
 validation <- merge(validation, bsi_share[, .(origin, pct_people)], by = "origin")
 validation[, ngram_weight := 1 - pct_people / 100]
@@ -184,17 +173,12 @@ validation[, p_corr_changers := (p_obs_changers - alpha_hybrid) /
 validation[, p_corr_all := p_corr_changers * changer_rate]
 validation <- validation[order(-p_obs_all)]
 
-## A corrected share outside [0, 1] means the error rates cannot be reconciled
-## with what was observed, which would invalidate the table rather than just
-## look odd. Fail rather than print it.
+## A corrected share outside [0, 1] cannot be reconciled with what was observed.
 stopifnot(all(validation$p_corr_changers > 0 & validation$p_corr_changers < 1))
 
-## TWO CORRECTIONS, OPPOSITE DIRECTIONS. The correction here lowers the rate
-## (alpha exceeds beta for every origin, so the n-gram invents more English
-## changers than it misses), while the ROSS multiplier in 06 raises it. They are
-## separate biases -- measurement error in what we see, versus changes we cannot
-## see at all -- and they partly offset. Do not apply one and call it the net
-## adjustment, and do not stack them without saying so.
+## This correction lowers the rate, since alpha exceeds beta for every origin.
+## The ROSS multiplier in 06 raises it. The two are separate biases, measurement
+## error against unobserved change, and are not a single net adjustment.
 
 cat("\n=== Held-out n-gram error and corrected rates ===\n")
 print(validation[, .(origin,
@@ -241,8 +225,7 @@ cat("Wrote output/tables/tab_si_validation.tex\n")
 ## ============================================================
 ## 4. Examples the n-gram gets wrong
 ## ============================================================
-## Illustrative, not evidence. Printed to the console for the SI prose to quote
-## a few of, rather than tabulated.
+## Illustrative, not evidence. Printed rather than tabulated.
 
 cat("\n=== Held-out names the n-gram misreads (up to 5 each way) ===\n")
 for (this_origin in ORIGINS) {
@@ -270,14 +253,12 @@ for (this_origin in ORIGINS) {
 ## 5. Corpus overlap
 ## ============================================================
 ## Share of each origin's n-gram profile dropped for appearing in the England
-## corpus (step 3 of 02_classify_names.R). All 11 origins with denominators, so
-## a small-pool origin is not read as a heavily-Americanized one.
+## corpus (step 3 of 02_classify_names.R). Reported with denominators for all 11
+## origins, since a small pool inflates the share.
 ##
-## The high rows are three different mechanisms and should not be read as one:
-## China is largely a romanization collision (LEE), Iran and Egypt are small-pool
-## effects, and the frequently-dropped names are often authentic origin surnames
-## -- FISCHER for Germany, KISS for Hungary, KLEIN for Austria. Only the
-## German/Austrian/Hungarian rows plausibly reflect back-reported Americanization.
+## The largest shares arise from different mechanisms: romanization collisions,
+## small pools, and authentic origin surnames that are also English (FISCHER,
+## KISS, KLEIN). They are not interchangeable evidence of Americanization.
 
 overlap <- rbindlist(lapply(ORIGINS, function(this_origin) {
     own <- d[origin == this_origin, father_lname]

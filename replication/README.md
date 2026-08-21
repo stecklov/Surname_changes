@@ -1,190 +1,258 @@
-# Replication package — *Name Changes*
+# Replication package
 
-Goldstein & Stecklov. Reproduces every figure and table in the main text and
-Supplementary Information from raw inputs.
+**From Brzezinski to Brzezinski: Surname Americanization among immigrants to the
+United States, 1936–1970**
+Joshua R. Goldstein and Guy Stecklov
 
-```sh
+This package reproduces every figure, table and quoted number in the paper and
+its supplementary information from the raw sources.
+
+---
+
+## 1. Quick start
+
+```
 cd replication
-Rscript main.R          # ~3 minutes
+Rscript main.R
 ```
 
-## Layout
+`main.R` runs the eight scripts in order, writing one log per script to `logs/`.
+Total runtime is about **six minutes** on a 2023 MacBook Pro, of which roughly
+five is reading the 7 GB BUNMD file twice (once in `01`, once in `04`).
+
+Before the first run, `data/raw/bunmd_v2.csv` must be in place; see §3. Running
+`Rscript code/00_obtain_data.R` on its own checks that all four inputs are
+present and readable, and downloads the three public ones if not.
+
+To produce only the main-paper exhibits, set `SKIP_SI <- TRUE` at the top of
+`main.R`.
+
+---
+
+## 2. Contents
 
 ```
 replication/
-├── main.R                 Runs the four stages in order
+├── main.R                  run everything, in order
+├── README.md               this file
+├── LICENSE                 MIT, for the code
+├── CITATION.cff            how to cite the package
 ├── code/
-│   ├── functions.R        Shared constants and helpers
-│   ├── 01_build.R         Raw inputs      -> analysis samples + Table S1
-│   ├── 02_classify.R      Samples         -> surname classification + S6–S8
-│   ├── 03_analysis.R      Figures 1–3, Tables S10–S12
-│   └── 04_robustness.R    SI robustness and selection checks
+│   ├── functions.R         definitions used by more than one script
+│   ├── 00_obtain_data.R    acquire the four raw inputs; preflight check
+│   ├── 01_prepare_data.R   build the analysis sample and its covariates
+│   ├── 02_classify_names.R classify surnames; assign change types
+│   ├── 03_main_analysis.R  Figures 1–3, regression table, numbers.tex
+│   ├── 04_si_sample_selection.R      SI: who is excluded, and does it matter
+│   ├── 05_si_classifier_validation.R SI: classifier accuracy and correction
+│   ├── 06_si_unobserved_change.R     SI: changes that leave no mismatch
+│   └── 07_si_regression_detail.R     SI: the model within each origin
 ├── data/
-│   ├── raw/               Inputs. Nothing in the pipeline writes here.
-│   └── derived/           Everything the pipeline builds.
+│   ├── raw/                inputs (not tracked; see §3)
+│   └── derived/            written by 01 and 02 (not tracked)
 ├── output/
-│   ├── figures/           Figures, plus the static SS-5 image
-│   └── tables/            LaTeX tables the SI \inputs
-├── paper/                 main.tex, supplementary.tex, bib, PNAS style files
-└── sessionInfo.txt        R and package versions these outputs were built with
+│   ├── figures/            written by 03
+│   └── tables/             written by 03–07
+└── logs/                   written by main.R
 ```
 
-`data/raw/` is treated as immutable: the whole package can be rebuilt from
-scratch with
+Scripts are independent given their inputs: each reads what it needs from disk,
+so any one can be re-run alone. `main.R` runs each in its own R process, so no
+script can depend on objects another left behind.
 
-```sh
-rm -rf data/derived output/tables output/figures/*.pdf && Rscript main.R
-```
+---
 
-The four stages talk to each other only through files in `data/derived/`, so
-any one of them can be re-run on its own once the earlier ones have run.
+## 3. Data availability
 
-## Required inputs
+Two of the four inputs are included in this deposit; two must be downloaded.
+The split follows each provider's redistribution terms, not file size.
 
-| File | Source |
-|---|---|
-| `data/raw/bunmd_v2.csv` | Berkeley Unified Numident Mortality Database v2 (CenSoc). Request access at <https://censoc.berkeley.edu/> |
-| `data/raw/oasdi_zip05_combined_new.csv` | **Shipped.** SSA OASDI beneficiaries by 5-digit ZIP, 2005 release. Rebuild with `Rscript code/build_oasdi.R` only if you must — see the warning below. |
-| IPUMS International GB 1851 2% (`uk1851c`) | Fetched by `01_build.R` via the IPUMS API. Needs `IPUMS_API_KEY` and an approved IPUMS International project. Skipped if a `data/raw/ipumsi_*.xml` + `.dat.gz` pair carrying `NAMELAST` and `RELATE` is already present. |
-| IPUMS USA 1930 5% (`us1930b`) | Fetched by `04_robustness.R` via the IPUMS API. Skipped if a `data/raw/usa_*.xml` + `.dat.gz` pair carrying `AGE`, `BPL`, `PERWT` and either `YRIMMIG` or `YRSUSA1` is present. |
+| Input | Source | In this deposit | Why |
+|---|---|---|---|
+| `bunmd_v2.csv` | [CenSoc, Harvard Dataverse](https://doi.org/10.7910/DVN/TTWNK8) | **No** | Free and unrestricted, but the terms ask users to download from source |
+| `ipumsi_*.xml` + `.dat.gz` | IPUMS International, sample `uk1851c` | **No** | IPUMS International prohibits redistribution to third parties |
+| `usa_*.xml` + `.dat.gz` | IPUMS USA, sample `us1930b` | Yes | IPUMS USA permits publishing a subset of *sample* data for a publication |
+| `oasdi_zip05_combined_new.csv` | SSA, OASDI Beneficiaries by ZIP, 2005 | Yes | US government work, public domain |
 
-Get a free IPUMS key at <https://account.ipums.org/api_keys> and put
-`IPUMS_API_KEY=...` in `~/.Renviron`.
+So a replicator needs to obtain two files, both free: BUNMD and the GB 1851
+extract. `Rscript code/00_obtain_data.R` reports which are missing and fetches
+the IPUMS one automatically given an API key.
 
-Software: **R ≥ 4.1** (tested on 4.3.3; exact package versions in `sessionInfo.txt`) plus
+**BUNMD v2** is the Berkeley Unified Numident Mortality Database: 49,337,827
+Social Security records, 7 GB uncompressed. It is **public and free**, with no
+application or registration — download `bunmd_v2.zip` from the CenSoc dataset on
+Harvard Dataverse, <https://doi.org/10.7910/DVN/TTWNK8>. It is not shipped here
+only because the terms of use ask that users download it from source rather than
+receive a redistributed copy.
 
-```
-data.table  fixest  ggplot2  patchwork  textcat  usmap  sf  dplyr  ipumsr  rvest  xml2
-```
+Unzip it and place the CSV, or a symlink to it, at `data/raw/bunmd_v2.csv`. The
+package reads 16 of its columns; `00_obtain_data.R` verifies they are present.
 
-`sf` and `usmap` need GDAL, GEOS and PROJ (`brew install gdal geos proj` on
-macOS). Rebuilding the PDFs needs TeXLive 2022 or later; `paper/` carries the
-PNAS class and `.bst`.
+The terms of use also ask that the data be cited:
 
-## Where each exhibit comes from
+> Joshua R. Goldstein, Monica Alexander, Casey Breen, Andrea Miranda González,
+> Felipe Menares, Maria Osborne, Mallika Snyder, and Ugur Yildirim. CenSoc
+> Mortality File: Version 2.1. Berkeley: University of California, 2022.
 
-| Exhibit | Script | Output |
+**The GB 1851 extract** is IPUMS International sample `uk1851c`, the 2% national
+sample (Schuerer & Woollard), variables `NAMELAST` and `RELATE`. Household-head
+surnames are the only external definition of "English" in the analysis.
+
+It is **not** included here: IPUMS International's terms state that
+"redistribution of the data to third parties is prohibited," with no exception
+for replication. Obtaining it requires a free IPUMS account and an approved
+IPUMS International project. `00_obtain_data.R` will request the extract
+automatically given an API key in the `IPUMS_API_KEY` environment variable
+(<https://account.ipums.org/api_keys>); otherwise download it by hand into
+`data/raw/`. An extract under any extract number is recognised and reused, since
+`00` matches on variables rather than filenames.
+
+**The 1930 census extract** is IPUMS USA sample `us1930b` (5%), variables `AGE`,
+`BPL`, `YRIMMIG`, `PERWT`. Used only by `06`. It **is** included: IPUMS USA's
+terms permit publishing a subset of sample data to meet journal requirements for
+a particular publication. Note this applies to sample data only — IPUMS USA full
+count data may not be redistributed, and none is used here.
+
+**OASDI benefits by ZIP** are rebuilt from the Wayback Machine's copy of the 2005
+SSA release, one HTML table per state. `www.ssa.gov` returns HTTP 403 to scripted
+requests, which is why the archive is used. The download takes about three
+minutes and is cached, so a partial failure resumes.
+
+---
+
+## 4. Computational requirements
+
+R 4.3.3. Packages, at the versions used:
+
+| Package | Version | | Package | Version |
+|---|---|---|---|---|
+| data.table | 1.17.8 | | sf | 1.0.15 |
+| fixest | 0.12.0 | | dplyr | 1.1.4 |
+| ggplot2 | 3.5.2 | | textcat | 1.0.8 |
+| patchwork | 1.3.1 | | ipumsr | 0.9.0 |
+| usmap | 0.7.1 | | rvest | 1.0.4 |
+| usmapdata | 0.3.0 | | | |
+
+Peak memory is about 12 GB, during the BUNMD read in `01` and `04`. `logs/session_info.log`
+records the environment of the last run.
+
+Figures use `cairo_pdf`, which requires an R built with cairo support.
+
+---
+
+## 5. Exhibits, and the script that makes each
+
+### Main paper
+
+| Exhibit | File | Script |
 |---|---|---|
-| Figure 1 — change type by origin | `03_analysis.R` | `output/figures/many_countries_bar.pdf` |
-| Figure 2 — rate by census division | `03_analysis.R` | `output/figures/usa_map_of_english_changing.pdf` |
-| Figure 3 — regression estimates | `03_analysis.R` | `output/figures/fig_bunmd_regression_v2.pdf` |
-| Figure S1 — example SS-5 | static | `output/figures/example_ss5_devorkin.jpg` |
-| Table 1 (main text) | static | `paper/table1.tex` |
-| Table S1 — foreign-born by birthplace | `01_build.R` | `output/tables/tab_bunmd_counts.tex` |
-| Table S2 — ZIP-missing selection check | `04_robustness.R` | `output/tables/tab_zip_missing_changers.tex` |
-| Table S3 — ROSS ratios | `04_robustness.R` | `output/tables/tab_ross.tex` |
-| Table S4 — maternal-adjusted bounds | `04_robustness.R` | `output/tables/tab_bounds.tex` |
-| Table S5 — corpus overlap dropped | `02_classify.R` | `output/tables/tab_overlap.tex` |
-| Table S6 — BSI vs n-gram split | `02_classify.R` | `output/tables/tab_classification_methods.tex` |
-| Table S7 — held-out validation | `02_classify.R` | `output/tables/tab_validation.tex` |
-| Table S8 — misclassified examples | `02_classify.R` | `output/tables/tab_misclass_examples.tex` |
-| Table S9 — the 36 DJN surnames | static | in supplementary.tex |
-| Table S10 — DJN outcomes by origin | `03_analysis.R` | `output/tables/tab_djn_by_origin.tex` |
-| Table S11 — main regression | `03_analysis.R` | `output/tables/tab_bunmd_regression.tex` |
-| Table S12 — regression by origin | `03_analysis.R` | `output/tables/tab_bunmd_by_origin.tex` |
-| Table S13 — multiplier sensitivity | `04_robustness.R` | `output/tables/tab_robustness_multiplier.tex` |
-| Table S14 — ENI-threshold sensitivity | `04_robustness.R` | `output/tables/tab_robustness_threshold.tex` |
-| (not in the SI) ROSS-bounded rates | `04_robustness.R` | `output/tables/tab_robustness_ross_bounds.tex` |
-| S2.1 Method 1 — share arriving under 16 | `04_robustness.R` | console + `data/derived/age_at_immigration.csv` |
-| DJN passage — X, Y, Z | `03_analysis.R` | console + `data/derived/djn_xyz_summary.csv` |
+| Figure 1, change type by origin | `output/figures/fig1_change_type_by_origin.pdf` | `03` |
+| Figure 2, rate by census division | `output/figures/fig2_map_by_division.pdf` | `03` |
+| Figure 3, regression estimates | `output/figures/fig3_regression.pdf` | `03` |
+| Regression table | `output/tables/tab_regression.tex` | `03` |
+| Numbers quoted in the text | `output/tables/numbers.tex` | `03` |
 
-## Rebuilding the PDFs
+Table 1 (illustrative name changes) has no data behind it and is written by hand.
 
-```sh
-cd paper
-pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
-pdflatex supplementary.tex && pdflatex supplementary.tex
-```
+`numbers.tex` is a set of `\newcommand` macros — sample size, division rates,
+the DJN shares, the Scrabble interquartile effect — so the prose cites the
+pipeline rather than a typed figure.
 
-Figures and tables are referenced as `../output/figures/...` and
-`../output/tables/...`.
+### Supplementary information
 
-## The analysis sample
+| Exhibit | File | Script |
+|---|---|---|
+| Applicants by country of birth | `tab_si_origins.tex` | `04` |
+| ZIP-missing comparison | `tab_si_zip_missing.tex` | `04` |
+| Rate by birth cohort | `tab_si_birth_cohort.tex` | `04` |
+| BSI vs *n*-gram share | `tab_si_bsi_share.tex` | `05` |
+| Held-out error and corrected rate | `tab_si_validation.tex` | `05` |
+| Corpus overlap | `tab_si_corpus_overlap.tex` | `05` |
+| ROSS ratios | `tab_si_ross.tex` | `06` |
+| ROSS bounds | `tab_si_ross_bounds.tex` | `06` |
+| Sensitivity to the BSI cutoff | `tab_si_bsi_cutoff.tex` | `06` |
+| The model within each origin | `tab_si_by_origin.tex` | `07` |
 
-Two decisions define it, and both are applied in one place — `01_build.R` —
-so every downstream sample covers the same universe.
+Each SI script answers one objection to the main result: `04` the sample, `05`
+the measurement, `06` unobserved change, `07` the specification. None feeds the
+main paper.
 
-**One origin map.** `assign_origin()` in `functions.R` is the only place
-birthplace strings become origins, and it is used everywhere. An earlier
-version of the pipeline built the regression sample from a variant that
-omitted the `Turkey Greece` string, so 2,336 Greek applicants appeared in
-Figure 1 but not in Tables S11–S12 or Figure 3.
+---
 
-**The 50 states and DC.** Census division is a regression covariate and the
-unit of Figure 2, so applicants have to be placeable in one.
-`in_census_division()` drops the 107 who applied from Puerto Rico, Guam,
-American Samoa or the US Virgin Islands (104 of them would have survived
-surname cleaning into the classified sample). Previously they survived into the
-regression in an empty-string division group — an artefact of writing
-`bunmd_regression_ready.csv` and reading it back, which turned their `NA`
-division into `""`, a level `feols` keeps rather than drops. Table S1 gives
-them their own row so its panels still add up.
+## 6. Method, in brief
 
-## Open items
+**Sample.** Men filing a first SS-5 between 1936 and 1970, born in one of eleven
+countries, resident at a US ZIP, applying from one of the 50 states or DC, with
+their own, their father's and their mother's surname recorded. N = 172,939.
+`data/derived/funnel.csv` records the count at every restriction.
 
-Every table the SI `\input`s is now generated by the pipeline. Two things are
-still outstanding, neither of them a code change.
+**Outcome.** A surname change is a mismatch between the applicant's surname and
+his father's, after both are cleaned identically. Each applicant gets one of
+three change types:
 
-**The prose above Table S5 needs revisiting.** The table used to show five
-European origins and the sentence introducing it says the dropped share
-"tracks the prevalence of already-Americanized families back-reporting
-English surnames in the BUNMD (largest for Germany and Austria)". The
-generated table covers all eleven origins, where China (23.0%) and Iran
-(13.5%) rank above Germany (12.7%), so that parenthetical no longer holds.
+| `change_type` | Definition |
+|---|---|
+| `no_change` | father and son share a surname |
+| `ethnic_changer` | surname changed; the new one reads as ethnic |
+| `english_changer` | surname changed; the new one reads as English |
 
-The three highest rows are also three different mechanisms, which is worth
-knowing if the passage gets rewritten. China's share is one romanization
-collision — LEE alone accounts for 532 of its 2,302 dropped tokens. Iran's
-and Egypt's are small-denominator effects: 186 of 1,379 and 138 of 2,054,
-against Germany's 1,270 of 10,000. And the most frequently excluded name is
-an authentic surname of the origin in most rows (FISCHER for Germany, KISS
-for Hungary, KLEIN for Austria, COHEN for Egypt and Russia), not an English
-one. Note that this cleaning only shapes the n-gram profiles, which are the
-fallback for rare surnames; every name of that frequency is decided by the
-ENI, which is deliberately left uncleaned.
+**Classifying a surname.** Two instruments, in order of authority. The British
+Surname Index (BSI) is a frequency ratio, `p_english / (p_english + p_origin)`,
+computed by pooling the England 1851 corpus with that origin's fathers' surnames;
+it is defined where a surname has at least five pooled bearers, with a cutoff of
+0.5. Where BSI is undefined, a character *n*-gram model trained on the same two
+corpora decides. Where neither resolves, the surname is called ethnic, which
+makes the reported rate a lower bound.
 
-**`tab_robustness_ross_bounds.tex` is generated but never `\input`ed.** It
-carries `\rev{}` and `{\color{purple}}` markup, which suggests it was written
-for a revision response rather than the SI itself. Either add it to
-`supplementary.tex` or stop generating it.
+Only mismatched cases are classified: where father and son share a surname, the
+change type is `no_change` whatever the name looks like.
 
-`tab:djn_list` (S9) is static: the 36 DJN surnames, no data behind it.
+**Unobserved change.** A family that Americanized before the father's name was
+first recorded leaves no mismatch and cannot be identified per applicant. It is
+corrected in aggregate by a single multiplier of 1.5, applied to Figures 1 and 2
+alike and never to the regression, whose outcome is the observed indicator. The
+multiplier has two independent derivations in `06`: the ROSS ratios, and the
+share of immigrants arriving before age 16 in the 1930 census.
 
-## Notes on two inputs
+**Determinism.** The package contains one random draw, the 90/10 hold-out split
+in `05`, which is seeded per origin. Nothing else samples, so `01`–`04`, `06` and
+`07` reproduce byte-identically without a seed.
 
-**The OASDI file must carry `NA`, not `Inf`.** `zip_ben` is a per-retiree
-average, so the fifteen 2005-release ZIPs with no retired beneficiaries are a
-division by zero. `is.na(Inf)` is `FALSE`, so an assembly that yields `Inf`
-keeps those ZIPs and ranks them as the highest benefits in the country,
-shifting every percentile with no visible sign of trouble. The shipped file
-handles this correctly: **39,095 rows**, md5
-`663e13c73d0d4783293a929e0878c4a9`. Its row count exceeds a ZIP-only file
-because it keeps the release's national, state and place aggregate rows, which
-match nothing and are harmless. `03_analysis.R` asserts every `zip_ben` is
-`NA` or finite.
+---
 
-**The reference corpus is built, not shipped.** `01_build.R` derives
-`data/derived/english_reference.csv` from the surnames of every household head
-in the IPUMS GB 1851 2% sample. Surnames are tokenised on whitespace, so raw
-values carrying honorifics or transcription marks (`ABBOT SR`, `ASHWORTH ?`)
-contribute several entries: 81,774 heads yield 82,095 tokens. That is
-deliberate, and reproduces the published corpus exactly; the junk tokens are
-harmless because every consumer re-cleans the corpus on read. Only the English
-side comes from outside — each origin's n-gram profile is built from the BUNMD
-fathers' surnames of that origin, so only "English" needs an external
-definition.
+## 7. Notes for a replicator
 
-## Reproducibility
+**`01` and `04` both read the raw BUNMD.** `04` has to: it accounts for
+applicants `01` excluded, who appear in no derived file. This is most of the
+runtime.
 
-Two seeds govern everything random:
+**Two samples are built in `01`.** The denominator sample (~10.7M, natives
+included) exists only to count origins within each 3-digit ZIP. The analysis
+sample is the subset from the eleven origins. Only the second is written.
 
-- `set.seed(20240617)` in `02_classify.R` — the 10,000-name cap on each
-  origin's n-gram training set. This seed fixes the classification and every
-  count derived from it. The origins are sampled in order of first appearance
-  in `bunmd_foreign.csv`, so that order is load-bearing.
-- `set.seed(123)` in `02_classify.R` — the 90/10 held-out validation split.
-  `VAL_ORIGINS` there is also load-bearing for the same reason.
+**Percentile ranks.** `own_share_percentile` is computed in `01`, because it
+ranks neighbourhoods and does not move when applicant rows are dropped. The
+ZIP-benefit rank is computed in `03`, on the rows the model actually uses.
 
-`04_robustness.R` seeds the maternal-name block explicitly. Its bounds are
-identical to one decimal place across seeds, so the seed is for exact
-repeatability rather than because the answer moves.
+**`zip_ben` and `Inf`.** `zip_ben` is `retired_benefits / retired_number`, so a
+ZIP with no retired beneficiaries gives `NaN` or `Inf`. `00` forces both to `NA`
+when building the file and `01` asserts it, because `is.na(Inf)` is `FALSE`: an
+`Inf` would clear every missing-value check and then rank as the highest benefit
+in the country.
+
+**One IPUMS extract per collection.** `02` and `06` take
+`Sys.glob("data/raw/ipumsi_*.xml")[1]`, so two extracts of the same collection in
+`data/raw/` means whichever sorts first is used. `00`'s preflight reports this.
+
+**Expected console counts** are given as trailing comments in `01`, so a
+replicator can confirm each filter before the run finishes.
+
+---
+
+## 8. License and citation
+
+Code in this package is released under the MIT License; see `LICENSE`. The data
+are governed by the terms of their respective providers; see §3, which includes
+the citation CenSoc asks for.
+
+`CITATION.cff` gives the citation for the package itself.

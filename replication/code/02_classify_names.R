@@ -1,52 +1,43 @@
-## 02_classify_names.R -- classify each surname as English or ethnic, and from
-## that assign each applicant a change type.
+## 02_classify_names.R
+## PURPOSE: classify each surname as English or ethnic, and assign a change type.
+## IN:      data/derived/analysis_sample.csv, data/raw/ipumsi_*.xml
+## OUT:     data/derived/classified_sample.csv
+##          data/derived/english_reference.csv  (cleaned English corpus)
+##          data/derived/bsi_by_origin.rds      (BSI, per origin)
+##          data/derived/ngram_profiles.rds     (n-gram profiles)
+## NOTE:    ~30s. No random draws, so no seed.
 ##
-## Reads   data/derived/analysis_sample.csv
-##         data/raw/ipumsi_00021.*                IPUMS GB 1851, English corpus
-## Writes  data/derived/classified_sample.csv     analysis sample + change_type
-##         data/derived/english_reference.csv     the cleaned English corpus
-##         data/derived/bsi_by_origin.rds         the BSI, per origin
-##         data/derived/ngram_profiles.rds        the n-gram profiles
+## Two instruments decide whether a surname looks like the applicant's
+## birthplace or like England: the British Surname Index (BSI), a frequency
+## lookup, where the name is common enough to count, and a character n-gram
+## model where it is not. BSI takes precedence.
 ##
-## This is the method. 01 assembles the sample; this file does the measurement.
-##
-## The question is whether a surname looks like it came from the applicant's
-## birthplace or from England. Two instruments answer it, in order of authority:
-## the British Surname Index (BSI) where the name is common enough to count, and
-## a character n-gram model where it is not.
-##
-## BSI is the paper's name for it -- see SI Section S2, which uses "BSI" rather
-## than "ENI" to avoid confusion with the Black Name Index of Fryer and Levitt.
-## Earlier code called it the ENI. One name, and it is the paper's.
+## "BSI" is the paper's term (SI Section S2); earlier drafts called it the ENI.
 
 library(data.table)
 library(textcat)
 library(ipumsr)
 
-source("code/functions.R")   ## clean_last_names(), ORIGINS
+source("code/functions.R")   # clean_last_names(), classify_surnames(), ORIGINS
 
-BSI_MIN_BEARERS <- 5     ## pooled occurrences a surname needs before BSI scores it
-BSI_CUTOFF      <- 0.5   ## above this BSI value, a surname classifies as English
+BSI_MIN_BEARERS <- 5     # pooled occurrences needed before BSI scores a surname
+BSI_CUTOFF      <- 0.5   # above this BSI value a surname classifies as English
 
 d <- fread("data/derived/analysis_sample.csv")
 stopifnot(setequal(ORIGINS, unique(d$origin)))
 
-## Loop variables below are called `this_origin`, never `origin`, because `d` has
-## a column of that name: inside any d[...] expression data.table resolves
-## `origin` to the column, so a loop variable called `origin` would silently
-## become a vector of 172,939 values instead of one country.
+## Loop variables are named `this_origin`, not `origin`: inside a d[...] call
+## data.table resolves `origin` to the column, giving a vector of 172,939 values
+## rather than one country.
 
 
 ## ============================================================
-## 1. English reference corpus, from the IPUMS GB 1851 extract
+## 1. English reference corpus, IPUMS GB 1851
 ## ============================================================
-## Household heads only, so a family contributes one surname rather than five.
-## Cleaned with the same function the sample was cleaned with, so a corpus name
-## and a sample name are comparable strings.
-##
-## Rebuilt on every run rather than cached: the corpus depends on
-## clean_last_names(), so a cached copy would go stale the moment that function
-## changed. The CSV is written for the SI scripts to read, not for this one.
+## Household heads only, so a family contributes one surname. Cleaned with the
+## same function the sample was cleaned with, so the two are comparable.
+## Rebuilt each run rather than cached, since it depends on clean_last_names().
+## The CSV is written for the SI scripts, not for this one.
 
 gb1851 <- as.data.table(read_ipums_micro(
     read_ipums_ddi(Sys.glob("data/raw/ipumsi_*.xml")[1]), verbose = FALSE))
@@ -63,11 +54,11 @@ rm(gb1851, heads)
 
 
 ## ============================================================
-## 2. Origin profiles, from BUNMD fathers' surnames
+## 2. Origin profiles, from fathers' surnames
 ## ============================================================
 ## Fathers' names are pre-migration: recorded on the son's card, before any
-## change the family made in the US. Every father name, with repeats, so a name
-## many men carry weights the profile more heavily than a rare one.
+## change made in the US. Every name is used, with repeats, so a surname many
+## men carry weights the profile more than a rare one.
 
 profile_surnames <- list(england_1851 = english_surnames)
 for (this_origin in ORIGINS) {
@@ -78,12 +69,12 @@ for (this_origin in ORIGINS) {
 ## ============================================================
 ## 3. Remove English overlap from the origin profiles
 ## ============================================================
-## A German SMITH should not teach the n-gram model that SMITH looks German.
-## The English profile itself is left alone.
+## Drops surnames also present in the England corpus, so a German SMITH does not
+## train the model that SMITH looks German. The England profile is left as is.
 ##
-## This applies to the n-gram profiles ONLY. The index in step 4 is a ratio of
-## English to origin frequencies; remove the shared names and that ratio can only
-## be 0 or 1, which collapses the index into "is this name in the 1851 list".
+## n-gram profiles only. BSI in section 4 is a ratio of English to origin
+## frequencies; removing the shared names would force it to 0 or 1 and reduce it
+## to "is this name in the 1851 list".
 
 english_surname_set <- unique(english_surnames)
 for (this_origin in ORIGINS) {
@@ -100,20 +91,16 @@ ngram_profiles <- textcat_profile_db(
 
 
 ## ============================================================
-## 4. British Surname Index (BSI), per origin
+## 4. British Surname Index, per origin
 ## ============================================================
-## Pool the English corpus with one origin's father surnames and ask, for each
-## surname, what share of its bearers are English:
+## Pools the English corpus with one origin's father surnames and takes, for each
+## surname, the share of bearers who are English:
 ##
 ##     BSI = p_english / (p_english + p_origin)
 ##
-## Proportions rather than raw counts, because the two corpora are different
-## sizes. Because BSI works from observed frequencies in a large corpus rather
-## than from spelling, the SI treats its classifications as ground truth.
-##
-## Returns a named vector: names are surnames, values run 0 (no English bearers)
-## to 1 (only English bearers). Surnames with fewer than BSI_MIN_BEARERS pooled
-## occurrences are left out and fall through to the n-gram.
+## Proportions rather than counts, because the corpora differ in size. Returns a
+## named vector, 0 (no English bearers) to 1 (only English bearers). Surnames
+## below BSI_MIN_BEARERS are omitted and fall through to the n-gram.
 
 build_bsi <- function(origin_surnames) {
     pool <- data.table(
@@ -140,11 +127,10 @@ saveRDS(bsi_by_origin, "data/derived/bsi_by_origin.rds")
 
 
 ## ============================================================
-## 5. Classify surnames
+## 5. Classify the son's surname
 ## ============================================================
-## classify_surnames() lives in functions.R, because 04 reloads these same two
-## instruments from disk to score the zip-missing records with the identical,
-## unrefitted classifier. Saving the n-gram profiles is what makes that possible.
+## classify_surnames() is in functions.R; 04 reloads both instruments from disk
+## to score held-back records with the same fitted classifier.
 
 saveRDS(ngram_profiles, "data/derived/ngram_profiles.rds")
 
@@ -152,9 +138,8 @@ classify <- function(surnames, this_origin)
     classify_surnames(surnames, this_origin, ngram_profiles, bsi_by_origin,
                       bsi_cutoff = BSI_CUTOFF)
 
-## The son's surname. Only the mismatched cases need classifying: where father
-## and son share a surname the change type is no_change whatever the name looks
-## like, so classifying it cannot change anything.
+## Only mismatched cases are classified: where father and son share a surname the
+## change type is no_change regardless of what the name looks like.
 d[, surname_class := NA_character_]
 for (this_origin in ORIGINS) {
     rows <- d[, which(origin == this_origin & mismatch)]
@@ -163,12 +148,11 @@ for (this_origin in ORIGINS) {
 
 
 ## ============================================================
-## 6. The mother's maiden name
+## 6. Classify the mother's maiden name
 ## ============================================================
-## A third name, and one the family did not choose at the moment of application,
-## so it indicates whether the family was ethnically named at all. Its only
-## consumer is the maternal adjustment to the ROSS ratios in the SI. Classified
-## with the same instruments as the son's name, for every applicant who has one.
+## A name the family did not choose at the moment of application, so it
+## indicates whether the family was ethnically named at all. Used only by the
+## ROSS maternal adjustment in 06.
 
 d[, mother_surname_class := NA_character_]
 for (this_origin in ORIGINS) {
@@ -185,13 +169,24 @@ cat(sprintf("\nMother's maiden name classified for %d of %d applicants (%.1f%%)\
 ## ============================================================
 ## 7. change_type
 ## ============================================================
-## Two observed facts in order: did the surname change, and if so what kind of
-## name did the man end up with.
+## Two observed facts, in order: whether the surname changed, and if so what kind
+## of name the applicant ended up with.
 ##
-## Concealed change -- a family that Americanized before the father's name was
-## first written down -- leaves no father-son mismatch and so is invisible here.
-## It is estimated in aggregate by the ROSS ratios in the SI, which is the only
-## place the problem is addressed.
+##                                surname_class
+##                           ethnic          english
+##                      +---------------+---------------+
+##   father == son      |           no_change           |
+##                      +---------------+---------------+
+##   father != son      | ethnic_       | english_      |
+##                      | changer       | changer       |
+##                      +---------------+---------------+
+##
+## The top row is undivided, and surname_class is NA there: a surname is not
+## classified when father and son share it, because the label would not change.
+## So no applicant is marked as having concealed a change.
+##
+## Change made before the father's name was first recorded leaves no father-son
+## mismatch and is invisible here. It is estimated in aggregate in 06.
 
 d[, change_type := "no_change"]
 d[mismatch & surname_class == "ethnic",  change_type := "ethnic_changer"]

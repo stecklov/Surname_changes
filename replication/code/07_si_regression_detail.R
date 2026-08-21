@@ -1,16 +1,9 @@
-## 07_si_regression_detail.R -- SI: does the model hold up in full and within
-## origins?
-##
-## Reads   data/derived/classified_sample.csv
-## Writes  output/tables/tab_si_by_origin.tex
-##
-## Fourth of four SI scripts (see 04 for the set). 03_main_analysis.R already
-## writes the full coefficient table, so what is left here is the within-origin
-## fits: the pooled model constrains every origin to one slope on each
-## covariate, and this file shows whether that constraint is doing any damage.
-##
-## Reads the data itself rather than depending on 03 having run. Each SI script
-## is standalone, so any one of them can be re-run alone.
+## 07_si_regression_detail.R
+## PURPOSE: SI. Fit the main specification separately within each origin, to
+##          check the pooled model's one-slope-per-covariate constraint.
+## IN:      data/derived/classified_sample.csv
+## OUT:     output/tables/tab_si_by_origin.tex
+## NOTE:    a few seconds. Standalone; does not require 03 to have run.
 
 library(data.table)
 library(fixest)
@@ -22,8 +15,7 @@ dir.create("output/tables", recursive = TRUE, showWarnings = FALSE)
 d <- fread("data/derived/classified_sample.csv")
 d[, english_changer := as.integer(change_type == "english_changer")]
 
-## Same two derived covariates as the main regression, built the same way. The
-## ZIP-benefit rank is taken over the whole sample here, matching 03.
+## The same two derived covariates as 03, built the same way.
 d[!is.na(zip_ben),
   zip_ben_percentile := rank(zip_ben, ties.method = "average") / .N]
 d[, age_decade := age_first_application / 10]
@@ -32,13 +24,9 @@ d[, age_decade := age_first_application / 10]
 ## ============================================================
 ## 1. The same regression, fit separately within each origin
 ## ============================================================
-## Origin dummies drop out (there is one origin per fit), so what is left is the
-## three continuous covariates. Cohort and division are absorbed as fixed effects
-## rather than reported: with as few as 1,280 applicants in an origin, spending
-## degrees of freedom on printing them is not worth it.
-##
-## Iran and Japan have the smallest samples, so wide intervals there are expected
-## and are not evidence against the pooled result.
+## Origin dummies drop out, leaving the three continuous covariates. Cohort and
+## division are absorbed as fixed effects rather than reported. The smallest
+## origins have around 1,300 applicants, so their intervals are wide.
 
 fit_one_origin <- function(this_origin) {
     feols(english_changer ~ age_decade + own_share_percentile + zip_ben_percentile |
@@ -49,9 +37,8 @@ fit_one_origin <- function(this_origin) {
 fits <- lapply(ORIGINS, fit_one_origin)
 names(fits) <- ORIGINS
 
-## Pull one row per origin out of each fit. coeftable() gives estimate, SE and
-## p-value per term; we want all three terms on one line, so the table reads one
-## origin per row rather than one covariate per column.
+## One row per origin rather than one column per origin, so the table reads down
+## the page. coeftable() returns estimate, SE and p-value per term.
 stars_for <- function(p)
     fcase(p < 0.001, "***", p < 0.01, "**", p < 0.05, "*", default = "")
 
@@ -77,8 +64,7 @@ print(by_origin)
 ## ============================================================
 ## 2. The table
 ## ============================================================
-## Estimate above, clustered SE below, so three covariates fit across the page
-## without the columns getting too narrow to read.
+## Estimate above, clustered SE below, so three covariates fit across the page.
 
 row_pair <- function(r) c(
     sprintf("%-12s & %s & %.3f & %s & %s & %s \\\\",
@@ -115,8 +101,7 @@ cat("Wrote output/tables/tab_si_by_origin.tex\n")
 ## ============================================================
 ## 3. Does the pooled constraint hurt?
 ## ============================================================
-## The question the table is meant to answer, stated as a count rather than left
-## to the reader: how many origins agree with the pooled sign on each covariate.
+## How many origins agree with the pooled sign on each covariate.
 
 pooled <- feols(english_changer ~ i(origin, ref = "Italy") + i(app_bin5, ref = "1936-40") +
                     age_decade + father_lname_scrabble +

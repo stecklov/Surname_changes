@@ -1,25 +1,13 @@
-## 00_obtain_data.R -- put the four raw inputs into data/raw/.
+## 00_obtain_data.R
+## PURPOSE: place the four raw inputs in data/raw/, then verify the pipeline can
+##          run. Every step is idempotent, so re-running is safe.
+## OUT:     data/raw/bunmd_v2.csv                  (manual; see section 1)
+##          data/raw/ipumsi_*.xml + .dat.gz        IPUMS International, GB 1851
+##          data/raw/usa_*.xml    + .dat.gz        IPUMS USA, 1930 5%
+##          data/raw/oasdi_zip05_combined_new.csv  SSA benefits by ZIP, 2005
+## NOTE:    <1s if all four are present; the OASDI download takes ~3 min.
 ##
-## Writes  data/raw/bunmd_v2.csv                  (manual: restricted access)
-##         data/raw/ipumsi_*.xml + .dat.gz        IPUMS International, GB 1851
-##         data/raw/usa_*.xml    + .dat.gz        IPUMS USA, 1930 5%
-##         data/raw/oasdi_zip05_combined_new.csv  SSA benefits by ZIP, 2005
-##
-## Run once. Everything after this is reproducible from data/raw/ alone, and
-## nothing else in the pipeline writes there.
-##
-## Every step is idempotent: if the file is already present it is left alone. So
-## re-running this is safe and cheap, and it doubles as a preflight check --
-## section 5 verifies that each file exists, that the globs the other scripts use
-## resolve to exactly one file, and that the columns they need are actually in it.
-##
-## Only BUNMD cannot be automated. The other three are public.
-##
-## WHO NEEDS WHAT
-##   bunmd_v2.csv   01 (builds the sample), 04 (counts who was excluded)
-##   ipumsi_*       02 (the English reference corpus)
-##   usa_*          06 (age-at-immigration bound, SI only)
-##   oasdi_*.csv    01 (the ZIP benefit covariate)
+## Used by: bunmd 01 and 04, ipumsi 02, usa 06, oasdi 01.
 
 library(data.table)
 
@@ -28,18 +16,17 @@ dir.create(RAW, recursive = TRUE, showWarnings = FALSE)
 
 
 ## ============================================================
-## 1. BUNMD v2 -- restricted, must be obtained by hand
+## 1. BUNMD v2 -- public, but downloaded by hand
 ## ============================================================
-## The Berkeley Unified Numident Mortality Database: 49,337,827 Social Security
-## records. Not redistributable, so there is nothing to download here.
-##
-## Request from CenSoc, https://censoc.berkeley.edu/, and put the file (or a
-## symlink to it) at data/raw/bunmd_v2.csv. About 7 GB.
+## Berkeley Unified Numident Mortality Database, 49,337,827 records, 7 GB.
+## Free and unrestricted: download bunmd_v2.zip from
+## https://doi.org/10.7910/DVN/TTWNK8, unzip, and place the CSV or a symlink at
+## data/raw/bunmd_v2.csv. Not fetched automatically because the terms of use ask
+## that users download it from source rather than receive a copy.
 
 BUNMD_CSV <- file.path(RAW, "bunmd_v2.csv")
 
-## The 16 columns the pipeline reads. Listed here so a reader can confirm the
-## file is the right vintage before spending four minutes discovering it is not.
+## The 16 columns the pipeline reads, checked against the header in section 5.
 BUNMD_VARS <- c("ssn", "zip_residence", "lname", "byear",
                 "socstate", "socstate_string", "sex",
                 "bpl", "bpl_string",
@@ -49,9 +36,9 @@ BUNMD_VARS <- c("ssn", "zip_residence", "lname", "byear",
 
 if (!file.exists(BUNMD_CSV)) {
     stop("Missing ", BUNMD_CSV, ".\n",
-         "  BUNMD v2 is restricted-access and cannot be downloaded here.\n",
-         "  Request it from https://censoc.berkeley.edu/ and place the csv\n",
-         "  (or a symlink) at that path, then re-run.")
+         "  BUNMD v2 is free but is not fetched automatically.\n",
+         "  Download bunmd_v2.zip from https://doi.org/10.7910/DVN/TTWNK8,\n",
+         "  unzip it, and place the csv (or a symlink) at that path.")
 }
 cat("1. BUNMD: present\n")
 
@@ -59,13 +46,10 @@ cat("1. BUNMD: present\n")
 ## ============================================================
 ## 2 and 3. The two IPUMS extracts
 ## ============================================================
-## Both use the same API: define an extract, submit it, wait, download. Needs an
-## IPUMS API key in the IPUMS_API_KEY environment variable (get one at
-## https://account.ipums.org/api_keys) and, for IPUMS International, an approved
-## project -- International is not open-access the way USA is.
-##
-## wait_for_extract() blocks until IPUMS has built the extract, which is usually
-## a few minutes but can be much longer when their queue is busy.
+## Both use the same API: define, submit, wait, download. Requires an API key in
+## IPUMS_API_KEY (https://account.ipums.org/api_keys) and, for IPUMS
+## International, an approved project. wait_for_extract() blocks until the
+## extract is built, usually a few minutes.
 
 ipums_ready <- function(prefix, required_vars) {
     for (xml in Sys.glob(file.path(RAW, paste0(prefix, "*.xml")))) {
@@ -76,9 +60,8 @@ ipums_ready <- function(prefix, required_vars) {
     NA_character_
 }
 
-## Fetch only if no local extract already carries the variables we need. Matching
-## on variables rather than filename means an extract downloaded by hand, under
-## any extract number, is recognised and reused.
+## Matching on variables rather than filename means an extract downloaded by
+## hand, under any extract number, is recognised and reused.
 fetch_ipums <- function(collection, sample, required_vars, description) {
     library(ipumsr)
     if (Sys.getenv("IPUMS_API_KEY") == "")
@@ -96,12 +79,10 @@ fetch_ipums <- function(collection, sample, required_vars, description) {
 }
 
 ## --- 2. England 1851, the reference corpus -------------------------------
-## IPUMS International sample uk1851c: the GB 1851 2% national sample (Schuerer
-## & Woollard). NAMELAST gives the surname, RELATE lets us keep household heads
-## only so a family contributes one surname rather than five.
-##
-## This is the only outside definition of "English" in the whole analysis. Every
-## English/ethnic call ultimately rests on it.
+## IPUMS International sample uk1851c, the GB 1851 2% national sample (Schuerer
+## & Woollard). NAMELAST is the surname; RELATE selects household heads, so a
+## family contributes one surname. This is the only external definition of
+## "English" in the analysis.
 GB_VARS <- c("NAMELAST", "RELATE")
 
 gb_xml <- ipums_ready("ipumsi_", GB_VARS)
@@ -113,12 +94,10 @@ if (is.na(gb_xml)) {
 cat(sprintf("2. GB 1851: %s\n", basename(gb_xml)))
 
 ## --- 3. The 1930 census, for the age-at-immigration bound ----------------
-## IPUMS USA sample us1930b (5%). Used only by 06, to bound the
-## unobserved-change multiplier from the share of immigrants who arrived as
-## children. PERWT is needed because the 5% sample must be weighted up.
-##
-## YRIMMIG is what 1930 actually asked. Some extracts serve YRSUSA1 (years in
-## the US) instead; 06 accepts either and derives one from the other.
+## IPUMS USA sample us1930b. Used only by 06, to bound the unobserved-change
+## multiplier from the share who arrived as children. PERWT weights the 5%
+## sample up. 1930 asked YRIMMIG; some extracts serve YRSUSA1 instead, and 06
+## accepts either.
 US_VARS <- c("AGE", "BPL", "YRIMMIG", "PERWT")
 
 us_xml <- ipums_ready("usa_", c("AGE", "BPL", "PERWT"))
@@ -134,21 +113,17 @@ cat(sprintf("3. 1930 census: %s\n", basename(us_xml)))
 ## 4. OASDI retirement benefits by ZIP, 2005
 ## ============================================================
 ## SSA's public release "OASDI Beneficiaries by State and ZIP Code", one HTML
-## table per state.
-##
-## www.ssa.gov sits behind Akamai and returns 403 to scripted requests even with
-## browser-like headers, so the pages come from the Wayback Machine instead,
-## which has the full 2005 release and is scriptable. Downloads are cached in
-## data/raw/oasdi_html_2005/, so a re-run after a partial failure resumes rather
-## than starting over.
+## table per state. www.ssa.gov returns 403 to scripted requests, so the pages
+## come from the Wayback Machine. Downloads are cached in
+## data/raw/oasdi_html_2005/, so a re-run resumes after a partial failure.
 
 OASDI_CSV  <- file.path(RAW, "oasdi_zip05_combined_new.csv")
 OASDI_YEAR <- 2005
 OASDI_HTML <- file.path(RAW, sprintf("oasdi_html_%d", OASDI_YEAR))
 POLITE_PAUSE <- 2   # seconds between Wayback requests
 
-## Territories are in the release and are downloaded, but every applicant who
-## applied from one is dropped in 01, so their rows are never matched.
+## Territories are downloaded, but 01 drops territorial applicants, so those
+## rows are never matched.
 OASDI_STATES <- c(
     "al","ak","az","ar","ca","co","ct","de","dc","fl","ga","hi","id","il",
     "in","ia","ks","ky","la","me","md","ma","mi","mn","ms","mo","mt","ne",
@@ -162,8 +137,7 @@ if (file.exists(OASDI_CSV)) {
     library(rvest)
     dir.create(OASDI_HTML, recursive = TRUE, showWarnings = FALSE)
 
-    ## One state's page. Retries with exponential backoff, because Wayback
-    ## rate-limits hard when asked for 56 pages in a row.
+    ## Exponential backoff: Wayback rate-limits at this volume.
     fetch_state <- function(abbr) {
         dest <- file.path(OASDI_HTML, paste0(abbr, ".html"))
         if (file.exists(dest) && file.info(dest)$size > 10000) return(dest)
@@ -190,17 +164,16 @@ if (file.exists(OASDI_CSV)) {
     cat("4. OASDI: downloading 56 state pages via the Wayback Machine...\n")
     for (abbr in OASDI_STATES) fetch_state(abbr)
 
-    ## Each page is one table with 11 columns. Only three matter downstream, but
-    ## all are kept so the file can answer a different question later.
+    ## One table per page, 11 columns. All are kept, though only zip and
+    ## zip_ben are read downstream.
     ##   (1)     "Field office and ZIP Code", a combined stub column
     ##   (2-7)   beneficiary counts: total, retired, disabled, widow, spouse, child
     ##   (8-10)  benefits paid: total, retired, widow
     ##   (11)    benefits to those aged 65+
     ## Dollar amounts are in thousands.
     ##
-    ## Row types are distinguished only by the stub: a bare 5-digit ZIP is a
-    ## record we keep; anything else is a state total or a field-office subtotal
-    ## and would double-count.
+    ## Row type is identified from the stub alone: a bare 5-digit ZIP is a
+    ## record, anything else a state total or field-office subtotal.
     COLS <- c("stub",
               "total_number", "retired_number", "disabled_number",
               "widow_number", "spouse_number", "children_number",
@@ -229,14 +202,11 @@ if (file.exists(OASDI_CSV)) {
     zips <- raw[grepl("^[0-9]{5}$", stub)]
 
     ## zip_ben: average monthly retirement benefit per retired-worker
-    ## beneficiary, in thousands of dollars. This is the only derived column, and
-    ## the one 01 reads.
+    ## beneficiary, in thousands of dollars. The only derived column.
     ##
-    ## THE TRAP. A handful of ZIPs have zero retired beneficiaries, and 0/0 in R
-    ## is NaN while n/0 is Inf. An Inf must not reach 01: is.na(Inf) is FALSE, so
-    ## it clears every missing-value check and then ranks as the highest benefit
-    ## in the country. Force the undefined cases to NA here, at the source, and
-    ## 01's guard becomes a check on this file rather than a live hazard.
+    ## A handful of ZIPs have no retired beneficiaries, giving NaN or Inf. Both
+    ## are forced to NA here: is.na(Inf) is FALSE, so an Inf would clear every
+    ## missing-value check downstream and rank as the highest benefit.
     zips[, zip_ben := retired_benefits / retired_number]
     zips[!is.finite(zip_ben), zip_ben := NA_real_]
 
@@ -251,14 +221,11 @@ if (file.exists(OASDI_CSV)) {
 ## ============================================================
 ## 5. Preflight
 ## ============================================================
-## Confirm the pipeline can actually run. Three failure modes, in the order they
-## bite:
-##
+## Three failure modes:
 ##   (a) a file is missing;
 ##   (b) a glob is ambiguous -- 02 and 06 take Sys.glob(...)[1], so two IPUMS
-##       extracts in data/raw/ means whichever sorts first silently wins;
-##   (c) the file is there but lacks a column, which otherwise surfaces four
-##       minutes into 01 as an unhelpful error about a missing object.
+##       extracts means whichever sorts first wins silently;
+##   (c) a file is present but lacks a required column.
 
 problems <- character(0)
 note <- function(...) problems <<- c(problems, sprintf(...))
@@ -275,8 +242,7 @@ for (prefix in c("ipumsi_", "usa_")) {
                  basename(xml))
 }
 
-## (c) required columns. fread(nrows = 0) reads the header only, so this is
-## instant even on the 7 GB file.
+## (c) required columns. fread(nrows = 0) reads the header only.
 missing_bunmd <- setdiff(BUNMD_VARS, names(fread(BUNMD_CSV, nrows = 0)))
 if (length(missing_bunmd))
     note("bunmd_v2.csv lacks: %s", paste(missing_bunmd, collapse = ", "))
@@ -291,9 +257,7 @@ for (check in list(list("ipumsi_", GB_VARS), list("usa_", c("AGE","BPL","PERWT")
              paste(check[[2]], collapse = ", "))
 }
 
-## The Inf guard again, on the file as it now stands. Cheap, and it is the one
-## error in this pipeline that produces plausible-looking wrong numbers rather
-## than a crash.
+## Re-check the Inf guard on the file as it stands.
 oasdi_ben <- fread(OASDI_CSV, select = "zip_ben")$zip_ben
 if (any(!is.na(oasdi_ben) & !is.finite(oasdi_ben)))
     note("oasdi zip_ben contains non-finite values; they must be NA, not Inf.")

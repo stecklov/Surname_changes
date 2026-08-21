@@ -1,28 +1,50 @@
-## main.R -- run the whole pipeline.
+## main.R
+## PURPOSE: run the whole pipeline in order, logging each script.
+## USAGE:   cd replication && Rscript main.R
+## OUT:     logs/<script>.log per script, logs/session_info.log
 ##
-##   cd replication
-##   Rscript main.R
+## Scripts are independent given their inputs, so any one can be re-run on its
+## own. 00 must have been run once to populate data/raw/.
 ##
-## Four stages, in dependency order. Each writes its outputs to
-## data/derived/, output/figures/ and output/tables/; nothing writes to
-## data/raw/, so the package can be rebuilt from scratch by deleting
-## data/derived/ and output/ and running this again.
-##
-## Expects data/raw/bunmd_v2.csv and data/raw/oasdi_zip05_combined_new.csv,
-## plus IPUMS_API_KEY in the environment if the two IPUMS extracts are not
-## already under data/raw/. See README.md.
-##
-## About 3 minutes end to end, dominated by the single pass over the 7 GB
-## BUNMD in stage 1. To re-run one stage, source it directly -- they
-## communicate only through files.
+## Set SKIP_SI to TRUE to produce only the main-paper exhibits.
 
-for (f in c("code/01_build.R",       # raw inputs  -> analysis samples
-            "code/02_classify.R",    # samples     -> surname classification
-            "code/03_analysis.R",    # Figures 1-3, Tables S10-S11
-            "code/04_robustness.R")) # SI robustness and selection checks
-{
-    cat("\n", strrep("=", 72), "\n== ", f, "\n", strrep("=", 72), "\n\n", sep = "")
-    source(f, echo = FALSE)
+SKIP_SI <- FALSE
+
+stopifnot(file.exists("code/functions.R"))   # must run from replication/
+
+dir.create("logs", showWarnings = FALSE)
+dir.create("data/derived", recursive = TRUE, showWarnings = FALSE)
+dir.create("output/figures", recursive = TRUE, showWarnings = FALSE)
+dir.create("output/tables",  recursive = TRUE, showWarnings = FALSE)
+
+SCRIPTS <- c("00_obtain_data.R",
+             "01_prepare_data.R",
+             "02_classify_names.R",
+             "03_main_analysis.R",
+             "04_si_sample_selection.R",
+             "05_si_classifier_validation.R",
+             "06_si_unobserved_change.R",
+             "07_si_regression_detail.R")
+if (SKIP_SI) SCRIPTS <- SCRIPTS[1:4]
+
+## Each script runs in a separate R process, so one script cannot leave objects
+## behind that another silently depends on.
+run_script <- function(script) {
+    log <- file.path("logs", sub("\\.R$", ".log", script))
+    cat(sprintf("%-32s ", script))
+    started <- Sys.time()
+    status <- system2("Rscript", file.path("code", script),
+                      stdout = log, stderr = log)
+    elapsed <- as.numeric(difftime(Sys.time(), started, units = "secs"))
+    if (status != 0) {
+        cat(sprintf("FAILED after %.0fs\n", elapsed))
+        stop("see ", log)
+    }
+    cat(sprintf("ok %5.0fs  -> %s\n", elapsed, log))
 }
 
-cat("\nDone. Figures and tables are under output/.\n")
+cat("\n")
+for (script in SCRIPTS) run_script(script)
+
+writeLines(capture.output(sessionInfo()), "logs/session_info.log")
+cat("\nDone. Figures in output/figures/, tables in output/tables/.\n")

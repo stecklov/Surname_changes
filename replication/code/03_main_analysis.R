@@ -1,25 +1,18 @@
-## 03_main_analysis.R -- the figures and tables of the main paper.
+## 03_main_analysis.R
+## PURPOSE: produce Figures 1-3 and the regression table for the main paper.
+## IN:      data/derived/classified_sample.csv
+## OUT:     output/figures/fig1_change_type_by_origin.pdf
+##          output/figures/fig2_map_by_division.pdf
+##          output/figures/fig3_regression.pdf
+##          output/tables/tab_regression.tex
+##          output/tables/numbers.tex          (\newcommand macros for the prose)
+## NOTE:    ~10s.
 ##
-## Reads   data/derived/classified_sample.csv
-## Writes  output/figures/fig1_change_type_by_origin.pdf
-##         output/figures/fig2_map_by_division.pdf
-##         output/figures/fig3_regression.pdf
-##         output/tables/tab_regression.tex
-##         output/tables/numbers.tex          macros for the prose
-##
-## Everything here is descriptive or one regression. If a step feels
-## complicated, it probably belongs in the SI instead.
-##
-## UNOBSERVED CHANGE. No applicant is labelled a concealed changer --
-## change_type has three values and every one is an observed fact (02). The
-## correction for changes made before the father's name was first recorded is a
-## single constant, MULTIPLIER, applied to aggregate rates. It is set close to
-## the highest origin-specific ROSS ratio (Germany, 1.55x) rather than the mean
-## (~1.30x); see resubmission/response_to_editor.tex and 06_si_unobserved_change.R.
-##
-## The multiplier scales Figure 1 and Figure 2 alike, so the two report the same
-## quantity. It never touches the regression: a ROSS ratio is a property of an
-## origin, not of a person, so there is nothing to inflate on the left-hand side.
+## MULTIPLIER adjusts aggregate rates for change made before the father's name
+## was recorded, which leaves no father-son mismatch and so cannot be observed
+## per applicant. It is applied to Figures 1 and 2 alike, so the two report the
+## same quantity, and never to the regression, whose outcome is the observed
+## indicator. Derivation is in 06_si_unobserved_change.R.
 
 library(data.table)
 library(fixest)
@@ -38,13 +31,12 @@ dir.create("output/tables",  recursive = TRUE, showWarnings = FALSE)
 
 d <- fread("data/derived/classified_sample.csv")
 
-## The outcome. An observed zero where father and son share a surname, so every
-## applicant has a value and nobody leaves the sample.
+## The outcome. An observed zero where father and son share a surname, so no
+## applicant is dropped.
 d[, english_changer := as.integer(change_type == "english_changer")]
 
-## Collect numbers quoted in the prose as we go, and write them out at the end
-## as LaTeX macros. Every stale figure in the last draft was a hand-typed number
-## the pipeline had since moved.
+## Numbers quoted in the prose are collected here and written as LaTeX macros at
+## the end, so the text cites the pipeline rather than a typed figure.
 quoted <- list()
 quote_number <- function(name, value) quoted[[name]] <<- value
 
@@ -53,8 +45,8 @@ quote_number <- function(name, value) quoted[[name]] <<- value
 ## Figure 1 -- change type by origin, stacked bars
 ## ============================================================
 ## Three segments summing to 100: non-changers, ethnic changers, and English
-## changers with the multiplier applied. Non-changers are taken as the remainder
-## so the bars close exactly.
+## changers with the multiplier applied. Non-changers are the remainder, so the
+## bars close exactly.
 
 fig1 <- d[, .(N              = .N,
               pct_ethnic     = 100 * mean(change_type == "ethnic_changer"),
@@ -69,8 +61,8 @@ COL_NONCHANGER <- "#2C6B3F"   # dark green
 COL_ETHNIC     <- "#5BA87A"   # light green
 COL_ENGLISH    <- "#C0392B"   # red
 
-## barplot() stacks the ROWS of its matrix, so the segments have to be the rows
-## and the origins the columns -- hence the transpose.
+## barplot() stacks the rows of its matrix, so segments are rows and origins
+## columns: hence the transpose.
 bars <- t(as.matrix(fig1[, .(pct_nonchanger, pct_ethnic, pct_english)]))
 label_n <- ifelse(fig1$N >= 1000, sprintf("%.1fk", fig1$N / 1000),
                   as.character(fig1$N))
@@ -84,16 +76,15 @@ at_y <- barplot(bars, horiz = TRUE, las = 1, border = NA,
                 xlab = "Percent of immigrants", xlim = c(0, 108),
                 names.arg = rep("", ncol(bars)))
 
-## Origin name and sample size as two separate left-margin labels, so the
-## origin can be black and the N grey.
+## Origin and N as two left-margin labels, so they can be coloured separately.
 mtext(fig1$origin, side = 2, at = at_y, las = 1, line = 6, adj = 0, cex = 0.9)
 mtext(paste0("(", label_n, ")"), side = 2, at = at_y, las = 1, line = 0.5,
       adj = 1, cex = 0.68, col = "grey40")
 mtext("N", side = 2, at = max(at_y) + 1.4, las = 1, line = 0.5,
       adj = 1, cex = 0.68, col = "grey40", font = 2)
 
-## Segment labels. The non-changer segment is always wide enough to hold text;
-## the ethnic segment is not, so it is labelled only where it fits.
+## The ethnic segment is not always wide enough for a label, so it is labelled
+## only where it fits.
 text(50, at_y, sprintf("%.1f%%", fig1$pct_nonchanger),
      cex = 0.6, col = "white", font = 2, adj = 1)
 wide_enough <- fig1$pct_ethnic >= 4
@@ -101,8 +92,8 @@ text((fig1$pct_nonchanger + fig1$pct_ethnic / 2)[wide_enough], at_y[wide_enough]
      sprintf("%.1f%%", fig1$pct_ethnic[wide_enough]),
      cex = 0.6, col = "white", font = 2)
 
-## The English-changer segment is too narrow for an inside label, so it goes in
-## the right margin -- it is the number readers came for.
+## The English-changer segment is too narrow for an inside label; it goes in the
+## right margin.
 mtext(sprintf("%.1f%%", fig1$pct_english), side = 4, at = at_y, las = 1,
       line = -0.3, cex = 0.7, col = COL_ENGLISH, font = 2)
 
@@ -120,27 +111,28 @@ cat("Wrote output/figures/fig1_change_type_by_origin.pdf\n")
 ## ============================================================
 ## Figure 2 -- English-changing rate by census division, map
 ## ============================================================
-## Same quantity as Figure 1's red segment, aggregated by division instead of
-## origin. Because MULTIPLIER is one constant it rescales every division
-## equally: it cannot reorder them, it only sets the level the labels print.
+## The same quantity as Figure 1's English-changer segment, aggregated by
+## division rather than origin. MULTIPLIER is one constant, so it rescales every
+## division equally and cannot change their order; it sets only the printed
+## level.
 
 div_rate <- d[, .(N = .N, rate = 100 * mean(english_changer) * MULTIPLIER),
               by = census_division]
 print(div_rate[order(-rate)])
 
-## State polygons in the Albers projection that usmap returns. Contiguous
-## states only -- the sample has no territories, and AK/HI wreck the layout.
+## State polygons, Albers projection, contiguous states only: the sample has no
+## territorial applicants, and AK/HI distort the layout.
 states <- us_map(regions = "states",
                  exclude = c("AK", "HI", "PR", "GU", "VI", "AS"))
 
-## us_map() calls its geometry column `geom`. Rename it up front so the code
-## below can say `geometry` -- otherwise it only works by accident, because
-## merge() on an sf object renames the column as a side effect.
+## us_map() names its geometry column `geom`. Renamed here so the code below can
+## rely on `geometry`; merge() on an sf object would otherwise rename it as a
+## side effect.
 names(states)[names(states) == "geom"] <- "geometry"
 st_geometry(states) <- "geometry"
 
-## us_map() gives one row per state and no division, so attach ours. `full` is
-## its state-name column, matching socstate_string.
+## One row per state and no division column, so attach ours. `full` is the
+## state-name column, matching socstate_string.
 states$census_division <- division_of[states$full]
 states$census_division[states$census_division == "Middle Atlantic"] <- "Mid-Atlantic"
 states <- merge(states, div_rate[, .(census_division, rate)],
@@ -157,14 +149,12 @@ label_xy <- st_coordinates(labels)
 labels$x <- label_xy[, 1]
 labels$y <- label_xy[, 2]
 
-## Hand nudges in projected metres, to keep each label off its division's
-## borders. Applied to centroids, so 0 means "the centroid is fine".
+## Nudges in projected metres, keeping each label clear of its division's
+## borders. Applied to centroids, so 0 leaves the centroid alone.
 ##
-## New England is the awkward one. Its states are small and its centroid sits
-## near the coast, so an inland label runs into a border whichever way it is
-## pushed -- Maine is too narrow to hold four characters at its centroid, and
-## west lands on the Vermont-Quebec line. It goes offshore instead, which needs
-## the plot widened (see OCEAN_MARGIN below) or the label falls off the edge.
+## New England's label goes offshore: its states are small and its centroid sits
+## near the coast, so an inland label collides with a border either way. This
+## requires the plot widened, see OCEAN_MARGIN below.
 nudge <- data.table(
     census_division = c("New England", "Mid-Atlantic", "East North Central",
                         "West North Central", "South Atlantic",
@@ -176,15 +166,13 @@ labels <- merge(labels, nudge, by = "census_division", all.x = TRUE)
 labels$x <- labels$x + labels$dx
 labels$y <- labels$y + labels$dy
 
-## Fill colour: linear interpolation of each division's rate onto a 256-step
-## ramp, pale for low rates and dark red for high.
+## Each division's rate interpolated onto a 256-step ramp, pale to dark red.
 ramp <- colorRampPalette(c("#FFFFCC", "#FEB24C", "#F03B20", "#BD0026"))(256)
 span <- range(states$rate, na.rm = TRUE)
 states$fill <- ramp[round(255 * (states$rate - span[1]) / diff(span)) + 1]
 
-## New England's label sits in the Atlantic, so the canvas has to reach past the
-## coastline. Without this the label is drawn at x = 2,528,626 on a plot that
-## ends at 2,523,581, and the "%" is cut off.
+## Extra canvas east of the coastline, for New England's offshore label. Without
+## it the label is drawn beyond the plot edge and clipped.
 OCEAN_MARGIN <- 350000   # projected metres of sea room on the right
 map_x <- st_bbox(states)[c("xmin", "xmax")] + c(0, OCEAN_MARGIN)
 
@@ -202,17 +190,17 @@ cat("Wrote output/figures/fig2_map_by_division.pdf\n")
 ## ============================================================
 ## The regression
 ## ============================================================
-## A linear probability model on the OBSERVED English-changer indicator. Each
-## covariate stands for one term of the framework:
+## Linear probability model on the observed English-changer indicator. Each
+## covariate maps to one term of the framework:
 ##
 ##   zip benefit percentile    w' - w   material gain from passing
 ##   Japan / China dummies     low p    visible minorities
 ##   co-ethnic share pctl      B        value of belonging
 ##   father's Scrabble score   c        day-to-day cost of the old name
 
-## Percentile-rank the ZIP benefit here rather than in 01, on the rows the model
-## actually uses. own_share_percentile already exists from 01: it ranks
-## neighbourhoods rather than people, so dropping rows does not move it.
+## Ranked here rather than in 01, on the rows the model uses.
+## own_share_percentile comes from 01: it ranks neighbourhoods, not people, so
+## dropping rows does not move it.
 d[!is.na(zip_ben),
   zip_ben_percentile := rank(zip_ben, ties.method = "average") / .N]
 
@@ -239,33 +227,26 @@ std_err  <- se(model)
 ## ============================================================
 ## Figure 3 -- the regression, plotted
 ## ============================================================
-## Panel A: one row per origin, as a difference from Italy. Panel B: what an
-## interquartile move in each continuous covariate does. Both in percentage
-## points, because a coefficient on a 0-1 indicator is not readable as-is.
-##
-## Two intervals per row: a thin 95% line and a thick 50% line. The thick bar
-## shows where the estimate most likely sits without implying the thin one is a
-## hard boundary.
+## Panel A: one row per origin, as a difference from Italy. Panel B: the effect
+## of an interquartile move in each continuous covariate. Both in percentage
+## points. Two intervals per row, a thin 95% and a thick 50%.
 
-## Italy is the reference, so it has an estimate of exactly 0 and no standard
-## error. It is kept as a visible row rather than dropped, so a reader can see
-## what the others are differences from.
+## Italy is the reference: estimate 0, no standard error. Kept as a visible row
+## so the comparison is explicit.
 panel_a <- data.table(
     origin   = ORIGINS,
     estimate = ifelse(ORIGINS == "Italy", 0, estimate[paste0("origin::", ORIGINS)]),
     std_err  = ifelse(ORIGINS == "Italy", NA_real_, std_err[paste0("origin::", ORIGINS)]))
 
-## Japan and China are the visible minorities -- low p in the framework -- so
-## they are coloured and grouped apart from the European origins.
+## Japan and China are the visible minorities, low p in the framework, so they
+## are coloured and grouped apart.
 panel_a[, group := fcase(origin == "Italy",                 "reference",
                          origin %in% c("Japan", "China"),   "Asian (low p)",
                          default =                          "European")]
 
-## Sort Europeans by effect size and hold Japan and China together below Italy,
-## so the grouping reads as deliberate rather than as two origins that happen to
-## be small. Note this puts them below the reference even though both estimates
-## are positive -- the grouping is by framework role, not by magnitude.
-## Every European effect is positive, so Italy lands just above the Asian pair.
+## Europeans sorted by effect size, with Japan and China held together below
+## Italy. The grouping is by framework role, not magnitude, so they sit below the
+## reference despite positive estimates.
 panel_a[, sort_key := fcase(group == "reference",     -1e6,
                             group == "Asian (low p)", -Inf,
                             default = estimate)]
@@ -273,7 +254,7 @@ panel_a <- panel_a[order(sort_key)]
 panel_a[, origin := factor(origin, levels = origin)]
 
 ## An interquartile move is 0.50 for a percentile rank by construction; for the
-## Scrabble score it has to be measured.
+## Scrabble score it is measured.
 scrabble_q  <- quantile(d$father_lname_scrabble, c(0.25, 0.75), na.rm = TRUE)
 scrabble_iqr <- as.numeric(diff(scrabble_q))
 
@@ -289,7 +270,7 @@ panel_b[, estimate := estimate[term] * scale]
 panel_b[, std_err  := std_err[term]  * scale]
 panel_b[, label := factor(label, levels = rev(label))]
 
-## Both panels draw the same three layers, so build them once.
+## Both panels share these layers.
 add_intervals <- function(p) {
     p + geom_vline(xintercept = 0, colour = "grey60", linewidth = 0.3) +
         geom_errorbarh(aes(xmin = estimate - 1.960 * std_err,
@@ -344,11 +325,9 @@ cat("Wrote output/figures/fig3_regression.pdf\n")
 ## ============================================================
 ## Regression table
 ## ============================================================
-## Written directly rather than by post-processing etable() output. etable gives
-## one column of "estimate (se)" strings, which then has to be split with regular
-## expressions to align on the decimal point and to add the reference rows it
-## omits. Building the rows here is longer but it is readable, and the reference
-## rows are explicit.
+## Written directly rather than by post-processing etable(), which returns one
+## column of "estimate (se)" strings and omits the reference rows. Building the
+## rows here keeps the dcolumn alignment and the reference rows explicit.
 
 stars <- function(estimate, std_err) {
     p <- 2 * pnorm(-abs(estimate / std_err))
@@ -356,7 +335,7 @@ stars <- function(estimate, std_err) {
           default = "")
 }
 
-## One LaTeX row: label, estimate with stars, clustered SE in parentheses.
+## One row: label, estimate with stars, clustered SE in parentheses.
 coef_row <- function(label, term) {
     b <- estimate[term]; s <- std_err[term]
     sprintf("%-34s & %.3f%s & (%.3f) \\\\", label, b, stars(b, s), s)
@@ -416,20 +395,20 @@ cat("Wrote output/tables/tab_regression.tex\n")
 ## ============================================================
 ## Numbers quoted in the main text
 ## ============================================================
-## Written as \newcommand macros so the prose cites them and cannot go stale.
+## Written as \newcommand macros, so the prose cites the pipeline.
 
 quote_number("SampleN",   formatC(nrow(d), format = "d", big.mark = "{,}"))
 quote_number("Multiplier", sprintf("%.1f", MULTIPLIER))
 
-## Division rates named in the text. A \newcommand name may contain letters
-## only, so strip spaces AND the hyphen in "Mid-Atlantic".
+## A \newcommand name may contain letters only, so strip spaces and the hyphen
+## in "Mid-Atlantic".
 for (div in c("New England", "Mid-Atlantic", "East South Central")) {
     quote_number(paste0("Rate", gsub("[^A-Za-z]", "", div)),
                  sprintf("%.1f", div_rate[census_division == div, rate]))
 }
 
-## Distinctive Jewish Names. Fathers holding one of the 36 DJN surnames; a
-## matching father-son pair (GOODMAN -> GOODMAN) is a retainer.
+## Fathers holding one of the 36 Distinctive Jewish Names. A matching father-son
+## pair (GOODMAN -> GOODMAN) is a retainer.
 djn <- d[father_lname %in% DJN_NAMES]
 quote_number("DjnN", formatC(nrow(djn), format = "d", big.mark = "{,}"))
 quote_number("DjnRetain",  sprintf("%.1f", 100 * mean(djn$change_type == "no_change")))

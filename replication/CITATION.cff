@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this replication package, please cite the paper."
-title: "Replication package: Name changes among 20th-century U.S. immigrants"
+title: "Replication package: From Brzezinski to Brzezinski"
 authors:
   - family-names: Goldstein
     given-names: Joshua R.
@@ -14,11 +14,11 @@ type: software
 license: MIT
 preferred-citation:
   type: article
-  title: "Name changes among 20th-century U.S. immigrants"
+  title: "From Brzezinski to Brzezinski: Surname Americanization among immigrants to the United States, 1936-1970"
   authors:
     - family-names: Goldstein
       given-names: Joshua R.
     - family-names: Stecklov
       given-names: Guy
+  journal: "Proceedings of the National Academy of Sciences"
   year: 2026
-  notes: "Submitted to PNAS."

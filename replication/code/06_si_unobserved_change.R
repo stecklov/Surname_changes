@@ -1,23 +1,19 @@
-## 06_si_unobserved_change.R -- SI: are there changes the data cannot see?
+## 06_si_unobserved_change.R
+## PURPOSE: SI. Bound the number of changers the data cannot see, because the
+##          change predates the father's record and leaves no mismatch. Two
+##          independent routes to the multiplier used in the main figures, plus
+##          its sensitivity.
+## IN:      data/derived/classified_sample.csv, bsi_by_origin.rds,
+##          ngram_profiles.rds, data/raw/usa_*.xml
+## OUT:     output/tables/tab_si_ross.tex
+##          output/tables/tab_si_ross_bounds.tex
+##          output/tables/tab_si_bsi_cutoff.tex
+## NOTE:    ~20s, most of it reading the 1930 census extract.
 ##
-## Reads   data/derived/classified_sample.csv, bsi_by_origin.rds,
-##         ngram_profiles.rds, data/raw/usa_*.xml (IPUMS USA 1930)
-## Writes  output/tables/tab_si_ross.tex
-##         output/tables/tab_si_ross_bounds.tex
-##         output/tables/tab_si_bsi_cutoff.tex
-##
-## Third of four SI scripts (see 04 for the set). Everything here bounds one
-## quantity: how many changers are invisible because the change happened before
-## the father's name was ever recorded, and so leaves no father-son mismatch.
-##
-## The main figures use a single uniform multiplier of 1.5x. That is settled --
-## see resubmission/response_to_editor.tex, which commits to one constant chosen
-## close to the highest origin-specific ROSS ratio (Germany, ~1.55x) rather than
-## the mean (~1.30x), on the grounds that a value near the top of the observed
-## range is the conservative choice. This file shows where 1.5x comes from and
-## how much the answer moves if you pick differently. It does not re-open the
-## choice.
-##
+## The main figures apply a single uniform 1.5x, chosen close to the highest
+## origin-specific ROSS ratio rather than the mean. Section 3 gives the range the
+## data supports. This correction raises the rate; the misclassification
+## correction in 05 lowers it. Two distinct biases, partly offsetting.
 
 library(data.table)
 library(textcat)
@@ -37,43 +33,38 @@ d[, english_changer := as.integer(change_type == "english_changer")]
 ## ============================================================
 ## 1. Age at immigration -- an independent ceiling on the multiplier
 ## ============================================================
-## A man who arrived as a child had his father's name recorded in the US, so any
-## change the family made is visible as a father-son mismatch. A man who arrived
-## as an adult may have had it recorded abroad, or already Americanized. So the
-## adult-arrival share c bounds how much of the truth we can be missing, and the
-## multiplier at 1 / (1 - c).
+## A child arrival's father's name was recorded in the US, so any change is
+## visible as a mismatch; an adult arrival's may have been recorded abroad. The
+## child-arrival share c therefore bounds the multiplier at 1 / (1 - c).
 ##
 ## Under 16 is the era-appropriate line: the Immigration Act of 1907 barred
-## unaccompanied children under 16 at Ellis Island, so an under-16 arrival came
-## with a parent.
+## unaccompanied children under 16, so an under-16 arrival came with a parent.
 ##
-## Deliberately NOT conditioned on age in 1930 or on sex. c is a property of the
-## age-at-arrival distribution, not of who happens to be alive at a census date;
-## an "adult in 1930" filter would drop currently-young child arrivals while
-## keeping currently-young adult arrivals, biasing the child share down.
+## Not conditioned on age in 1930 or on sex. c is a property of the
+## age-at-arrival distribution, and an "adult in 1930" filter would drop
+## currently-young child arrivals while keeping currently-young adult arrivals.
 
 us_xml <- Sys.glob("data/raw/usa_*.xml")[1]
 census <- as.data.table(read_ipums_micro(read_ipums_ddi(us_xml), verbose = FALSE))
 
-## IPUMS serves either YRIMMIG (year of immigration, asked in 1930) or YRSUSA1
-## (years in the US). Accept whichever came in the extract; YRIMMIG == 0 codes
-## "not applicable", i.e. native-born.
+## IPUMS serves either YRIMMIG (asked in 1930) or YRSUSA1 (years in the US).
+## YRIMMIG == 0 codes "not applicable", i.e. native-born.
 if (!"YRSUSA1" %in% names(census)) {
     census[, YRSUSA1 := YEAR - YRIMMIG]
     census[YRIMMIG == 0, YRSUSA1 := 0]
 }
 
-## BPL >= 100 is IPUMS's foreign-born cutoff in the 3-digit USA coding (states
+## BPL >= 100 is the foreign-born cutoff in the 3-digit IPUMS USA coding (states
 ## are 1-99). Not the same coding as BUNMD's 5-digit BPLD in 01.
 foreign_born <- census[BPL >= 100 & YRSUSA1 > 0]
 foreign_born[, age_at_arrival := AGE - YRSUSA1]
 foreign_born <- foreign_born[age_at_arrival >= 0 & age_at_arrival <= 80]
 
-## Person-weighted: PERWT turns the 5% sample into population counts.
+## PERWT weights the 5% sample up to population counts.
 share_child_arrival <- function(dt)
     sum(dt$PERWT * (dt$age_at_arrival < CHILD_ARRIVAL)) / sum(dt$PERWT)
 
-## IPUMS BPL codes for the 11 origins. Three digits here, unlike 01.
+## IPUMS BPL codes for the 11 origins.
 BPL_TO_ORIGIN <- c("434" = "Italy",  "453" = "Germany", "455" = "Poland",
                    "465" = "Russia", "450" = "Austria", "454" = "Hungary",
                    "433" = "Greece", "501" = "Japan",   "500" = "China",
@@ -110,21 +101,18 @@ rm(census); invisible(gc())
 ##   N_obs   = father != son   an observed changer
 ##   N_unobs = father == son   a concealed-change candidate
 ##
-## N_unobs / N_obs estimates how much the observed rate understates. Two
-## properties worth keeping: the surname list is fixed outside the data, so the
-## estimate is not circular; and the output is a rate, never a label on a person.
+## N_unobs / N_obs estimates how much the observed rate understates. The surname
+## list is fixed outside the data, so the estimate is not circular, and the
+## output is a rate rather than a label on any applicant.
 ##
-## The maternal-adjusted version additionally drops candidates whose mother's
-## maiden name also reads English -- a family with two English names is likelier
-## never to have been ethnically named than to have concealed a change. Those are
-## the ratios the paper quotes.
+## The maternal-adjusted version also drops candidates whose mother's maiden name
+## reads English: a family with two English names is likelier never to have been
+## ethnically named. These are the ratios the paper quotes.
 ##
-## Reads mismatch and lname, not change_type: no applicant is labelled a
-## concealed changer, so there is no category to read.
+## Reads mismatch and lname, not change_type.
 ##
-## Seven European origins only. The lists are built from names observed changers
-## actually moved to, and Japan, China, Egypt and Iran have too few changers to
-## build one that is not just noise.
+## Seven European origins. The lists are built from names observed changers moved
+## to, and the remaining four origins have too few changers to support one.
 
 ROSS_ORIGINS <- c("Austria", "Germany", "Greece", "Hungary",
                   "Italy", "Poland", "Russia")
@@ -213,10 +201,8 @@ cat("Wrote output/tables/tab_si_ross.tex\n")
 ## ============================================================
 ## 3. Bounds from the observed range of ratios
 ## ============================================================
-## Rather than arbitrary round multipliers, apply the lowest and the highest
-## origin-specific multiplier uniformly to every origin, alongside the central
-## 1.5x. That shows the range the data actually supports, and answers the
-## objection that one uniform multiplier hides cross-origin heterogeneity.
+## The lowest and highest origin-specific multipliers applied uniformly to every
+## origin, alongside the central 1.5x, giving the range the data supports.
 
 mult_low  <- 1 + min(ross$ratio_adj)
 mult_high <- 1 + max(ross$ratio_adj)
@@ -261,10 +247,8 @@ cat("Wrote output/tables/tab_si_ross_bounds.tex\n")
 ## ============================================================
 ## 4. Sensitivity to the BSI cutoff
 ## ============================================================
-## The classifier calls a surname English above a BSI of 0.5. Re-derive the
-## change types at 0.25 and 0.75 to show the rate is not an artefact of that
-## line. The profiles are NOT refitted -- only the cutoff moves, which is what
-## makes this a test of the cutoff rather than of the whole classifier.
+## Change types re-derived at BSI cutoffs of 0.25 and 0.75. The profiles are not
+## refitted, so this tests the cutoff rather than the whole classifier.
 
 bsi_by_origin  <- readRDS("data/derived/bsi_by_origin.rds")
 ngram_profiles <- readRDS("data/derived/ngram_profiles.rds")
@@ -275,8 +259,7 @@ rate_at_cutoff <- function(cutoff) {
                                                ngram_profiles, bsi_by_origin,
                                                bsi_cutoff = cutoff) == "english",
              by = origin]
-    ## Denominator is every applicant of that origin, not just the changers, so
-    ## this is comparable with the main rate.
+    ## Denominator is every applicant of the origin, matching the main rate.
     counts <- changers[, .(n_english = sum(is_english)), by = origin]
     totals <- d[, .(N = .N), by = origin]
     merge(counts, totals, by = "origin")[, .(origin, rate = 100 * n_english / N)]
